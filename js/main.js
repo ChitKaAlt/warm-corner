@@ -1,0 +1,100 @@
+import { $, initPolyfills } from './utils.js';
+import { state } from './state.js';
+import { showScreen } from './navigation.js';
+import { setupItinerary } from './features/itinerary.js';
+import { startHugHearts, stopHugHearts } from './features/hug.js';
+import { setupFlappy, startFlappy, resizeFlappy } from './games/flappy.js';
+import { setupSnake, startSnake, resizeSnake } from './games/snake.js';
+
+// 1. Initialize
+initPolyfills();
+setupItinerary();
+setupFlappy();
+setupSnake();
+
+// 2. Global listeners
+
+// Resize the active game canvas
+let resizeTimeout;
+window.addEventListener('resize', function() {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+        if (state.currentScreen === 'game') resizeFlappy();
+        if (state.currentScreen === 'snake') resizeSnake();
+    }, 200);
+});
+
+// Prevent rubber-band scrolling on mobile, but allow the scrollable areas
+document.addEventListener('touchmove', function(e) {
+    if (e.target.closest('.scrollable')) return;
+    e.preventDefault();
+}, { passive: false });
+
+// Little heart burst wherever you tap (from the original site)
+document.addEventListener('click', function(e) {
+    if (e.target.closest('button, canvas, .game-overlay')) return;
+
+    const heart = document.createElement('div');
+    heart.className = 'tap-heart';
+    heart.textContent = '♡';
+    heart.style.left = (e.clientX - 10) + 'px';
+    heart.style.top = (e.clientY - 15) + 'px';
+    document.body.appendChild(heart);
+
+    requestAnimationFrame(() => heart.classList.add('go'));
+    setTimeout(() => heart.remove(), 1000);
+});
+
+// Keyboard support for the deal checkbox
+$('deal-check').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        this.click();
+    }
+});
+
+// 3. Navigation bindings
+
+// Home
+$('btn-open-itinerary').addEventListener('click', () => {
+    showScreen('itinerary');
+    if (navigator.vibrate) navigator.vibrate(8);
+});
+
+// Virtual hug
+$('btn-hug').addEventListener('click', () => {
+    showScreen('hug');
+    $('hug-message').innerHTML = 'okay you can leave the hug now<br />: )';
+    $('hug-ok-btn').textContent = 'okay okay ♡';
+    startHugHearts();
+    if (navigator.vibrate) navigator.vibrate(12);
+});
+$('hug-back-btn').addEventListener('click', () => { stopHugHearts(); showScreen('home'); });
+$('hug-ok-btn').addEventListener('click', () => { stopHugHearts(); showScreen('home'); });
+
+// Checklist back
+$('itinerary-back-btn').addEventListener('click', () => showScreen('home'));
+
+// Games
+$('btn-game').addEventListener('click', () => {
+    showScreen('game');
+    setTimeout(startFlappy, 100);
+});
+$('btn-snake').addEventListener('click', () => {
+    showScreen('snake');
+    setTimeout(startSnake, 100);
+});
+
+// Quiet room
+$('btn-quiet').addEventListener('click', () => showScreen('quiet'));
+$('quiet-ok-btn').addEventListener('click', () => showScreen('home'));
+$('quiet-back-btn').addEventListener('click', () => showScreen('home'));
+
+// 4. Start the app
+showScreen('home');
+console.log('♡ warm corner — made with love for Khushi');
+
+setTimeout(() => {
+    resizeFlappy();
+    resizeSnake();
+}, 50);

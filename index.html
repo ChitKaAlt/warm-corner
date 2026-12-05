@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes" />
+    <meta name="theme-color" content="#FFF8F0" />
+    <title>a warm corner for Khushi ♡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div id="app">
+        <!-- paper texture + pattern from the original little site -->
+        <div class="texture-overlay"></div>
+        <div class="pattern-overlay"></div>
+
+        <!-- ─── SCREEN 1: HOME ─── -->
+        <div id="screen-home" class="screen active">
+            <div class="screen-content scrollable">
+                <div class="illustration home-illustration">
+                    <svg viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="15" width="120" height="75" rx="5" fill="#E8D5C4" stroke="#5A4141" stroke-width="3" stroke-linejoin="round" />
+                        <path d="M10 15 L70 55 L130 15" stroke="#5A4141" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M70 55 L70 90" stroke="#5A4141" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round" />
+                        <path d="M70 62 C70 62 58 52 58 46 C58 41 62 38 67 42.5 C70 45 70 45 70 45 C70 45 70 45 73 42.5 C78 38 82 41 82 46 C82 52 70 62 70 62 Z" fill="#C95C68" stroke="#5A4141" stroke-width="2" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="big-hello handwritten">
+                    omgggggg hiiiiiii <span class="name">Khushi</span> ♡
+                </div>
+                <div class="sub-text">
+                    so ik k next coming 3-4 days will suck.<br />
+                    dimag vagera kaam nahi karge and shit<br />
+                    <br />
+                    and its okay<br />
+                    it's just one of those days<br />
+                    you don't have to do everything today<br />
+                    <span class="highlight">dont let it get to your head : )</span>
+                </div>
+
+                <div class="home-cards">
+                    <button class="btn home-card" id="btn-open-itinerary">
+                        <span class="emoji-big">🌸</span>
+                        <span class="label-text">aaj ki checklist</span>
+                    </button>
+                    <button class="btn home-card" id="btn-hug">
+                        <span class="emoji-big">❤</span>
+                        <span class="label-text">virtual hug</span>
+                    </button>
+                    <button class="btn home-card" id="btn-game">
+                        <span class="emoji-big">🎮</span>
+                        <span class="label-text">flappy heart</span>
+                    </button>
+                    <button class="btn home-card" id="btn-snake">
+                        <span class="emoji-big">🐍</span>
+                        <span class="label-text">love snake</span>
+                    </button>
+                    <button class="btn home-card wide" id="btn-quiet">
+                        <span class="emoji-big">🌙</span>
+                        <span class="label-text">leave me alone for a while</span>
+                    </button>
+                </div>
+
+                <div class="home-note">more soon ♡</div>
+                <div style="height: 8px;"></div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN 2: ITINERARY ─── -->
+        <div id="screen-itinerary" class="screen">
+            <button class="back-btn" id="itinerary-back-btn">← home</button>
+            <div class="screen-content scrollable">
+                <div class="itinerary-title handwritten">
+                    <span class="deco">🎀</span> today's itinerary
+                </div>
+                <ul class="checklist">
+                    <li>drink lots of water</li>
+                    <li>sleep if you can</li>
+                    <li>don't overthink shit</li>
+                    <li>don't be hard on yourself</li>
+                    <li>you don't have to be productive today</li>
+                </ul>
+                <div class="checklist-sub">
+                    that's it. that's the itinerary.<br />
+                    very difficult. i know.
+                </div>
+
+                <div class="deal-section" id="deal-section">
+                    <div class="deal-text">
+                        aaj bas <strong>dont be too hard on yourself</strong>
+                    </div>
+                    <div class="deal-check" id="deal-check" role="button" tabindex="0" aria-label="Accept deal">
+                        <span class="box" id="deal-box">☐</span>
+                        <span class="label">deal ♡</span>
+                    </div>
+                    <div id="deal-done" style="display:none;" class="deal-done">
+                        Acchi bacchi, jao paani peeke aao
+                    </div>
+                </div>
+                <div style="height: 8px;"></div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN 3: VIRTUAL HUG ─── -->
+        <div id="screen-hug" class="screen">
+            <button class="back-btn" id="hug-back-btn">← home</button>
+            <div class="hug-container">
+                <div class="hug-heart" id="hug-main-heart">❤️</div>
+                <div class="hug-title handwritten">big virtual hug</div>
+                <div class="hug-squeeze handwritten">♡♡♡♡</div>
+                <div class="hug-message" id="hug-message">
+                    okay you can leave the hug now<br />
+                    :)
+                </div>
+                <div class="hug-actions">
+                    <button class="btn btn-primary" id="hug-ok-btn">okay okay ♡</button>
+                </div>
+            </div>
+            <div id="hug-hearts-container" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+        </div>
+
+        <!-- ─── SCREEN 4: FLAPPY GAME ─── -->
+        <div id="screen-game" class="screen game-screen">
+            <button class="back-btn" id="game-back-btn">← home</button>
+            <div class="game-header">
+                <span class="game-title handwritten">distraction mode 🎀</span>
+                <div class="game-scores">
+                    <span id="game-score-display">0</span>
+                    <span class="high-score" id="game-high-display">🏆 0</span>
+                </div>
+            </div>
+            <div class="game-canvas-wrap">
+                <canvas id="game-canvas"></canvas>
+                <div class="game-tap-hint">tap to fly ♡</div>
+                <div class="game-overlay" id="game-overlay">
+                    <div class="big-emoji" id="game-overlay-emoji">NOOO 😭</div>
+                    <div class="overlay-title handwritten" id="game-overlay-title">one more try.</div>
+                    <div class="overlay-sub" id="game-overlay-sub">okay okay...</div>
+                    <button class="btn btn-primary" id="game-retry-btn">try again ♡</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN 5: SNAKE GAME ─── -->
+        <div id="screen-snake" class="screen game-screen">
+            <button class="back-btn" id="snake-back-btn">← home</button>
+            <div class="game-header">
+                <span class="game-title handwritten">love snake 🐍</span>
+                <div class="game-scores">
+                    <span id="snake-score-display">0</span>
+                    <span class="high-score" id="snake-high-display">🏆 0</span>
+                </div>
+            </div>
+            <div class="game-canvas-wrap">
+                <canvas id="snake-canvas"></canvas>
+                <div class="game-tap-hint" id="snake-hint">tap or swipe to start ♡</div>
+                <div class="game-overlay" id="snake-overlay">
+                    <div class="big-emoji" id="snake-overlay-emoji">💔</div>
+                    <div class="overlay-title handwritten" id="snake-overlay-title">your heart skipped a beat</div>
+                    <div class="overlay-sub" id="snake-overlay-sub">want another chance?</div>
+                    <button class="btn btn-primary" id="snake-retry-btn">try again ♡</button>
+                </div>
+            </div>
+            <!-- mobile controls -->
+            <div class="snake-controls" id="snake-controls">
+                <div class="ctrl-grid">
+                    <button class="ctrl-btn ctrl-up" data-dir="up">⬆</button>
+                    <button class="ctrl-btn ctrl-left" data-dir="left">⬅</button>
+                    <button class="ctrl-btn ctrl-down" data-dir="down">⬇</button>
+                    <button class="ctrl-btn ctrl-right" data-dir="right">➡</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN 6: QUIET ─── -->
+        <div id="screen-quiet" class="screen">
+            <button class="back-btn" id="quiet-back-btn">← home</button>
+            <div class="screen-content">
+                <div class="quiet-moon">🌙</div>
+                <div class="quiet-title handwritten">okay ♡</div>
+                <div class="quiet-text">
+                    take your time.<br />
+                    you don't have to talk to me right now.<br />
+                    <br />
+                    don't be hard on yourself.<br />
+                    get some rest, drink some water, and just take it easy.<br />
+                    <br />
+                    <span class="highlight">and if it starts feeling like too much, text me.</span><br />
+                    i'll be here.
+                </div>
+                <div class="quiet-mwa">mwaaaaa</div>
+                <div class="quiet-btn-wrap">
+                    <button class="btn btn-primary" id="quiet-ok-btn">okay ♡</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── decorative stars ─── -->
+        <div class="stars-deco" style="top:6%;left:6%;font-size:1.4rem;">✦</div>
+        <div class="stars-deco" style="bottom:10%;right:5%;font-size:1.0rem;">♡</div>
+        <div class="stars-deco" style="top:18%;right:8%;font-size:0.9rem;">✧</div>
+        <div class="stars-deco" style="bottom:22%;left:4%;font-size:1.2rem;">✦</div>
+        <div class="stars-deco" style="top:45%;left:3%;font-size:0.7rem;">♡</div>
+        <div class="stars-deco" style="top:55%;right:3%;font-size:0.8rem;">✧</div>
+    </div>
+
+    <!-- MAIN MODULE ENTRY POINT -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
