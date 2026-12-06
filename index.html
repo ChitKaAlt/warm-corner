@@ -16,6 +16,9 @@
         <!-- paper texture + pattern from the original little site -->
         <div class="texture-overlay"></div>
         <div class="pattern-overlay"></div>
+        <div class="night-glow"></div>
+        <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+        <button class="sound-toggle" id="sound-toggle" aria-label="turn sound on" aria-pressed="false">🔇</button>
 
         <!-- ─── SCREEN 1: HOME ─── -->
         <div id="screen-home" class="screen active">
@@ -163,7 +166,11 @@
         <div id="screen-hug" class="screen">
             <button class="back-btn" id="hug-back-btn">← home</button>
             <div class="hug-container">
-                <div class="hug-heart" id="hug-main-heart">❤️</div>
+                <div class="hug-hold-wrap">
+                    <div class="hug-hold-ring" id="hug-hold-ring"></div>
+                    <div class="hug-heart" id="hug-main-heart">❤️</div>
+                </div>
+                <div class="hug-hold-label" id="hug-hold-label">hold the heart for a bigger hug ♡</div>
                 <div class="hug-title handwritten">big virtual hug</div>
                 <div class="hug-squeeze handwritten">♡♡♡♡</div>
                 <div class="hug-message" id="hug-message">
