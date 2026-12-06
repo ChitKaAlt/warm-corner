@@ -10,7 +10,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 1 | Foundation (content/config/lib/shared UI) | ✅ | `f1e3e11` |
 | 2 | Home: time-aware greeting + hub layout | ✅ | `feat(home): ...` |
 | 3 | Daily note | ✅ | `feat(daily-note): ...` |
-| 4 | Reasons jar | 🔜 | `feat(reasons): ...` |
+| 4 | Reasons jar | ✅ | `feat(reasons): ...` |
 | 5 | Open-when letters | 🔜 | `feat(open-when): ...` |
 | 6 | Love coupons | 🔜 | `feat(coupons): ...` |
 | 7 | Mood check-in | 🔜 | `feat(mood): ...` |

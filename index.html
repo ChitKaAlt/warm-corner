@@ -50,6 +50,15 @@
                     <span class="feature-arrow">→</span>
                 </button>
 
+                <button class="feature-card" id="btn-reasons">
+                    <span class="feature-emoji">🫙</span>
+                    <span class="feature-copy">
+                        <span class="feature-kicker">a little jar</span>
+                        <span class="feature-label">reasons i like you</span>
+                    </span>
+                    <span class="feature-arrow">→</span>
+                </button>
+
                 <div class="home-cards">
                     <button class="btn home-card" id="btn-open-itinerary">
                         <span class="emoji-big">🌸</span>
@@ -181,6 +190,32 @@
                     <button class="ctrl-btn ctrl-down" data-dir="down">⬇</button>
                     <button class="ctrl-btn ctrl-right" data-dir="right">➡</button>
                 </div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN: REASONS JAR ─── -->
+        <div id="screen-reasons" class="screen">
+            <button class="back-btn" id="reasons-back-btn">← home</button>
+            <div class="screen-content scrollable">
+                <div class="itinerary-title handwritten">🫙 reasons i like you</div>
+                <div class="jar-wrap" id="jar-wrap" role="button" tabindex="0" aria-label="pick a reason">
+                    <svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
+                        <rect x="44" y="18" width="72" height="16" rx="8" fill="#E8D5C4" stroke="#5A4141" stroke-width="3" />
+                        <path d="M38 38 Q80 48 122 38 L116 136 Q80 148 44 136 Z" fill="rgba(247,214,223,0.85)" stroke="#5A4141" stroke-width="3" stroke-linejoin="round" />
+                        <g fill="#FFFDF8" stroke="#C95C68" stroke-width="1.5">
+                            <rect x="58" y="66" width="44" height="22" rx="3" transform="rotate(-8 80 77)" />
+                            <rect x="54" y="94" width="48" height="22" rx="3" transform="rotate(6 78 105)" />
+                            <rect x="60" y="118" width="40" height="20" rx="3" transform="rotate(-4 80 128)" />
+                        </g>
+                        <path d="M70 76 L90 76 M70 104 L90 104 M72 126 L88 126" stroke="#E9A9B8" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <p class="jar-hint">tap the jar, baby ♡</p>
+                <div class="reason-card paper-note" id="reason-card" hidden>
+                    <p class="hand-note" id="reason-text"></p>
+                    <p class="note-signoff">— and that is just one ♡</p>
+                </div>
+                <button class="btn btn-soft" id="reason-again">one more ♡</button>
             </div>
         </div>
 
