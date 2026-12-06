@@ -15,5 +15,9 @@ export const config = {
         branch: 'main',
         songsPath: 'data/songs.json',
     },
+    contact: {
+        instagram: 'Chitrangothermia',
+        instagramUrl: 'https://ig.me/m/Chitrangothermia',
+    },
     storagePrefix: 'warmcorner:',
 };

@@ -97,10 +97,10 @@ export const openWhen = [
         emoji: '😌',
         title: 'okay, silly time',
         body: [
-            'you are not weird. you are just fun in a way most people do not get.',
             'if today made you feel too serious, come be ridiculous with me for a minute.',
             'i will tell you the worst joke i know and we can both groan together.',
             'you are my favorite person to be dumb with ♡',
+            'also, your laugh is a genuine problem. in the best way.',
         ],
         song: null,
     },
@@ -139,6 +139,7 @@ export const moods = {
         actions: [
             { label: 'a big hug', screen: 'hug' },
             { label: 'open when...', screen: 'open-when' },
+            { label: 'message me ♡', contact: true },
         ],
     },
     anxious: {
@@ -166,6 +167,7 @@ export const moods = {
         actions: [
             { label: 'a game', feature: 'flappy' },
             { label: 'reasons jar', screen: 'reasons' },
+            { label: 'message me ♡', contact: true },
         ],
     },
 };

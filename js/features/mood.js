@@ -1,6 +1,7 @@
 import { $ } from '../utils.js';
 import { showScreen } from '../navigation.js';
 import { moods } from '../data/content.js';
+import { config } from '../data/config.js';
 import { el, openSheet, vibrate } from '../lib/ui.js';
 import { startFlappy } from '../games/flappy.js';
 
@@ -40,6 +41,14 @@ function buildResponse(mood) {
 
     const actions = el('div', 'mood-actions');
     mood.actions.forEach((action) => {
+        if (action.contact) {
+            const link = el('a', 'btn btn-soft btn-small', action.label);
+            link.href = config.contact.instagramUrl;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            actions.appendChild(link);
+            return;
+        }
         const btn = el('button', 'btn btn-soft btn-small', action.label);
         if (action.screen) btn.dataset.actionScreen = action.screen;
         if (action.feature) btn.dataset.actionFeature = action.feature;

@@ -19,6 +19,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 10 | Owner mode (add songs) | ✅ | `feat(owner): ...` |
 | 11 | Atmosphere: day/night, petals, hold-to-hug | ✅ | `feat(atmosphere): ...` |
 | 12 | PWA, icons, share card, 404, noindex | ✅ | `chore(finish): ...` |
+| 13 | Virtual kiss | ✅ | `fix(kiss): ...` |
 
 ## Feature specs
 
@@ -97,6 +98,16 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Hold-to-hug: press and hold → progress ring + tighter hug
 - Optional UI sound toggle, off by default
 - Acceptance: reduced-motion disables movement; hug still works normally
+
+### Virtual kiss
+- Screen `screen-kiss`, home card `btn-kiss`
+- Tap sends a kiss: floating 💋/♡ particles, pop animation, count stored locally
+- Acceptance: count persists across reload; reduced-motion disables particle movement
+
+### Contact buttons
+- Sad and silly mood responses include a "message me ♡" link
+- Uses `config.contact.instagramUrl` (`https://ig.me/m/<handle>`), no phone number in source
+- Acceptance: link opens Instagram DM in a new tab
 
 ### Finish
 - Manifest + service worker + PNG icons (192/512)

@@ -59,7 +59,6 @@
 
                 <div class="reminder-strip">
                     <div class="counter-main" id="reminder-main" aria-live="polite">i am lucky to have you ♡</div>
-                    <div class="counter-sub">no countdown, no conditions. just you.</div>
                 </div>
 
                 <button class="feature-card daily-card" id="btn-daily-note">
@@ -67,6 +66,15 @@
                     <span class="feature-copy">
                         <span class="feature-kicker">today's little note</span>
                         <span class="feature-label" id="daily-note-preview">a note for you ♡</span>
+                    </span>
+                    <span class="feature-arrow">→</span>
+                </button>
+
+                <button class="feature-card" id="btn-kiss">
+                    <span class="feature-emoji">💋</span>
+                    <span class="feature-copy">
+                        <span class="feature-kicker">from me to you</span>
+                        <span class="feature-label">virtual kiss</span>
                     </span>
                     <span class="feature-arrow">→</span>
                 </button>
@@ -173,6 +181,20 @@
                     </div>
                 </div>
                 <div style="height: 8px;"></div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN: VIRTUAL KISS ─── -->
+        <div id="screen-kiss" class="screen">
+            <button class="back-btn" id="kiss-back-btn">← home</button>
+            <div class="screen-content scrollable">
+                <div class="kiss-stage" id="kiss-stage">
+                    <div class="kiss-main" id="kiss-main">💋</div>
+                </div>
+                <div class="kiss-title handwritten">a kiss from me</div>
+                <div class="kiss-count" id="kiss-count" aria-live="polite">you have 0 kisses waiting ♡</div>
+                <button class="btn btn-primary" id="kiss-btn">send me a kiss ♡</button>
+                <p class="kiss-hint">every tap is one. i am not counting. (i am counting)</p>
             </div>
         </div>
 

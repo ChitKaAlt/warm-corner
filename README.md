@@ -48,7 +48,7 @@ Best scores: `localStorage` keys `flappyBest`, `snakeBest`.
 
 ## Data layer
 
-`js/data/config.js` holds non-secret settings. `js/data/content.js` holds all editable text arrays. `data/songs.json` is fetched at runtime because owner mode commits to it directly. `js/lib/storage.js` prefixes every key with `config.storagePrefix`; `js/lib/ui.js` provides `openSheet()`, `toast()`, `randomPick()`, `istParts()` and `youtubeId()`.
+`js/data/config.js` holds non-secret settings (including the Instagram DM handle for the sad/silly contact links). `js/data/content.js` holds all editable text arrays. `data/songs.json` is fetched at runtime because owner mode commits to it directly. `js/lib/storage.js` prefixes every key with `config.storagePrefix`; `js/lib/ui.js` provides `openSheet()`, `toast()`, `randomPick()`, `istParts()` and `youtubeId()`.
 
 ## Owner mode
 

@@ -1492,6 +1492,9 @@
             font-weight: 600;
             font-size: 0.85rem;
             list-style: none;
+            text-align: center;
+            display: flex;
+            justify-content: center;
         }
         .rough-day summary::-webkit-details-marker { display: none; }
         .rough-day summary::after { content: ' ♡'; color: var(--soft-red); }
@@ -1998,4 +2001,48 @@
             border-radius: 18px;
             display: block;
             box-shadow: 0 6px 18px rgba(90, 65, 65, 0.12);
+        }
+
+        /* ── virtual kiss ── */
+        .kiss-stage {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 12px 0;
+        }
+        .kiss-main {
+            font-size: 6rem;
+            line-height: 1;
+            animation: kiss-breathe 2s ease-in-out infinite;
+            filter: drop-shadow(0 8px 24px rgba(201, 92, 104, 0.25));
+            user-select: none;
+        }
+        .kiss-main.pop { animation: kiss-pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1); }
+        @keyframes kiss-breathe {
+            0%, 100% { transform: scale(1) rotate(-4deg); }
+            50% { transform: scale(1.08) rotate(4deg); }
+        }
+        @keyframes kiss-pop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.35) rotate(10deg); }
+            100% { transform: scale(1); }
+        }
+        .kiss-particle {
+            position: absolute;
+            bottom: 40%;
+            pointer-events: none;
+            animation: kiss-float 1.4s ease-out forwards;
+        }
+        @keyframes kiss-float {
+            0% { transform: translateY(0) scale(0.7); opacity: 1; }
+            100% { transform: translateY(-130px) scale(1.4) rotate(20deg); opacity: 0; }
+        }
+        .kiss-title { font-size: 2rem; color: var(--soft-red); }
+        .kiss-count { font-family: 'Quicksand', sans-serif; font-weight: 600; color: var(--brown); margin: 4px 0 14px; }
+        .kiss-hint { font-family: 'Caveat', cursive; font-size: 1.2rem; color: var(--soft-red); margin-top: 12px; }
+        @media (prefers-reduced-motion: reduce) {
+            .kiss-main, .kiss-main.pop, .kiss-particle { animation: none !important; }
         }
