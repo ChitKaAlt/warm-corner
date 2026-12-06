@@ -1859,3 +1859,40 @@
         .playlist-links a { text-decoration: none; }
         .song-player { padding-bottom: 8px; }
         .song-player iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; display: block; }
+
+        /* ── owner mode ── */
+        .owner-panel {
+            width: 100%;
+            max-width: 400px;
+            background: #FFFDF8;
+            border-radius: 20px;
+            padding: 16px;
+            margin-top: 12px;
+            box-shadow: inset 0 0 0 2px var(--baby-pink);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .owner-panel[hidden] { display: none; }
+        .owner-copy { font-size: 0.82rem; line-height: 1.5; color: #6f5353; }
+        .owner-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft-red); }
+        .owner-input {
+            width: 100%;
+            border: 1px solid var(--beige);
+            border-radius: 12px;
+            padding: 11px 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            color: var(--brown);
+            background: var(--cream);
+            outline: none;
+        }
+        .owner-input:focus { border-color: var(--soft-red); box-shadow: 0 0 0 3px rgba(201, 92, 104, 0.12); }
+        .owner-status {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.82rem;
+            color: var(--soft-red);
+            text-align: center;
+            min-height: 1.2em;
+            margin-top: 10px;
+        }

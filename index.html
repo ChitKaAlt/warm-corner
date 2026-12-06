@@ -230,6 +230,36 @@
             </div>
         </div>
 
+        <!-- ─── SCREEN: OWNER ─── -->
+        <div id="screen-owner" class="screen">
+            <button class="back-btn" id="owner-back-btn">← home</button>
+            <div class="screen-content scrollable">
+                <div class="itinerary-title handwritten">owner mode ♡</div>
+
+                <div class="owner-panel" id="owner-token-panel">
+                    <p class="owner-copy">paste a fine-grained GitHub token with Contents: read/write on warm-corner. it stays in this browser only.</p>
+                    <input class="owner-input" id="owner-token" type="password" placeholder="github token" autocomplete="off" />
+                    <button class="btn btn-primary" id="owner-token-save">save token</button>
+                </div>
+
+                <div class="owner-panel" id="owner-song-panel" hidden>
+                    <label class="owner-label" for="song-title">song title</label>
+                    <input class="owner-input" id="song-title" type="text" placeholder="song title" />
+                    <label class="owner-label" for="song-artist">artist</label>
+                    <input class="owner-input" id="song-artist" type="text" placeholder="artist" />
+                    <label class="owner-label" for="song-link">youtube link</label>
+                    <input class="owner-input" id="song-link" type="text" placeholder="https://youtube.com/watch?v=..." />
+                    <label class="owner-label" for="song-note">why this one (optional)</label>
+                    <input class="owner-input" id="song-note" type="text" placeholder="a little note ♡" />
+                    <button class="btn btn-primary" id="song-save">add to the rotation ♡</button>
+                    <button class="btn btn-tiny" id="owner-forget">forget token</button>
+                </div>
+
+                <p class="owner-status" id="owner-status" role="status"></p>
+                <div style="height: 8px;"></div>
+            </div>
+        </div>
+
         <!-- ─── SCREEN: MUSIC ─── -->
         <div id="screen-music" class="screen">
             <button class="back-btn" id="music-back-btn">← home</button>

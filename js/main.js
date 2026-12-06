@@ -9,6 +9,7 @@ import { setupCoupons } from './features/coupons.js';
 import { setupMood } from './features/mood.js';
 import { setupCounter } from './features/counter.js';
 import { setupMusic } from './features/music.js';
+import { setupOwner } from './features/owner.js';
 import { setupItinerary } from './features/itinerary.js';
 import { startHugHearts, stopHugHearts } from './features/hug.js';
 import { setupFlappy, startFlappy, resizeFlappy } from './games/flappy.js';
@@ -24,6 +25,7 @@ setupCoupons();
 setupMood();
 setupCounter();
 setupMusic();
+setupOwner();
 setupItinerary();
 setupFlappy();
 setupSnake();
@@ -107,7 +109,8 @@ $('quiet-ok-btn').addEventListener('click', () => showScreen('home'));
 $('quiet-back-btn').addEventListener('click', () => showScreen('home'));
 
 // 4. Start the app
-showScreen('home');
+const startScreen = new URLSearchParams(location.search).get('owner') === '1' ? 'owner' : 'home';
+showScreen(startScreen);
 console.log('♡ warm corner — made with love for Khushi');
 
 setTimeout(() => {
