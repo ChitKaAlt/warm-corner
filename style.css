@@ -1454,3 +1454,52 @@
         @media (prefers-reduced-motion: reduce) {
             .sheet-backdrop, .sheet, .toast { animation: none !important; transition: none !important; }
         }
+
+        /* ── home: warm hero ── */
+        .home-eyebrow {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--dusty-pink);
+            margin-bottom: 4px;
+        }
+        .home-greeting {
+            font-family: 'Caveat', cursive;
+            font-size: 1.7rem;
+            color: var(--soft-red);
+            line-height: 1.1;
+            margin-top: -4px;
+        }
+        #screen-home .sub-text {
+            font-size: 0.95rem;
+            max-width: 320px;
+            margin-top: 6px;
+        }
+        .rough-day {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 10px;
+            background: rgba(247, 214, 223, 0.45);
+            border-radius: 16px;
+            padding: 8px 14px;
+            color: var(--brown);
+        }
+        .rough-day summary {
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            list-style: none;
+        }
+        .rough-day summary::-webkit-details-marker { display: none; }
+        .rough-day summary::after { content: ' ♡'; color: var(--soft-red); }
+        .rough-day-text {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre-line;
+            margin: 10px 0 4px;
+            color: #6f5353;
+        }

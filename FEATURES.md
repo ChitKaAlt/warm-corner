@@ -7,8 +7,8 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | # | Feature | Status | Commit |
 |---|---------|--------|--------|
 | 0 | Feature roadmap | ✅ | `docs: add feature roadmap` |
-| 1 | Foundation (content/config/lib/shared UI) | 🔜 | `feat(foundation): ...` |
-| 2 | Home: time-aware greeting + hub layout | 🔜 | `feat(home): ...` |
+| 1 | Foundation (content/config/lib/shared UI) | ✅ | `f1e3e11` |
+| 2 | Home: time-aware greeting + hub layout | ✅ | `feat(home): ...` |
 | 3 | Daily note | 🔜 | `feat(daily-note): ...` |
 | 4 | Reasons jar | 🔜 | `feat(reasons): ...` |
 | 5 | Open-when letters | 🔜 | `feat(open-when): ...` |

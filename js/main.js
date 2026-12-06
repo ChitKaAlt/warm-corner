@@ -1,6 +1,7 @@
 import { $, initPolyfills } from './utils.js';
 import { state } from './state.js';
 import { showScreen } from './navigation.js';
+import { setupHome } from './features/home.js';
 import { setupItinerary } from './features/itinerary.js';
 import { startHugHearts, stopHugHearts } from './features/hug.js';
 import { setupFlappy, startFlappy, resizeFlappy } from './games/flappy.js';
@@ -8,6 +9,7 @@ import { setupSnake, startSnake, resizeSnake } from './games/snake.js';
 
 // 1. Initialize
 initPolyfills();
+setupHome();
 setupItinerary();
 setupFlappy();
 setupSnake();
