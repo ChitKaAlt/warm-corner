@@ -13,6 +13,7 @@ export function showScreen(id) {
     const screens = {
         home: $('screen-home'),
         reasons: $('screen-reasons'),
+        'open-when': $('screen-open-when'),
         itinerary: $('screen-itinerary'),
         hug: $('screen-hug'),
         game: $('screen-game'),
@@ -38,6 +39,7 @@ export function showScreen(id) {
     const bgMap = {
         home: '#FFF8F0',
         reasons: '#FFF8F0',
+        'open-when': '#F7D6DF',
         itinerary: '#FFF8F0',
         hug: '#F7D6DF',
         game: '#FFF8F0',

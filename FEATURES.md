@@ -11,7 +11,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 2 | Home: time-aware greeting + hub layout | ✅ | `feat(home): ...` |
 | 3 | Daily note | ✅ | `feat(daily-note): ...` |
 | 4 | Reasons jar | ✅ | `feat(reasons): ...` |
-| 5 | Open-when letters | 🔜 | `feat(open-when): ...` |
+| 5 | Open-when letters | ✅ | `feat(open-when): ...` |
 | 6 | Love coupons | 🔜 | `feat(coupons): ...` |
 | 7 | Mood check-in | 🔜 | `feat(mood): ...` |
 | 8 | Next-meet counter | 🔜 | `feat(counter): ...` |

@@ -1585,3 +1585,85 @@
         @media (prefers-reduced-motion: reduce) {
             .jar-wrap, .reason-card.pop { animation: none !important; transition: none !important; }
         }
+
+        /* ── open-when letters ── */
+        .letter-grid {
+            width: 100%;
+            max-width: 400px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .envelope {
+            position: relative;
+            min-height: 108px;
+            border: none;
+            border-radius: 18px;
+            background: #FFFDF8;
+            color: var(--brown);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 10px;
+            box-shadow: inset 0 0 0 2px var(--baby-pink), 0 4px 14px rgba(201, 92, 104, 0.08);
+            transition: transform 0.2s;
+        }
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 34px;
+            background: linear-gradient(135deg, var(--baby-pink) 50%, #FDEEF3 50%);
+            border-radius: 18px 18px 0 0;
+            opacity: 0.7;
+        }
+        .envelope:active { transform: scale(0.96) rotate(-2deg); }
+        .envelope-emoji { font-size: 1.7rem; position: relative; }
+        .envelope-label {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            line-height: 1.2;
+            position: relative;
+        }
+        .envelope-opened {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 0.9rem;
+            color: var(--soft-red);
+        }
+        .letter-hint {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: var(--soft-red);
+            margin-top: 14px;
+        }
+        .letter-paper { position: relative; margin-top: 8px; }
+        .wax-seal {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--soft-red);
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin: -2px auto 14px;
+            box-shadow: 0 3px 8px rgba(201, 92, 104, 0.3);
+        }
+        .letter-title { text-align: center; color: var(--brown); font-size: 1.8rem; margin-bottom: 12px; }
+        .letter-line { font-family: 'Quicksand', sans-serif; font-size: 1rem; line-height: 1.7; margin-bottom: 8px; }
+        .letter-song {
+            display: inline-block;
+            margin-top: 8px;
+            color: var(--soft-red);
+            font-weight: 700;
+            text-decoration: none;
+        }
