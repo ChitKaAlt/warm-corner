@@ -5,7 +5,7 @@ export const config = {
     meetDate: '2026-12-19',
     playlist: {
         id: 'PLrLH4v55RWMMljbqitbZMhrw-NPCPmuXD',
-        title: 'our songs ♡',
+        title: 'songs',
         url: 'https://www.youtube.com/playlist?list=PLrLH4v55RWMMljbqitbZMhrw-NPCPmuXD',
         musicUrl: 'https://music.youtube.com/playlist?list=PLrLH4v55RWMMljbqitbZMhrw-NPCPmuXD&si=guOF7oQ0ubezachX&drli=1',
     },

@@ -1523,6 +1523,7 @@
         }
         .feature-card:active { transform: scale(0.98); }
         .feature-emoji { font-size: 1.8rem; line-height: 1; }
+        .feature-emoji svg { display: block; }
         .feature-copy { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
         .feature-kicker {
             font-family: 'Quicksand', sans-serif;
@@ -1770,7 +1771,7 @@
         }
 
         /* ── meet counter ── */
-        .counter-strip {
+        .counter-strip, .reminder-strip {
             width: 100%;
             max-width: 400px;
             margin-top: 14px;
@@ -1973,4 +1974,28 @@
             outline: 3px solid var(--soft-red);
             outline-offset: 3px;
             border-radius: 12px;
+        }
+
+        /* ── fixes ── */
+        #screen-game .game-header,
+        #screen-snake .game-header {
+            padding-top: 64px;
+        }
+        .hug-gif-wrap {
+            width: 100%;
+            max-width: 300px;
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 2;
+        }
+        .hug-gif-wrap[hidden] { display: none; }
+        .hug-gif {
+            width: 100%;
+            border-radius: 18px;
+            display: block;
+            box-shadow: 0 6px 18px rgba(90, 65, 65, 0.12);
         }

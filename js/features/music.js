@@ -2,25 +2,12 @@ import { $ } from '../utils.js';
 import { showScreen } from '../navigation.js';
 import { config } from '../data/config.js';
 import { getStore, setStore } from '../lib/storage.js';
-import { el, istParts, youtubeId, openSheet, vibrate } from '../lib/ui.js';
+import { el, youtubeId, openSheet, vibrate, randomPick } from '../lib/ui.js';
 
 let songs = [];
 
 export function getSongs() {
     return songs;
-}
-
-function dateIndex() {
-    const { date } = istParts();
-    const key = `songPick:${date}`;
-    let index = getStore(key, null);
-    if (!Number.isInteger(index) || index < 0 || index >= songs.length) {
-        let hash = 0;
-        for (const char of date) hash = (hash * 37 + char.charCodeAt(0)) >>> 0;
-        index = songs.length ? hash % songs.length : 0;
-        setStore(key, index);
-    }
-    return index;
 }
 
 function openPlayer(song, id) {
@@ -45,10 +32,11 @@ function openPlayer(song, id) {
 function render() {
     const card = $('song-card');
     const label = $('home-song-label');
-    const index = songs.length ? dateIndex() : -1;
-    const song = index >= 0 ? songs[index] : null;
+    const picked = songs.length ? randomPick(songs, 'lastSong', { getStore, setStore }) : null;
+    const song = picked ? picked.item : null;
+    const index = picked ? picked.index : -1;
 
-    if (label) label.textContent = song ? `${song.title} — ${song.artist}` : 'our songs ♡';
+    if (label) label.textContent = song ? `${song.title} — ${song.artist}` : 'songs ♡';
     if (!card) return;
     card.innerHTML = '';
 
@@ -74,7 +62,7 @@ function render() {
     thumb.appendChild(play);
 
     const info = el('div', 'song-info');
-    info.appendChild(el('div', 'song-kicker', `today's song ♡ ${songs.length > 1 ? `${index + 1}/${songs.length}` : ''}`));
+    info.appendChild(el('div', 'song-kicker', `a song for you ♡ ${songs.length > 1 ? `${index + 1}/${songs.length}` : ''}`));
     info.appendChild(el('div', 'song-title', song.title || 'untitled'));
     info.appendChild(el('div', 'song-artist', song.artist || ''));
     if (song.note) info.appendChild(el('p', 'hand-note song-note', song.note));
@@ -101,10 +89,6 @@ export function setupMusic() {
 
     $('song-shuffle')?.addEventListener('click', () => {
         if (songs.length < 2) { vibrate(5); return; }
-        const current = dateIndex();
-        let next = current;
-        while (next === current) next = Math.floor(Math.random() * songs.length);
-        setStore(`songPick:${istParts().date}`, next);
         render();
         vibrate(10);
     });

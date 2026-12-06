@@ -14,8 +14,8 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 5 | Open-when letters | ✅ | `feat(open-when): ...` |
 | 6 | Love coupons | ✅ | `feat(coupons): ...` |
 | 7 | Mood check-in | ✅ | `feat(mood): ...` |
-| 8 | Next-meet counter | ✅ | `feat(counter): ...` |
-| 9 | Daily song + playlist | ✅ | `feat(music): ...` |
+| 8 | Little reminder (replaced countdown) | ✅ | `feat(counter)` → `fix(reminder)` |
+| 9 | Songs: random from playlist on each page open | ✅ | `feat(music)` → `fix(songs)` |
 | 10 | Owner mode (add songs) | ✅ | `feat(owner): ...` |
 | 11 | Atmosphere: day/night, petals, hold-to-hug | ✅ | `feat(atmosphere): ...` |
 | 12 | PWA, icons, share card, 404, noindex | ✅ | `chore(finish): ...` |
@@ -69,20 +69,19 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Content: `moods` map
 - Acceptance: each mood shows its own message and at least one working action
 
-### Next-meet counter
-- `config.meetDate = '2026-12-19'`, IST
-- Days remaining, singular/plural, "today's the day" handling
-- Soft line: "a couple of months of us, and counting" (no invented day count)
-- Acceptance: correct number today; no date math errors
+### Little reminder (replaced countdown)
+- Rotating line from `reminders` in `js/data/content.js`, no repeats back-to-back
+- Subline: "no countdown, no conditions. just you."
+- Acceptance: changes across reloads; no date math
 
-### Daily song + playlist
-- `data/songs.json`: title, artist, youtube, optional note
-- One song per IST day; today's pick cached locally so later additions don't change it
+### Songs + playlist
+- `data/songs.json` is seeded from the real YouTube playlist (100 songs)
+- A random song is picked every time the page opens; shuffle re-rolls
 - Thumbnail + play button opens a `youtube-nocookie` embed modal, no autoplay on load
-- Shuffle overrides only today
+- Labelled "songs" everywhere, never "our songs"
 - Playlist links: YouTube + YouTube Music from `config.playlist`
 - Screen: `screen-music`, home card `btn-music`
-- Acceptance: works with empty list (gentle placeholder state); playlist links open
+- Acceptance: different song on reload; artwork and title visible; playlist links open
 
 ### Owner mode (add songs)
 - Hidden via long-press on music card or `?owner=1`
@@ -108,15 +107,15 @@ Status legend: ✅ done · 🔜 next · 💡 later
 
 ## Content to replace
 
-All personal text lives in `js/data/content.js` (or `data/songs.json`). Initial values are placeholders.
+All personal text lives in `js/data/content.js` (or `data/songs.json`).
 
-- [ ] 10–20 reasons for the jar
-- [ ] 5 open-when letters
-- [ ] 6 coupons
-- [ ] 10–15 daily notes
-- [ ] Starter songs in `data/songs.json`
-- [ ] Playlist link (already set in `config.js`)
-- [ ] Meet date (already set: 19 Dec 2026)
+- [x] Reasons jar rewritten from her voice / his actual reasons
+- [x] 5 open-when letters, laugh letter rewritten
+- [x] 4 coupons (movie on Discord, long call, free rant, stackable kiss)
+- [x] 14 daily notes rewritten
+- [x] 100 real songs seeded from the YouTube playlist
+- [x] Playlist link set in `config.js`
+- [x] Countdown removed; replaced with a little reminder card
 
 ## Later ideas (not in this pass)
 

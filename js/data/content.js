@@ -7,41 +7,39 @@ you don't have to do everything today
 dont let it get to your head : )`;
 
 export const dailyNotes = [
-    'today, i hope you felt even a little bit special. you do. ♡',
-    'your voice is my favorite sound. that is the whole note.',
-    'if today was weird, you still showed up. that is enough.',
-    'i like you in lowercase, in caps, and in every font there is.',
-    'somewhere in this day, i was thinking about you. probably more than once.',
-    'you are allowed to be tired and still be someone i adore.',
-    'the little things you tell me are my favorite things to remember.',
-    'if nobody else said it nicely today: i am really glad you exist.',
-    'i would choose your weird little opinions over a perfect day any time.',
-    'you make ordinary hours feel like they are going somewhere.',
-    'i hope you ate something good today. if not, we should fix that.',
-    'there is a version of us just being very silly on the couch. i am looking forward to it.',
-    'you do not have to earn my patience. it is just yours.',
-    'okay but genuinely, hearing from you makes any day better.',
+    "i don't need a reason to think about you. you just happen to be my favorite thought.",
+    'your voice is still the nicest thing i get to hear all day.',
+    "we can talk about literally nothing for hours and i still don't want it to end.",
+    "i am lucky to have you. not in a poetic way. in a 'i actually mean it' way.",
+    "the way your eyes look at me when you're being soft still gets me.",
+    'we skipped the awkward part somehow. we just went straight to being us.',
+    "whatever this thing is between us, i wouldn't trade it for anything.",
+    "you don't have to be interesting for me to want to talk to you. you just have to be you.",
+    'if today felt heavy, put it down for a bit. i am here.',
+    'i like that i can tell you the boring stuff and you actually care.',
+    'somehow you make even the weird silences feel warm.',
+    "i don't say it enough, but i am really glad you are mine.",
+    'on the days you doubt yourself, remember that i chose you. every time.',
+    'there is no version of this where i am not rooting for you.',
 ];
 
 export const reasons = [
-    'the way you laugh at your own joke before you finish telling it',
-    'how a two-word reply from you can change my whole mood',
-    'that you remember tiny things i forgot i even said',
-    'the way you call me out when i am being dumb, but kindly',
-    'your 2am voice notes that i have replayed too many times',
-    'how you say my name like it is a secret',
-    'that you send me the small, boring parts of your day',
-    'your opinions about songs that i secretly agree with',
-    'the way you pretend not to care and then care the most',
-    'that you let me be soft without making it weird',
-    'how you turn a normal conversation into an inside joke',
-    'the fact that you are still here when i am being a lot',
-    'your "okay" that somehow feels like a hug',
-    'the way you get excited about tiny things',
-    'that you make me want to be a better person quietly',
-    'how you can be chaotic and comforting at the same time',
-    'the way you look at me when you think i am not looking',
-    'that with you, i never feel like i have to perform',
+    'i love hearing your voice. i do not care what you are saying, i just want to keep listening.',
+    'we can talk about literally anything and it never feels like a conversation with an ending.',
+    'your eyes. i do not have a better explanation than that.',
+    "this weird chemistry we have that i can't explain and honestly don't want to.",
+    'we never had an awkward phase. we just somehow landed in the right place.',
+    'i am lucky to have you. that is the simplest one and also the biggest one.',
+    'the way you stay even when i am being too much.',
+    'how you make an ordinary day feel like something actually happened.',
+];
+
+export const reminders = [
+    'i am lucky to have you ♡',
+    "you don't have to earn love here. it is just yours.",
+    'we never had an awkward phase, and i think that says everything.',
+    'your voice is my favorite sound.',
+    'whatever this is, i would not trade it.',
 ];
 
 export const openWhen = [
@@ -96,24 +94,23 @@ export const openWhen = [
     {
         id: 'laugh',
         label: 'open when you need to laugh',
-        emoji: '🤪',
-        title: 'emergency silliness',
+        emoji: '😌',
+        title: 'okay, silly time',
         body: [
-            'official statement: you are a menace and i am obsessed.',
-            'if you are reading this, i am probably being weird somewhere.',
-            'please send me a selfie of your face right now. no context needed.',
+            'you are not weird. you are just fun in a way most people do not get.',
+            'if today made you feel too serious, come be ridiculous with me for a minute.',
+            'i will tell you the worst joke i know and we can both groan together.',
+            'you are my favorite person to be dumb with ♡',
         ],
         song: null,
     },
 ];
 
 export const coupons = [
-    { id: 'movie', emoji: '🎬', title: 'movie night', description: 'you pick the film. i will never complain about the choice.' },
-    { id: 'dessert', emoji: '🍰', title: 'dessert run', description: 'anything you want, no questions, no sharing.' },
+    { id: 'movie', emoji: '🎬', title: 'discord movie night', description: 'voice channel, screen share, snacks in our own rooms. same movie, same stupid comments.' },
     { id: 'call', emoji: '☎️', title: 'long call', description: 'one call with no time limit and no "i have to go".' },
     { id: 'rant', emoji: '😤', title: 'one free rant', description: 'say everything. i will listen and take your side.' },
-    { id: 'date', emoji: '💌', title: 'you pick the date', description: 'wherever you want to go. i am just happy to be there.' },
-    { id: 'kiss', emoji: '😚', title: 'forehead kiss', description: 'redeemable on sight. no expiry date.' },
+    { id: 'kiss', emoji: '😚', title: 'forehead kiss', description: 'every tap adds one. there is no upper limit. i am not counting.' },
 ];
 
 export const moods = {
@@ -129,7 +126,7 @@ export const moods = {
     meh: {
         emoji: '😶',
         label: 'meh',
-        message: 'okay days are okay. you do not have to be amazing every single day.',
+        message: "okay days are okay too, we dont have to be amazing every single day (and even when you're not trying, you're amazing to me)",
         actions: [
             { label: 'today\'s note', feature: 'daily-note' },
             { label: 'a hug', screen: 'hug' },
@@ -138,7 +135,7 @@ export const moods = {
     sad: {
         emoji: '😢',
         label: 'sad',
-        message: 'come here. i am holding you from right here. you can tell me or you can just sit with me.',
+        message: 'come here baby, i am here for you, you can tell me what is bothering you my love, call me, text me, or just be with me, i am here',
         actions: [
             { label: 'a big hug', screen: 'hug' },
             { label: 'open when...', screen: 'open-when' },
@@ -165,13 +162,23 @@ export const moods = {
     silly: {
         emoji: '🤪',
         label: 'silly',
-        message: 'there she is. my favorite chaos. let us do something stupid.',
+        message: 'ohhhh we feeling silly ? lets do something stupid',
         actions: [
-            { label: 'a game', screen: 'game' },
+            { label: 'a game', feature: 'flappy' },
             { label: 'reasons jar', screen: 'reasons' },
         ],
     },
 };
+
+export const hugGifs = [
+    'https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdnY4ZG5saHBnMzMwMHVqYXZ0ZmV4dHhsM2tsNWFiYXRzczF0bXhxNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/axdG5dnKJ9MtO/giphy.gif',
+    'https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdnY4ZG5saHBnMzMwMHVqYXZ0ZmV4dHhsM2tsNWFiYXRzczF0bXhxNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/1FkCqpyObTuo0/giphy.gif',
+    'https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdnY4ZG5saHBnMzMwMHVqYXZ0ZmV4dHhsM2tsNWFiYXRzczF0bXhxNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Gf54zTxt2QKru/giphy.gif',
+    'https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdnY4ZG5saHBnMzMwMHVqYXZ0ZmV4dHhsM2tsNWFiYXRzczF0bXhxNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/CjzllG1RAnY3K/giphy.gif',
+    'https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXN5dHI4djJ3Ym1zdGZ0enZldmZycGFqbDh1cnBhYngydjJsZ2NxNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/1rudJ12avYIrSB0hiJ/giphy.gif',
+    'https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXN5dHI4djJ3Ym1zdGZ0enZldmZycGFqbDh1cnBhYngydjJsZ2NxNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xMexZDCsE4ynTGefgZ/200.gif',
+    'https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXN5dHI4djJ3Ym1zdGZ0enZldmZycGFqbDh1cnBhYngydjJsZ2NxNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/KtLmyGP6MZN3FMaAJt/200.gif',
+];
 
 export const insideJokes = [
     'we are both very normal about this ♡',

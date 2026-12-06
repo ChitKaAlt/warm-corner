@@ -53,13 +53,13 @@
                 </details>
 
                 <div class="mood-block">
-                    <div class="mood-question">how's my girl right now?</div>
+                    <div class="mood-question">how's my baby right now?</div>
                     <div class="mood-row" id="mood-row"></div>
                 </div>
 
-                <div class="counter-strip">
-                    <div class="counter-main" id="counter-main" aria-live="polite">counting down ♡</div>
-                    <div class="counter-sub">a couple of months of us, and counting ♡</div>
+                <div class="reminder-strip">
+                    <div class="counter-main" id="reminder-main" aria-live="polite">i am lucky to have you ♡</div>
+                    <div class="counter-sub">no countdown, no conditions. just you.</div>
                 </div>
 
                 <button class="feature-card daily-card" id="btn-daily-note">
@@ -74,8 +74,8 @@
                 <button class="feature-card" id="btn-music">
                     <span class="feature-emoji">🎶</span>
                     <span class="feature-copy">
-                        <span class="feature-kicker">today's song</span>
-                        <span class="feature-label" id="home-song-label">our songs ♡</span>
+                        <span class="feature-kicker">songs</span>
+                        <span class="feature-label" id="home-song-label">songs ♡</span>
                     </span>
                     <span class="feature-arrow">→</span>
                 </button>
@@ -99,7 +99,13 @@
                 </button>
 
                 <button class="feature-card" id="btn-reasons">
-                    <span class="feature-emoji">🫙</span>
+                    <span class="feature-emoji">
+                        <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+                            <rect x="12" y="4" width="16" height="4" rx="2" fill="#E8D5C4" stroke="#5A4141" stroke-width="1.5" />
+                            <path d="M9 10 Q20 13 31 10 L28 35 Q20 38 12 35 Z" fill="#FDEEF3" stroke="#5A4141" stroke-width="1.8" stroke-linejoin="round" />
+                            <path d="M14 18 h12 M15 24 h10" stroke="#C95C68" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                    </span>
                     <span class="feature-copy">
                         <span class="feature-kicker">a little jar</span>
                         <span class="feature-label">reasons i like you</span>
@@ -187,6 +193,11 @@
                 </div>
                 <div class="hug-actions">
                     <button class="btn btn-primary" id="hug-ok-btn">okay okay ♡</button>
+                    <button class="btn btn-soft btn-small" id="hug-gif-btn">show me a hug ♡</button>
+                </div>
+                <div class="hug-gif-wrap" id="hug-gif-wrap" hidden>
+                    <img class="hug-gif" id="hug-gif" alt="a hug" />
+                    <button class="btn btn-tiny" id="hug-gif-again">another one ♡</button>
                 </div>
             </div>
             <div id="hug-hearts-container" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
@@ -279,7 +290,7 @@
         <div id="screen-music" class="screen">
             <button class="back-btn" id="music-back-btn">← home</button>
             <div class="screen-content scrollable">
-                <div class="itinerary-title handwritten">🎶 our songs</div>
+                <div class="itinerary-title handwritten">🎶 songs</div>
                 <div id="song-card" class="song-card"></div>
                 <button class="btn btn-soft btn-small" id="song-shuffle">not feeling it — shuffle ♡</button>
                 <div class="playlist-links">
@@ -316,7 +327,7 @@
         <div id="screen-reasons" class="screen">
             <button class="back-btn" id="reasons-back-btn">← home</button>
             <div class="screen-content scrollable">
-                <div class="itinerary-title handwritten">🫙 reasons i like you</div>
+                <div class="itinerary-title handwritten">♡ reasons i like you</div>
                 <div class="jar-wrap" id="jar-wrap" role="button" tabindex="0" aria-label="pick a reason">
                     <svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
                         <rect x="44" y="18" width="72" height="16" rx="8" fill="#E8D5C4" stroke="#5A4141" stroke-width="3" />

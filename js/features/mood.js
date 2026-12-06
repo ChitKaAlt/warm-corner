@@ -2,6 +2,7 @@ import { $ } from '../utils.js';
 import { showScreen } from '../navigation.js';
 import { moods } from '../data/content.js';
 import { el, openSheet, vibrate } from '../lib/ui.js';
+import { startFlappy } from '../games/flappy.js';
 
 export function setupMood() {
     const row = $('mood-row');
@@ -22,6 +23,10 @@ export function setupMood() {
                 document.querySelectorAll('.mood-pill').forEach(p => p.classList.remove('active'));
                 if (actionBtn.dataset.actionScreen) showScreen(actionBtn.dataset.actionScreen);
                 if (actionBtn.dataset.actionFeature === 'daily-note') $('btn-daily-note')?.click();
+                if (actionBtn.dataset.actionFeature === 'flappy') {
+                    showScreen('game');
+                    setTimeout(startFlappy, 100);
+                }
             });
         });
         row.appendChild(pill);

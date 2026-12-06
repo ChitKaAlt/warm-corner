@@ -5,9 +5,18 @@ import { getStore, setStore, removeStore } from '../lib/storage.js';
 import { el, openSheet, toast, vibrate, istParts } from '../lib/ui.js';
 
 const storeKey = 'redeemedCoupons';
+const countKey = 'couponCounts';
 
 function redeemed() {
     return getStore(storeKey, {});
+}
+
+function counts() {
+    return getStore(countKey, {});
+}
+
+function isStackable(coupon) {
+    return coupon.id === 'kiss';
 }
 
 function render() {
@@ -15,28 +24,45 @@ function render() {
     if (!grid) return;
     grid.innerHTML = '';
     const used = redeemed();
+    const tally = counts();
 
     coupons.forEach((coupon) => {
-        const isUsed = Boolean(used[coupon.id]);
+        const stackable = isStackable(coupon);
+        const count = tally[coupon.id] || 0;
+        const isUsed = !stackable && Boolean(used[coupon.id]);
         const ticket = el('button', `coupon${isUsed ? ' used' : ''}`);
         ticket.type = 'button';
         ticket.appendChild(el('span', 'coupon-emoji', coupon.emoji));
         ticket.appendChild(el('span', 'coupon-title', coupon.title));
         ticket.appendChild(el('span', 'coupon-desc', coupon.description));
-        if (isUsed) ticket.appendChild(el('span', 'coupon-stamp', `redeemed ♡ ${used[coupon.id]}`));
-        else ticket.appendChild(el('span', 'coupon-cta', 'tap to redeem →'));
-        ticket.addEventListener('click', () => openCoupon(coupon, isUsed));
+        if (stackable && count > 0) ticket.appendChild(el('span', 'coupon-stamp', `x${count} ♡`));
+        else if (isUsed) ticket.appendChild(el('span', 'coupon-stamp', `redeemed ♡ ${used[coupon.id]}`));
+        else ticket.appendChild(el('span', 'coupon-cta', stackable ? 'tap to add one ♡' : 'tap to redeem →'));
+        ticket.addEventListener('click', () => openCoupon(coupon, isUsed, count));
         grid.appendChild(ticket);
     });
 }
 
-function openCoupon(coupon, isUsed) {
+function openCoupon(coupon, isUsed, count) {
     const wrap = el('div', 'coupon-sheet');
     wrap.appendChild(el('div', 'coupon-emoji big', coupon.emoji));
     wrap.appendChild(el('h3', 'letter-title handwritten', coupon.title));
     wrap.appendChild(el('p', 'letter-line', coupon.description));
 
-    if (isUsed) {
+    if (isStackable(coupon)) {
+        wrap.appendChild(el('p', 'coupon-used-note', count > 0 ? `you have ${count} waiting ♡` : 'one is waiting to be given ♡'));
+        const btn = el('button', 'btn btn-primary coupon-redeem', 'add one more ♡');
+        btn.addEventListener('click', () => {
+            const tally = counts();
+            tally[coupon.id] = (tally[coupon.id] || 0) + 1;
+            setStore(countKey, tally);
+            document.querySelector('.sheet-close')?.click();
+            render();
+            toast(`forehead kiss x${tally[coupon.id]} ♡`);
+            vibrate(14);
+        });
+        wrap.appendChild(btn);
+    } else if (isUsed) {
         wrap.appendChild(el('p', 'coupon-used-note', `already redeemed on ${redeemed()[coupon.id]} ♡`));
     } else {
         const btn = el('button', 'btn btn-primary coupon-redeem', 'redeem this ♡');
@@ -59,6 +85,7 @@ export function setupCoupons() {
     $('coupons-back-btn')?.addEventListener('click', () => showScreen('home'));
     $('coupon-reset')?.addEventListener('click', () => {
         removeStore(storeKey);
+        removeStore(countKey);
         render();
         toast('coupons are fresh again ♡');
     });

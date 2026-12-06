@@ -1,6 +1,7 @@
 import { $ } from '../utils.js';
 import { getStore, setStore } from '../lib/storage.js';
-import { istParts, el, toast, vibrate } from '../lib/ui.js';
+import { istParts, el, toast, vibrate, randomPick } from '../lib/ui.js';
+import { hugGifs } from '../data/content.js';
 import { startHugHearts } from './hug.js';
 
 function applyTheme() {
@@ -112,10 +113,30 @@ function initHugHold() {
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => heart.addEventListener(type, () => stop()));
 }
 
+function initHugGifs() {
+    const button = $('hug-gif-btn');
+    const again = $('hug-gif-again');
+    const wrap = $('hug-gif-wrap');
+    const image = $('hug-gif');
+    if (!button || !again || !wrap || !image) return;
+
+    const show = () => {
+        const picked = randomPick(hugGifs, 'lastHugGif', { getStore, setStore });
+        if (!picked) return;
+        image.src = picked.item;
+        wrap.hidden = false;
+        vibrate(8);
+    };
+
+    button.addEventListener('click', show);
+    again.addEventListener('click', show);
+}
+
 export function setupAtmosphere() {
     applyTheme();
     setInterval(applyTheme, 5 * 60 * 1000);
     startAmbient();
     initSoundToggle();
     initHugHold();
+    initHugGifs();
 }
