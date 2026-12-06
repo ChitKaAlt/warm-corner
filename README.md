@@ -84,6 +84,10 @@ Hidden panel (long-press on the music card or `?owner=1`). Stores a fine-grained
 4. Add `stopX()` to `js/navigation.js` teardown.
 5. Call `setupX()` in `main.js`, add `resizeX()` to the resize listener, bind a button to `showScreen('x')` followed by `startX()`.
 
+## PWA and metadata
+
+`manifest.webmanifest` + `sw.js` make the site installable. The service worker caches same-origin files only; third-party requests (fonts, YouTube) bypass it. Bump `CACHE` when core assets change. Icons and the share image are in `assets/` (generated with System.Drawing). `404.html` is a styled fallback, `og.png` is the Open Graph image, and `.nojekyll` prevents Jekyll processing on Pages. `robots: noindex, nofollow` keeps it out of search.
+
 ## Preview
 
 ES modules require HTTP(S); `file://` will not work. Serve the folder with any static server.

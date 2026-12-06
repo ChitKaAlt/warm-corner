@@ -18,7 +18,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 9 | Daily song + playlist | ✅ | `feat(music): ...` |
 | 10 | Owner mode (add songs) | ✅ | `feat(owner): ...` |
 | 11 | Atmosphere: day/night, petals, hold-to-hug | ✅ | `feat(atmosphere): ...` |
-| 12 | PWA, icons, share card, 404, noindex | 🔜 | `chore(finish): ...` |
+| 12 | PWA, icons, share card, 404, noindex | ✅ | `chore(finish): ...` |
 
 ## Feature specs
 

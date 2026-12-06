@@ -4,10 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes" />
     <meta name="theme-color" content="#FFF8F0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="a warm corner for Khushi ♡" />
+    <meta property="og:description" content="a little corner just for you ♡" />
+    <meta property="og:image" content="assets/og.png" />
     <title>a warm corner for Khushi ♡</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icon-192.png" />
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -50,7 +58,7 @@
                 </div>
 
                 <div class="counter-strip">
-                    <div class="counter-main" id="counter-main">counting down ♡</div>
+                    <div class="counter-main" id="counter-main" aria-live="polite">counting down ♡</div>
                     <div class="counter-sub">a couple of months of us, and counting ♡</div>
                 </div>
 
@@ -322,7 +330,7 @@
                     </svg>
                 </div>
                 <p class="jar-hint">tap the jar, baby ♡</p>
-                <div class="reason-card paper-note" id="reason-card" hidden>
+                <div class="reason-card paper-note" id="reason-card" aria-live="polite" hidden>
                     <p class="hand-note" id="reason-text"></p>
                     <p class="note-signoff">— and that is just one ♡</p>
                 </div>

@@ -1967,3 +1967,10 @@
             .night-glow { transition: none; }
             #screen-hug .hug-heart { animation: none; }
         }
+
+        /* ── accessibility ── */
+        :focus-visible {
+            outline: 3px solid var(--soft-red);
+            outline-offset: 3px;
+            border-radius: 12px;
+        }
