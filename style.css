@@ -1793,3 +1793,69 @@
             opacity: 0.75;
             margin-top: 3px;
         }
+
+        /* ── daily song ── */
+        .song-card {
+            width: 100%;
+            max-width: 400px;
+            margin: 14px 0;
+        }
+        .song-empty {
+            background: rgba(247, 214, 223, 0.45);
+            border-radius: 20px;
+            padding: 36px 20px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: var(--soft-red);
+        }
+        .song-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #FFFDF8;
+            border-radius: 20px;
+            padding: 12px;
+            box-shadow: inset 0 0 0 2px var(--baby-pink), 0 4px 14px rgba(201, 92, 104, 0.08);
+        }
+        .song-thumb {
+            position: relative;
+            width: 108px;
+            height: 82px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        .song-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .song-play {
+            position: absolute;
+            inset: 0;
+            border: none;
+            background: rgba(90, 65, 65, 0.18);
+            color: var(--cream);
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+        .song-play:active { background: rgba(90, 65, 65, 0.35); }
+        .song-info { min-width: 0; flex: 1; }
+        .song-kicker {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--soft-red);
+        }
+        .song-title { font-family: 'Dancing Script', cursive; font-size: 1.35rem; color: var(--brown); line-height: 1.15; }
+        .song-artist { font-family: 'Quicksand', sans-serif; font-size: 0.8rem; color: #6f5353; }
+        .song-note { font-size: 1.15rem; margin-top: 6px; }
+        #song-shuffle { margin-bottom: 12px; }
+        .playlist-links { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 4px; }
+        .playlist-links a { text-decoration: none; }
+        .song-player { padding-bottom: 8px; }
+        .song-player iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; display: block; }

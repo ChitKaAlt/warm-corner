@@ -60,6 +60,15 @@
                     <span class="feature-arrow">→</span>
                 </button>
 
+                <button class="feature-card" id="btn-music">
+                    <span class="feature-emoji">🎶</span>
+                    <span class="feature-copy">
+                        <span class="feature-kicker">today's song</span>
+                        <span class="feature-label" id="home-song-label">our songs ♡</span>
+                    </span>
+                    <span class="feature-arrow">→</span>
+                </button>
+
                 <button class="feature-card" id="btn-coupons">
                     <span class="feature-emoji">🎟️</span>
                     <span class="feature-copy">
@@ -218,6 +227,21 @@
                     <button class="ctrl-btn ctrl-down" data-dir="down">⬇</button>
                     <button class="ctrl-btn ctrl-right" data-dir="right">➡</button>
                 </div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN: MUSIC ─── -->
+        <div id="screen-music" class="screen">
+            <button class="back-btn" id="music-back-btn">← home</button>
+            <div class="screen-content scrollable">
+                <div class="itinerary-title handwritten">🎶 our songs</div>
+                <div id="song-card" class="song-card"></div>
+                <button class="btn btn-soft btn-small" id="song-shuffle">not feeling it — shuffle ♡</button>
+                <div class="playlist-links">
+                    <a class="btn btn-small" id="playlist-link" target="_blank" rel="noopener">open the full playlist →</a>
+                    <a class="btn btn-soft btn-small" id="playlist-music-link" target="_blank" rel="noopener">open in YouTube Music ♡</a>
+                </div>
+                <div style="height: 8px;"></div>
             </div>
         </div>
 
