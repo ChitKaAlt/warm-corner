@@ -8,11 +8,20 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
 /
 ├── index.html          # all screens as <div id="screen-*" class="screen">
 ├── style.css           # single stylesheet; palette tokens in :root at the bottom
+├── FEATURES.md         # product roadmap with per-feature specs
+├── data/
+│   └── songs.json      # song rotation; written by owner mode, fetched at runtime
 └── js/
     ├── main.js         # entry point: setup, global listeners, button bindings
     ├── navigation.js   # showScreen(id) + teardown of active features
     ├── state.js        # currentScreen, loop ids, flags
     ├── utils.js        # $() and canvas roundRect polyfill
+    ├── data/
+    │   ├── config.js   # name, timezone, meet date, playlist, repo settings
+    │   └── content.js  # all editable text (notes, reasons, letters, coupons, moods)
+    ├── lib/
+    │   ├── storage.js  # namespaced localStorage helpers
+    │   └── ui.js       # sheet/modal, toast, randomPick, IST date, youtubeId
     ├── features/
     │   ├── itinerary.js
     │   └── hug.js
@@ -36,6 +45,14 @@ Layout rule: screens use `justify-content: flex-start` with `.screen-content { m
 Each exports `setupX()`, `startX()`, `stopX()`, `resizeX()`. Setup binds events once from `main.js`. Loops save their `requestAnimationFrame` id in `state` (`gameLoopId`, `snakeLoopId`), and `stopX()` cancels it. `resizeX()` accounts for `devicePixelRatio`.
 
 Best scores: `localStorage` keys `flappyBest`, `snakeBest`.
+
+## Data layer
+
+`js/data/config.js` holds non-secret settings. `js/data/content.js` holds all editable text arrays. `data/songs.json` is fetched at runtime because owner mode commits to it directly. `js/lib/storage.js` prefixes every key with `config.storagePrefix`; `js/lib/ui.js` provides `openSheet()`, `toast()`, `randomPick()`, `istParts()` and `youtubeId()`.
+
+## Owner mode
+
+Hidden panel (long-press on the music card or `?owner=1`). Stores a fine-grained GitHub token in `localStorage` only, never in the repo. Commits new songs to `data/songs.json` on `main` via the Contents API, with SHA retry on conflict. Scope needed: Contents read/write on `ChitKaAlt/warm-corner`.
 
 ## Global listeners in main.js
 
