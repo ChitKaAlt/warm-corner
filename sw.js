@@ -1,4 +1,4 @@
-const CACHE = 'warm-corner-v1';
+const CACHE = 'warm-corner-v2';
 const CORE = [
     './',
     './index.html',
@@ -52,6 +52,10 @@ self.addEventListener('fetch', (event) => {
     if (event.request.method !== 'GET') return;
     const url = new URL(event.request.url);
     if (url.origin !== self.location.origin) return;
+    if (url.search) {
+        event.respondWith(fetch(event.request));
+        return;
+    }
 
     event.respondWith(
         caches.match(event.request).then((cached) => {
