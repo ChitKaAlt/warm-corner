@@ -1503,3 +1503,50 @@
             margin: 10px 0 4px;
             color: #6f5353;
         }
+
+        /* ── featured cards ── */
+        .feature-card {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            border: none;
+            border-radius: 20px;
+            padding: 14px 16px;
+            background: var(--baby-pink);
+            color: var(--brown);
+            cursor: pointer;
+            box-shadow: inset 0 0 0 2px rgba(255, 248, 240, 0.6), 0 4px 14px rgba(201, 92, 104, 0.08);
+            transition: transform 0.2s;
+        }
+        .feature-card:active { transform: scale(0.98); }
+        .feature-emoji { font-size: 1.8rem; line-height: 1; }
+        .feature-copy { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+        .feature-kicker {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--soft-red);
+        }
+        .feature-label {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            line-height: 1.3;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        .feature-arrow { font-size: 1.2rem; color: var(--soft-red); }
+        .note-signoff {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.25rem;
+            color: var(--soft-red);
+            margin-top: 12px;
+            text-align: right;
+        }
