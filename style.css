@@ -1768,3 +1768,28 @@
         @media (prefers-reduced-motion: reduce) {
             .mood-emoji { animation: none !important; }
         }
+
+        /* ── meet counter ── */
+        .counter-strip {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 18px;
+            background: linear-gradient(120deg, #FDEEF3, #F7D6DF);
+            text-align: center;
+            box-shadow: inset 0 0 0 2px rgba(255, 248, 240, 0.7);
+        }
+        .counter-main {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.55rem;
+            color: var(--soft-red);
+            line-height: 1.2;
+        }
+        .counter-sub {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.75rem;
+            color: var(--brown);
+            opacity: 0.75;
+            margin-top: 3px;
+        }

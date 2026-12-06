@@ -14,7 +14,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 5 | Open-when letters | ✅ | `feat(open-when): ...` |
 | 6 | Love coupons | ✅ | `feat(coupons): ...` |
 | 7 | Mood check-in | ✅ | `feat(mood): ...` |
-| 8 | Next-meet counter | 🔜 | `feat(counter): ...` |
+| 8 | Next-meet counter | ✅ | `feat(counter): ...` |
 | 9 | Daily song + playlist | 🔜 | `feat(music): ...` |
 | 10 | Owner mode (add songs) | 🔜 | `feat(owner): ...` |
 | 11 | Atmosphere: day/night, petals, hold-to-hug | 🔜 | `feat(atmosphere): ...` |
