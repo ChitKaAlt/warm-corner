@@ -2043,6 +2043,22 @@
         .kiss-title { font-size: 2rem; color: var(--soft-red); }
         .kiss-count { font-family: 'Quicksand', sans-serif; font-weight: 600; color: var(--brown); margin: 4px 0 14px; }
         .kiss-hint { font-family: 'Caveat', cursive; font-size: 1.2rem; color: var(--soft-red); margin-top: 12px; }
+        .kiss-gif-wrap {
+            width: 100%;
+            max-width: 300px;
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .kiss-gif-wrap[hidden] { display: none; }
+        .kiss-gif {
+            width: 100%;
+            border-radius: 18px;
+            display: block;
+            box-shadow: 0 6px 18px rgba(90, 65, 65, 0.12);
+        }
         @media (prefers-reduced-motion: reduce) {
             .kiss-main, .kiss-main.pop, .kiss-particle { animation: none !important; }
         }

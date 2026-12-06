@@ -40,6 +40,19 @@ export const reminders = [
     'we never had an awkward phase, and i think that says everything.',
     'your voice is my favorite sound.',
     'whatever this is, i would not trade it.',
+    'i love that we can talk about literally anything.',
+    'your eyes. that is the whole line.',
+    'this weird chemistry still makes me stupid.',
+    'you are not a phase. you are the whole plot.',
+    'if i had to pick one person to be soft with, it would be you.',
+    'you make ordinary days feel like they count.',
+    'i am glad you are mine. quietly, but really.',
+    'even the boring parts are my favorite parts with you.',
+    "you don't have to be amazing every day. i am still here.",
+    'i would listen to your voice about nothing forever.',
+    'we skipped awkward and went straight to home.',
+    'you are my favorite person to be dumb with.',
+    'some people feel like luck. you feel like coming home.',
 ];
 
 export const openWhen = [
@@ -180,6 +193,18 @@ export const hugGifs = [
     'https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXN5dHI4djJ3Ym1zdGZ0enZldmZycGFqbDh1cnBhYngydjJsZ2NxNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/1rudJ12avYIrSB0hiJ/giphy.gif',
     'https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXN5dHI4djJ3Ym1zdGZ0enZldmZycGFqbDh1cnBhYngydjJsZ2NxNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xMexZDCsE4ynTGefgZ/200.gif',
     'https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXN5dHI4djJ3Ym1zdGZ0enZldmZycGFqbDh1cnBhYngydjJsZ2NxNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/KtLmyGP6MZN3FMaAJt/200.gif',
+];
+
+export const kissGifs = [
+    'https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWVobGtjNDRmNnAxZHZqYnE5bTJ3MXE4OTZobXZkYjl0bnhhNzZjdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/W1hd3uXRIbddu/200.gif',
+    'https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWVobGtjNDRmNnAxZHZqYnE5bTJ3MXE4OTZobXZkYjl0bnhhNzZjdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/naAaDvbAoOYdW/giphy.gif',
+    'https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWVobGtjNDRmNnAxZHZqYnE5bTJ3MXE4OTZobXZkYjl0bnhhNzZjdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/TFwEi08NRQXao/200.gif',
+    'https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWVobGtjNDRmNnAxZHZqYnE5bTJ3MXE4OTZobXZkYjl0bnhhNzZjdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/NkyzKz5kEOvNZ6RwD4/giphy.gif',
+    'https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWVobGtjNDRmNnAxZHZqYnE5bTJ3MXE4OTZobXZkYjl0bnhhNzZjdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/PPEFC1OJZvo2Zs3mrT/giphy.gif',
+    'https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExOWhkMTFyanNwcjlhcDIzMjlmbGlrYXc4YWkwcWpnaHJwdWVpczVpZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/wHdGKwzqZGsLK/200.gif',
+    'https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOWhkMTFyanNwcjlhcDIzMjlmbGlrYXc4YWkwcWpnaHJwdWVpczVpZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/12vuLRThqQJZNwYFvj/giphy.gif',
+    'https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOWhkMTFyanNwcjlhcDIzMjlmbGlrYXc4YWkwcWpnaHJwdWVpczVpZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/PBbFIL4bF8uS4/giphy.gif',
+    'https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExOWhkMTFyanNwcjlhcDIzMjlmbGlrYXc4YWkwcWpnaHJwdWVpczVpZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/vGui2cVNUAqti/200.gif',
 ];
 
 export const insideJokes = [

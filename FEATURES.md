@@ -102,7 +102,8 @@ Status legend: ✅ done · 🔜 next · 💡 later
 ### Virtual kiss
 - Screen `screen-kiss`, home card `btn-kiss`
 - Tap sends a kiss: floating 💋/♡ particles, pop animation, count stored locally
-- Acceptance: count persists across reload; reduced-motion disables particle movement
+- "show me cute kisses ♡" shows random cat/couple kiss GIFs from `kissGifs`, with "another one ♡"
+- Acceptance: count persists across reload; GIFs load; reduced-motion disables particle movement
 
 ### Contact buttons
 - Sad and silly mood responses include a "message me ♡" link
