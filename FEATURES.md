@@ -13,7 +13,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 4 | Reasons jar | ✅ | `feat(reasons): ...` |
 | 5 | Open-when letters | ✅ | `feat(open-when): ...` |
 | 6 | Love coupons | ✅ | `feat(coupons): ...` |
-| 7 | Mood check-in | 🔜 | `feat(mood): ...` |
+| 7 | Mood check-in | ✅ | `feat(mood): ...` |
 | 8 | Next-meet counter | 🔜 | `feat(counter): ...` |
 | 9 | Daily song + playlist | 🔜 | `feat(music): ...` |
 | 10 | Owner mode (add songs) | 🔜 | `feat(owner): ...` |

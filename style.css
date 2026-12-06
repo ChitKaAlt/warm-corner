@@ -1731,3 +1731,40 @@
         .coupon-sheet { text-align: center; padding-bottom: 8px; }
         .coupon-redeem { margin-top: 12px; width: 100%; }
         .coupon-used-note { font-family: 'Dancing Script', cursive; font-size: 1.2rem; color: var(--soft-red); margin-top: 12px; }
+
+        /* ── mood check-in ── */
+        .mood-block {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 14px;
+        }
+        .mood-question {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.35rem;
+            color: var(--brown);
+            text-align: center;
+        }
+        .mood-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 8px;
+        }
+        .mood-pill { font-size: 0.8rem; min-height: 38px; padding: 7px 12px; }
+        .mood-response { text-align: center; padding-bottom: 10px; }
+        .mood-emoji { font-size: 3.2rem; margin-bottom: 8px; animation: mood-bob 2.6s ease-in-out infinite; }
+        @keyframes mood-bob {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        .mood-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .mood-emoji { animation: none !important; }
+        }
