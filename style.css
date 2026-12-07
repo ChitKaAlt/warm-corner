@@ -2003,6 +2003,137 @@
             box-shadow: 0 6px 18px rgba(90, 65, 65, 0.12);
         }
 
+        /* ── cozy room ── */
+        .room-wrap {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 12px;
+        }
+        .room-hint {
+            font-family: 'Caveat', cursive;
+            font-size: 1.25rem;
+            color: var(--soft-red);
+            text-align: center;
+            margin-bottom: 2px;
+        }
+        .room-scene {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 400 / 520;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(90, 65, 65, 0.12), inset 0 0 0 3px rgba(255, 248, 240, 0.8);
+            background: #F6E7DF;
+        }
+        .room-art {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .room-hotspot {
+            position: absolute;
+            border: none;
+            background: transparent;
+            border-radius: 14px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .room-hotspot:active {
+            background: rgba(255, 248, 240, 0.3);
+            box-shadow: 0 0 0 3px rgba(201, 92, 104, 0.25);
+        }
+        .room-hotspot:focus-visible {
+            background: rgba(255, 248, 240, 0.25);
+            outline-offset: 1px;
+        }
+        .room-window { left: 5.5%; top: 5.5%; width: 29%; height: 20%; }
+        .room-door { left: 4%; top: 32%; width: 20%; height: 33%; }
+        .room-clipboard { left: 24.5%; top: 33%; width: 9%; height: 9.5%; }
+        .room-corkboard { left: 37.5%; top: 24%; width: 27%; height: 16%; }
+        .room-jar { left: 69%; top: 17%; width: 12%; height: 12%; }
+        .room-lamp { left: 87%; top: 50%; width: 10%; height: 20%; }
+        .room-couch { left: 16.5%; top: 66%; width: 39%; height: 18%; }
+        .room-record { left: 58%; top: 58%; width: 22%; height: 19%; }
+        .room-bed { left: 63.5%; top: 72%; width: 33%; height: 15%; }
+        .room-tv { left: 4%; top: 70.5%; width: 13%; height: 13%; }
+        .room-mirror { left: 83.5%; top: 27.5%; width: 13%; height: 14%; }
+
+        .room-sticky {
+            position: absolute;
+            left: 65.5%;
+            top: 42.5%;
+            width: 18.5%;
+            min-height: 10.5%;
+            padding: 5px 4px;
+            background: #FFF3B0;
+            color: var(--brown);
+            font-family: 'Caveat', cursive;
+            font-size: 0.6rem;
+            line-height: 1.05;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-2deg);
+            box-shadow: 0 3px 8px rgba(90, 65, 65, 0.12);
+            pointer-events: none;
+        }
+        #app.night .room-hotspot.room-lamp {
+            background: radial-gradient(circle, rgba(249, 217, 167, 0.45), transparent 70%);
+        }
+        #app.night .room-window {
+            background: rgba(90, 65, 65, 0.16);
+        }
+        #reminder-main.pop { animation: reason-pop 0.35s cubic-bezier(0.2, 1.3, 0.4, 1); }
+        .window-weather {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.78rem;
+            color: #6f5353;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(201, 92, 104, 0.25);
+        }
+        .room-choice { text-align: center; padding-bottom: 8px; }
+        .room-choice-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .room-drawer {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 16px;
+        }
+        .room-drawer summary {
+            list-style: none;
+            cursor: pointer;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.25rem;
+            color: var(--soft-red);
+            padding: 10px 16px;
+            border-radius: 40px;
+            background: rgba(247, 214, 223, 0.55);
+            box-shadow: inset 0 0 0 2px rgba(255, 248, 240, 0.6);
+        }
+        .room-drawer summary::-webkit-details-marker { display: none; }
+        .room-drawer summary::after { content: ' ♡'; }
+        .room-drawer[open] summary { margin-bottom: 12px; }
+        .room-drawer .feature-card { margin-top: 10px; }
+        .room-drawer .home-cards { margin-top: 12px; }
+
+        @media (max-height: 700px) {
+            .room-wrap { max-width: 340px; }
+            .room-hint { font-size: 1.05rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .room-hotspot { transition: none; }
+        }
+
         /* ── virtual kiss ── */
         .kiss-stage {
             position: relative;

@@ -20,6 +20,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 11 | Atmosphere: day/night, petals, hold-to-hug | ✅ | `feat(atmosphere): ...` |
 | 12 | PWA, icons, share card, 404, noindex | ✅ | `chore(finish): ...` |
 | 13 | Virtual kiss | ✅ | `fix(kiss): ...` |
+| 14 | Cozy room home + everything drawer | ✅ | `feat(room): ...` |
 
 ## Feature specs
 
@@ -98,6 +99,13 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Hold-to-hug: press and hold → progress ring + tighter hug
 - Optional UI sound toggle, off by default
 - Acceptance: reduced-motion disables movement; hug still works normally
+
+### Cozy room
+- Home uses an SVG room with transparent hotspot buttons over the furniture
+- Window → daily note + weather; lamp → new reminder; record → songs; jar → reasons; bed → quiet; door → open-when; couch → hug; mirror → kiss; TV → games; clipboard → checklist; corkboard → coupons
+- Calendar and table newspaper are visual only until their features land
+- "show everything" drawer keeps the old card grid for discoverability and keyboard access
+- Acceptance: every hotspot opens the right screen; sticky reminder cycles; drawer works; reduced motion respected
 
 ### Virtual kiss
 - Screen `screen-kiss`, home card `btn-kiss`

@@ -23,6 +23,8 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
     │   ├── storage.js  # namespaced localStorage helpers
     │   └── ui.js       # sheet/modal, toast, randomPick, IST date, youtubeId
     ├── features/
+    │   ├── home.js
+    │   ├── room.js       # cozy room hotspots -> existing feature buttons
     │   ├── itinerary.js
     │   └── hug.js
     └── games/

@@ -23,6 +23,19 @@ export const dailyNotes = [
     'there is no version of this where i am not rooting for you.',
 ];
 
+export const weatherLines = [
+    'today: warm, with a 100% chance of being loved.',
+    'today: soft light, low effort, high love.',
+    'today: a little cloudy, but you are the sun. obviously.',
+    'today: perfect weather for doing absolutely nothing together.',
+    'today: mild chaos, followed by forehead kisses.',
+    'today: cozy. bring a blanket.',
+    'today: 0% chance of me not thinking about you.',
+    'today: bright, with a chance of sudden hugs.',
+    'today: quiet, warm, and yours.',
+    'today: the kind of day that feels better with you in it.',
+];
+
 export const reasons = [
     'i love hearing your voice. i do not care what you are saying, i just want to keep listening.',
     'we can talk about literally anything and it never feels like a conversation with an ending.',

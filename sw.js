@@ -1,4 +1,4 @@
-const CACHE = 'warm-corner-v6';
+const CACHE = 'warm-corner-v7';
 const CORE = [
     './',
     './index.html',
@@ -17,6 +17,7 @@ const CORE = [
     './js/lib/storage.js',
     './js/lib/ui.js',
     './js/features/home.js',
+    './js/features/room.js',
     './js/features/dailyNote.js',
     './js/features/reasons.js',
     './js/features/openWhen.js',

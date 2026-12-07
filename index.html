@@ -31,44 +31,155 @@
         <!-- ─── SCREEN 1: HOME ─── -->
         <div id="screen-home" class="screen active">
             <div class="screen-content scrollable">
-                <div class="illustration home-illustration">
-                    <svg viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="10" y="15" width="120" height="75" rx="5" fill="#E8D5C4" stroke="#5A4141" stroke-width="3" stroke-linejoin="round" />
-                        <path d="M10 15 L70 55 L130 15" stroke="#5A4141" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M70 55 L70 90" stroke="#5A4141" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round" />
-                        <path d="M70 62 C70 62 58 52 58 46 C58 41 62 38 67 42.5 C70 45 70 45 70 45 C70 45 70 45 73 42.5 C78 38 82 41 82 46 C82 52 70 62 70 62 Z" fill="#C95C68" stroke="#5A4141" stroke-width="2" stroke-linejoin="round" />
-                    </svg>
-                </div>
                 <div class="home-eyebrow">a little corner just for you</div>
                 <div class="big-hello handwritten">
                     hey, <span class="name">Khushi</span> ♡
                 </div>
                 <div class="home-greeting" id="home-greeting">good to see you</div>
                 <div class="sub-text">
-                    some days are louder than others. come pick whatever you need ♡
+                    some days are louder than others. come hang out in our little room ♡
                 </div>
-                <details class="rough-day">
-                    <summary>the long version, if today is one of those days</summary>
-                    <pre class="rough-day-text" id="rough-day-text"></pre>
-                </details>
+
+                <div class="room-wrap">
+                    <div class="room-hint">tap around the room ♡</div>
+                    <div class="room-scene" id="room-scene">
+                        <svg class="room-art" viewBox="0 0 400 520" role="img" aria-label="a cozy little room">
+                            <!-- wall + floor -->
+                            <rect x="0" y="0" width="400" height="340" fill="#F6E7DF" />
+                            <rect x="0" y="340" width="400" height="180" fill="#EAD1C3" />
+                            <rect x="0" y="334" width="400" height="10" fill="#D9B8A8" />
+                            <ellipse cx="200" cy="455" rx="140" ry="45" fill="#F7D6DF" opacity="0.55" />
+
+                            <!-- window -->
+                            <rect x="24" y="32" width="112" height="96" rx="8" fill="#CDE6EA" stroke="#5A4141" stroke-width="3" />
+                            <path d="M80 32 V128 M24 80 H136" stroke="#5A4141" stroke-width="3" />
+                            <path d="M36 112 Q52 96 68 112" stroke="#FFF8F0" stroke-width="4" fill="none" opacity="0.85" />
+                            <circle cx="110" cy="56" r="12" fill="#F9D9A7" opacity="0.9" />
+                            <path d="M16 28 Q34 50 30 132 L16 132 Z" fill="#E9A9B8" opacity="0.8" />
+                            <path d="M144 28 Q126 50 130 132 L144 132 Z" fill="#E9A9B8" opacity="0.8" />
+                            <rect x="14" y="24" width="132" height="6" rx="3" fill="#5A4141" />
+
+                            <!-- fairy lights -->
+                            <path d="M150 24 Q220 54 290 24" stroke="#C95C68" stroke-width="2" fill="none" opacity="0.45" />
+                            <circle cx="180" cy="39" r="3" fill="#F9D9A7" />
+                            <circle cx="220" cy="48" r="3" fill="#F7D6DF" />
+                            <circle cx="260" cy="39" r="3" fill="#F9D9A7" />
+
+                            <!-- calendar -->
+                            <rect x="300" y="40" width="64" height="74" rx="6" fill="#FFFDF8" stroke="#5A4141" stroke-width="3" />
+                            <rect x="300" y="40" width="64" height="18" rx="6" fill="#E9A9B8" />
+                            <text x="332" y="54" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="9" font-weight="700" fill="#5A4141">DEC</text>
+                            <text x="332" y="90" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="24" font-weight="700" fill="#C95C68">19</text>
+                            <path d="M332 96 C332 96 326 91 326 88 C326 85 329 84 332 86 C335 84 338 85 338 88 C338 91 332 96 332 96 Z" fill="#C95C68" />
+
+                            <!-- mirror -->
+                            <ellipse cx="360" cy="180" rx="24" ry="34" fill="#EAF3F4" stroke="#5A4141" stroke-width="3" />
+                            <path d="M346 166 Q360 158 374 166" stroke="#FFF8F0" stroke-width="3" fill="none" opacity="0.9" />
+
+                            <!-- shelf + jar -->
+                            <rect x="282" y="132" width="100" height="8" rx="4" fill="#E8D5C4" stroke="#5A4141" stroke-width="2" />
+                            <rect x="310" y="98" width="34" height="32" rx="7" fill="#FDEEF3" stroke="#5A4141" stroke-width="2.5" />
+                            <rect x="315" y="94" width="24" height="6" rx="3" fill="#E8D5C4" stroke="#5A4141" stroke-width="1.5" />
+                            <path d="M318 110 h18 M319 118 h15" stroke="#C95C68" stroke-width="1.5" stroke-linecap="round" />
+                            <rect x="296" y="112" width="8" height="20" rx="2" fill="#E9A9B8" />
+                            <rect x="348" y="106" width="8" height="26" rx="2" fill="#8FAF8A" />
+
+                            <!-- corkboard -->
+                            <rect x="152" y="128" width="104" height="76" rx="6" fill="#E8D5C4" stroke="#5A4141" stroke-width="3" />
+                            <rect x="162" y="138" width="34" height="24" rx="2" fill="#FFFDF8" stroke="#C95C68" stroke-width="1.5" transform="rotate(-4 179 150)" />
+                            <rect x="204" y="142" width="38" height="22" rx="2" fill="#F7D6DF" stroke="#C95C68" stroke-width="1.5" transform="rotate(3 223 153)" />
+                            <rect x="174" y="172" width="46" height="18" rx="2" fill="#FDEEF3" stroke="#C95C68" stroke-width="1.5" transform="rotate(-2 197 181)" />
+                            <circle cx="179" cy="142" r="2.5" fill="#C95C68" /><circle cx="223" cy="146" r="2.5" fill="#C95C68" /><circle cx="197" cy="176" r="2.5" fill="#C95C68" />
+
+                            <!-- door -->
+                            <rect x="18" y="170" width="78" height="170" rx="6" fill="#FFF8F0" stroke="#5A4141" stroke-width="3" />
+                            <rect x="26" y="178" width="62" height="154" rx="3" fill="#FDEEF3" stroke="#E9A9B8" stroke-width="2" />
+                            <circle cx="84" cy="255" r="4" fill="#C95C68" />
+                            <path d="M40 196 C40 196 34 191 34 188 C34 185 37 184 40 186 C43 184 46 185 46 188 C46 191 40 196 40 196 Z" fill="#E9A9B8" />
+
+                            <!-- clipboard -->
+                            <rect x="100" y="176" width="32" height="44" rx="3" fill="#FFFDF8" stroke="#5A4141" stroke-width="2" />
+                            <rect x="108" y="172" width="16" height="6" rx="3" fill="#E9A9B8" stroke="#5A4141" stroke-width="1.5" />
+                            <path d="M107 188 h18 M107 195 h18 M107 202 h12" stroke="#C95C68" stroke-width="1.5" stroke-linecap="round" />
+
+                            <!-- couch -->
+                            <rect x="70" y="360" width="150" height="62" rx="18" fill="#E9A9B8" stroke="#5A4141" stroke-width="3" />
+                            <rect x="82" y="348" width="126" height="26" rx="12" fill="#F7D6DF" stroke="#5A4141" stroke-width="2.5" />
+                            <rect x="88" y="382" width="52" height="30" rx="8" fill="#FFF8F0" stroke="#5A4141" stroke-width="2" />
+                            <rect x="146" y="382" width="52" height="30" rx="8" fill="#F7D6DF" stroke="#5A4141" stroke-width="2" />
+                            <rect x="80" y="416" width="12" height="18" rx="4" fill="#5A4141" />
+                            <rect x="198" y="416" width="12" height="18" rx="4" fill="#5A4141" />
+
+                            <!-- record player -->
+                            <rect x="236" y="330" width="82" height="8" rx="4" fill="#E8D5C4" stroke="#5A4141" stroke-width="2" />
+                            <rect x="244" y="338" width="8" height="60" fill="#5A4141" />
+                            <rect x="308" y="338" width="8" height="60" fill="#5A4141" />
+                            <rect x="248" y="306" width="58" height="26" rx="5" fill="#5A4141" />
+                            <circle cx="266" cy="319" r="10" fill="#E9A9B8" stroke="#FFF8F0" stroke-width="2" />
+                            <circle cx="292" cy="319" r="5" fill="#E9A9B8" />
+
+                            <!-- bed -->
+                            <rect x="258" y="390" width="126" height="56" rx="10" fill="#FFF8F0" stroke="#5A4141" stroke-width="3" />
+                            <rect x="258" y="380" width="126" height="24" rx="10" fill="#F7D6DF" stroke="#5A4141" stroke-width="2.5" />
+                            <rect x="268" y="402" width="42" height="22" rx="7" fill="#FFFDF8" stroke="#5A4141" stroke-width="2" />
+                            <path d="M258 428 H384" stroke="#C95C68" stroke-width="3" stroke-dasharray="6 5" />
+
+                            <!-- lamp -->
+                            <path d="M356 268 L376 268 L370 292 L362 292 Z" fill="#F7D6DF" stroke="#5A4141" stroke-width="2.5" />
+                            <rect x="364" y="292" width="4" height="66" fill="#5A4141" />
+                            <ellipse cx="366" cy="360" rx="16" ry="5" fill="#E8D5C4" stroke="#5A4141" stroke-width="2" />
+                            <circle cx="366" cy="270" r="20" fill="#F9D9A7" opacity="0.3" />
+
+                            <!-- plant -->
+                            <path d="M34 320 Q28 300 40 288 Q48 306 42 320 Z" fill="#8FAF8A" />
+                            <path d="M44 320 Q52 296 64 300 Q58 314 50 322 Z" fill="#A8C3A0" />
+                            <path d="M30 320 H62 L58 344 H34 Z" fill="#C95C68" stroke="#5A4141" stroke-width="2" />
+
+                            <!-- little tv / console -->
+                            <rect x="20" y="372" width="46" height="30" rx="5" fill="#5A4141" />
+                            <rect x="25" y="377" width="36" height="20" rx="3" fill="#CDE6EA" />
+                            <rect x="30" y="404" width="26" height="6" rx="3" fill="#E8D5C4" />
+                            <path d="M34 410 V424 M52 410 V424" stroke="#5A4141" stroke-width="3" />
+                            <rect x="34" y="424" width="18" height="6" rx="3" fill="#5A4141" />
+
+                            <!-- little table -->
+                            <rect x="154" y="430" width="92" height="10" rx="5" fill="#E8D5C4" stroke="#5A4141" stroke-width="2" />
+                            <rect x="164" y="440" width="8" height="30" fill="#5A4141" />
+                            <rect x="228" y="440" width="8" height="30" fill="#5A4141" />
+                            <rect x="172" y="418" width="56" height="14" rx="2" fill="#FFFDF8" stroke="#5A4141" stroke-width="1.5" />
+                            <path d="M178 423 H222 M178 427 H210" stroke="#C95C68" stroke-width="1.2" />
+                        </svg>
+
+                        <button class="room-hotspot room-window" id="btn-daily-note" aria-label="open today's note"></button>
+                        <button class="room-hotspot room-door" id="room-door" aria-label="open the letters"></button>
+                        <button class="room-hotspot room-corkboard" id="room-corkboard" aria-label="open love coupons"></button>
+                        <button class="room-hotspot room-jar" id="room-jar" aria-label="open the reasons jar"></button>
+                        <button class="room-hotspot room-lamp" id="room-lamp" aria-label="get a little reminder"></button>
+                        <button class="room-hotspot room-couch" id="room-couch" aria-label="open the virtual hug"></button>
+                        <button class="room-hotspot room-record" id="room-record" aria-label="open songs"></button>
+                        <button class="room-hotspot room-bed" id="room-bed" aria-label="open the quiet room"></button>
+                        <button class="room-hotspot room-tv" id="room-tv" aria-label="open the games"></button>
+                        <button class="room-hotspot room-mirror" id="room-mirror" aria-label="open the virtual kiss"></button>
+                        <button class="room-hotspot room-clipboard" id="room-clipboard" aria-label="open the checklist"></button>
+
+                        <div class="room-sticky">
+                            <span id="reminder-main" aria-live="polite">i am lucky to have you ♡</span>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="mood-block">
                     <div class="mood-question">how's my baby right now?</div>
                     <div class="mood-row" id="mood-row"></div>
                 </div>
 
-                <div class="reminder-strip">
-                    <div class="counter-main" id="reminder-main" aria-live="polite">i am lucky to have you ♡</div>
-                </div>
+                <details class="rough-day">
+                    <summary>the long version, if today is one of those days</summary>
+                    <pre class="rough-day-text" id="rough-day-text"></pre>
+                </details>
 
-                <button class="feature-card daily-card" id="btn-daily-note">
-                    <span class="feature-emoji">📝</span>
-                    <span class="feature-copy">
-                        <span class="feature-kicker">today's little note</span>
-                        <span class="feature-label" id="daily-note-preview">a note for you ♡</span>
-                    </span>
-                    <span class="feature-arrow">→</span>
-                </button>
+                <details class="room-drawer">
+                    <summary>show everything ♡</summary>
 
                 <button class="feature-card" id="btn-kiss">
                     <span class="feature-emoji">💋</span>
@@ -143,6 +254,7 @@
                         <span class="label-text">leave me alone for a while</span>
                     </button>
                 </div>
+                </details>
 
                 <div class="home-note">more soon ♡</div>
                 <div style="height: 8px;"></div>

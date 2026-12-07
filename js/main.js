@@ -2,6 +2,7 @@ import { $, initPolyfills } from './utils.js';
 import { state } from './state.js';
 import { showScreen } from './navigation.js';
 import { setupHome } from './features/home.js';
+import { setupRoom } from './features/room.js';
 import { setupDailyNote } from './features/dailyNote.js';
 import { setupReasons } from './features/reasons.js';
 import { setupOpenWhen } from './features/openWhen.js';
@@ -20,6 +21,7 @@ import { setupSnake, startSnake, resizeSnake } from './games/snake.js';
 // 1. Initialize
 initPolyfills();
 setupHome();
+setupRoom();
 setupDailyNote();
 setupReasons();
 setupOpenWhen();
