@@ -126,8 +126,15 @@ setTimeout(() => {
     resizeSnake();
 }, 50);
 
+// No service worker anymore: clear any old registration/cache so updates are
+// never trapped behind a stale worker.
 if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
+    navigator.serviceWorker.getRegistrations()
+        .then((registrations) => registrations.forEach((registration) => registration.unregister()))
+        .catch(() => {});
+}
+if ('caches' in window) {
+    caches.keys()
+        .then((keys) => keys.forEach((key) => caches.delete(key)))
+        .catch(() => {});
 }

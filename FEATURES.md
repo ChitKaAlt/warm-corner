@@ -128,7 +128,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Acceptance: link opens Instagram DM in a new tab
 
 ### Finish
-- Manifest + service worker + PNG icons (192/512)
+- Manifest + PNG icons (192/512); no service worker (removed for stale-cache safety)
 - Custom favicon, Open Graph image, cute 404 page
 - `noindex, nofollow`, `.nojekyll`
 - Accessibility pass: focus states, aria-live, focus trap in sheets
