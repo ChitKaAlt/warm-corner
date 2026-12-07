@@ -2006,7 +2006,7 @@
         /* ── cozy room ── */
         .room-wrap {
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
             margin-top: 12px;
         }
         .room-hint {
@@ -2019,7 +2019,7 @@
         .room-scene {
             position: relative;
             width: 100%;
-            aspect-ratio: 400 / 520;
+            aspect-ratio: 440 / 520;
             border-radius: 24px;
             overflow: hidden;
             box-shadow: 0 10px 30px rgba(90, 65, 65, 0.12), inset 0 0 0 3px rgba(255, 248, 240, 0.8);
@@ -2048,24 +2048,24 @@
             background: rgba(255, 248, 240, 0.25);
             outline-offset: 1px;
         }
-        .room-window { left: 5.5%; top: 5.5%; width: 29%; height: 20%; }
-        .room-door { left: 4%; top: 32%; width: 20%; height: 33%; }
-        .room-clipboard { left: 24.5%; top: 33%; width: 9%; height: 9.5%; }
-        .room-corkboard { left: 37.5%; top: 24%; width: 27%; height: 16%; }
-        .room-jar { left: 77%; top: 19.5%; width: 10.5%; height: 8%; }
-        .room-lamp { left: 87%; top: 50%; width: 10%; height: 20%; }
-        .room-couch { left: 16.5%; top: 66%; width: 39%; height: 18%; }
-        .room-record { left: 58%; top: 58%; width: 22%; height: 19%; }
-        .room-bed { left: 63.5%; top: 72%; width: 33%; height: 15%; }
-        .room-tv { left: 4%; top: 70.5%; width: 13%; height: 13%; }
-        .room-mirror { left: 83.5%; top: 32.5%; width: 13%; height: 13%; }
+        .room-window { left: 5.5%; top: 5.8%; width: 25.5%; height: 19.3%; }
+        .room-door { left: 3.6%; top: 32.7%; width: 19.1%; height: 33.1%; }
+        .room-clipboard { left: 24.1%; top: 33.5%; width: 7.8%; height: 10.4%; }
+        .room-corkboard { left: 36.4%; top: 24.2%; width: 25%; height: 15.8%; }
+        .room-jar { left: 75%; top: 19.5%; width: 7.8%; height: 8.5%; }
+        .room-lamp { left: 89.1%; top: 52.3%; width: 6.4%; height: 18.1%; }
+        .room-couch { left: 21.8%; top: 66.5%; width: 31.4%; height: 16.2%; }
+        .room-record { left: 53.2%; top: 58.8%; width: 18.2%; height: 15.8%; }
+        .room-bed { left: 71.4%; top: 65%; width: 28.2%; height: 19.2%; }
+        .room-tv { left: 4.1%; top: 67.3%; width: 17.3%; height: 15%; }
+        .room-mirror { left: 83.6%; top: 36.4%; width: 10.9%; height: 11.9%; }
 
         .room-sticky {
             position: absolute;
-            left: 65.5%;
-            top: 42.5%;
-            width: 18.5%;
-            min-height: 10.5%;
+            left: 62.3%;
+            top: 42.3%;
+            width: 17.3%;
+            min-height: 9.6%;
             padding: 5px 4px;
             background: #FFF3B0;
             color: var(--brown);
@@ -2128,7 +2128,7 @@
         .room-drawer .home-cards { margin-top: 12px; }
 
         @media (max-height: 700px) {
-            .room-wrap { max-width: 340px; }
+            .room-wrap { max-width: 370px; }
             .room-hint { font-size: 1.05rem; }
         }
         @media (prefers-reduced-motion: reduce) {
