@@ -185,13 +185,13 @@ function drawSnake() {
 
     // Background gradient
     const grad = sctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, '#FFF8F0');
-    grad.addColorStop(1, '#F7D6DF');
+    grad.addColorStop(0, '#F3EAFB');
+    grad.addColorStop(1, '#CDE7F7');
     sctx.fillStyle = grad;
     sctx.fillRect(0, 0, w, h);
 
     // Grid lines
-    sctx.strokeStyle = 'rgba(232,213,196,0.20)';
+    sctx.strokeStyle = 'rgba(216,199,242,0.40)';
     sctx.lineWidth = 0.5;
     for (let x = 0; x <= snake.cols; x++) {
         sctx.beginPath(); sctx.moveTo(x * gs, 0); sctx.lineTo(x * gs, h); sctx.stroke();
@@ -204,12 +204,12 @@ function drawSnake() {
     if (snake.food) {
         const fx = snake.food.x * gs + gs / 2;
         const fy = snake.food.y * gs + gs / 2;
-        sctx.shadowColor = 'rgba(201,92,104,0.30)';
+        sctx.shadowColor = 'rgba(155,123,184,0.30)';
         sctx.shadowBlur = 18;
         sctx.font = (gs * 0.75) + 'px sans-serif';
         sctx.textAlign = 'center';
         sctx.textBaseline = 'middle';
-        sctx.fillStyle = '#C95C68';
+        sctx.fillStyle = '#9B7BB8';
         sctx.fillText('❤️', fx, fy + 2);
         sctx.shadowBlur = 0;
     }
@@ -223,17 +223,17 @@ function drawSnake() {
         const isHead = (i === 0);
         
         const t = i / snake.snake.length;
-        const r = 201 - t * 60;
-        const g = 92 - t * 30;
-        const b = 104 - t * 30;
+        const r = 155 - t * 35;
+        const g = 123 - t * 35;
+        const b = 184 - t * 30;
         
-        sctx.shadowColor = 'rgba(201,92,104,0.12)';
+        sctx.shadowColor = 'rgba(155,123,184,0.12)';
         sctx.shadowBlur = 8;
         
         if (isHead) {
-            sctx.shadowColor = 'rgba(201,92,104,0.25)';
+            sctx.shadowColor = 'rgba(155,123,184,0.25)';
             sctx.shadowBlur = 16;
-            sctx.fillStyle = '#C95C68';
+            sctx.fillStyle = '#9B7BB8';
         } else {
             sctx.fillStyle = `rgb(${r},${g},${b})`;
         }
@@ -247,11 +247,11 @@ function drawSnake() {
             sctx.font = (gs * 0.55) + 'px sans-serif';
             sctx.textAlign = 'center';
             sctx.textBaseline = 'middle';
-            sctx.fillStyle = '#FFF8F0';
+            sctx.fillStyle = '#FFF9FE';
             sctx.fillText('♡', x, y + 1);
         } else if (i < 3) {
             sctx.shadowBlur = 0;
-            sctx.fillStyle = 'rgba(255,248,240,0.15)';
+            sctx.fillStyle = 'rgba(255,249,254,0.15)';
             sctx.beginPath();
             sctx.arc(x - rad * 0.3, y - rad * 0.3, rad * 0.2, 0, Math.PI * 2);
             sctx.fill();
@@ -261,7 +261,7 @@ function drawSnake() {
 
     // Hint text
     if (!snake.started && !snake.gameOver) {
-        sctx.fillStyle = '#a08080';
+        sctx.fillStyle = '#8A78A0';
         sctx.font = '18px Quicksand, sans-serif';
         sctx.textAlign = 'center';
         sctx.textBaseline = 'middle';

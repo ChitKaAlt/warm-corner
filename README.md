@@ -53,6 +53,10 @@ Each exports `setupX()`, `startX()`, `stopX()`, `resizeX()`. Setup binds events 
 
 Best scores: `localStorage` keys `flappyBest`, `snakeBest`.
 
+## Palette
+
+Palette tokens live in the `:root` block near the bottom of `style.css`: lavender-white paper (`--cream`), mauve (`--beige`), pastel pink (`--baby-pink`), lavender (`--dusty-pink`), deep lavender accent (`--soft-red`), plum text (`--brown`), plus `--pastel-blue`, `--pastel-blue-deep`, `--lavender-deep`, `--pink-deep`, `--plum-soft`, `--lamp` and `--sage`. Room SVG colors and game canvas colors are hardcoded and must be updated alongside the tokens.
+
 ## Data layer
 
 `js/data/config.js` holds non-secret settings (including the Instagram DM handle for the sad/silly contact links). `js/data/content.js` holds all editable text arrays. `data/songs.json` is fetched at runtime because owner mode commits to it directly. `js/lib/storage.js` prefixes every key with `config.storagePrefix`; `js/lib/ui.js` provides `openSheet()`, `toast()`, `randomPick()`, `istParts()` and `youtubeId()`.

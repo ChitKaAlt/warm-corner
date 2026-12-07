@@ -5,7 +5,7 @@ let hugHeartInterval = null;
 
 function spawnHearts(count = 40) {
     const container = $('hug-hearts-container');
-    const colors = ['#FFF8F0', '#F7D6DF', '#E9A9B8', '#C95C68', '#E8D5C4'];
+    const colors = ['#FFF9FE', '#F8CFDF', '#D8C7F2', '#9B7BB8', '#D8C7F2'];
     const symbols = ['♥', '♡', '❤', '♥', '♡'];
     
     for (let i = 0; i < count; i++) {
