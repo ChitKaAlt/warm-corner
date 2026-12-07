@@ -2029,6 +2029,7 @@
             display: block;
             width: 100%;
             height: 100%;
+            object-fit: cover;
         }
         .room-hotspot {
             position: absolute;
@@ -2051,13 +2052,13 @@
         .room-door { left: 4%; top: 32%; width: 20%; height: 33%; }
         .room-clipboard { left: 24.5%; top: 33%; width: 9%; height: 9.5%; }
         .room-corkboard { left: 37.5%; top: 24%; width: 27%; height: 16%; }
-        .room-jar { left: 69%; top: 17%; width: 12%; height: 12%; }
+        .room-jar { left: 77%; top: 19.5%; width: 10.5%; height: 8%; }
         .room-lamp { left: 87%; top: 50%; width: 10%; height: 20%; }
         .room-couch { left: 16.5%; top: 66%; width: 39%; height: 18%; }
         .room-record { left: 58%; top: 58%; width: 22%; height: 19%; }
         .room-bed { left: 63.5%; top: 72%; width: 33%; height: 15%; }
         .room-tv { left: 4%; top: 70.5%; width: 13%; height: 13%; }
-        .room-mirror { left: 83.5%; top: 27.5%; width: 13%; height: 14%; }
+        .room-mirror { left: 83.5%; top: 32.5%; width: 13%; height: 13%; }
 
         .room-sticky {
             position: absolute;

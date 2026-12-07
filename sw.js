@@ -1,4 +1,4 @@
-const CACHE = 'warm-corner-v7';
+const CACHE = 'warm-corner-v8';
 const CORE = [
     './',
     './index.html',
@@ -8,6 +8,7 @@ const CORE = [
     './data/songs.json',
     './assets/icon-192.png',
     './assets/icon-512.png',
+    './assets/room.svg',
     './js/main.js',
     './js/navigation.js',
     './js/state.js',
