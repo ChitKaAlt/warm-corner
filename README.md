@@ -35,7 +35,8 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
     │   ├── room.js       # cozy room hotspots -> existing feature buttons
     │   ├── newspaper.js  # daily edition renderer
     │   ├── meet.js       # date-phase + persisted date checklist
-    │   ├── softday.js    # heat timer, breathing, signals, soft mode
+    │   ├── softday.js    # breathing, signals, soft mode, rain
+    │   ├── cycle.js      # local-only soft calendar and prediction
     │   ├── itinerary.js
     │   └── hug.js
     └── games/
@@ -66,6 +67,8 @@ Palette tokens live in the `:root` block near the bottom of `style.css`: lavende
 ## Data layer
 
 `js/data/config.js` holds non-secret settings (including the Instagram DM handle for the sad/silly contact links). `js/lib/songs.js` accepts a JSON path for `getSongs`, `fetchSongs` and `dailySong`; it defaults to `data/songs.json`, and Soft Day passes `data/soft-songs.json`. `js/data/content.js` holds all editable text arrays. `data/songs.json` is fetched at runtime because owner mode commits to it directly. `js/lib/storage.js` prefixes every key with `config.storagePrefix`; `js/lib/ui.js` provides `openSheet()`, `toast()`, `randomPick()`, `istParts()` and `youtubeId()`.
+
+The soft calendar (`js/features/cycle.js`) is intentionally local-only. It stores `starts`, `cycleLength`, `periodLength` and the `logs` object under `warmcorner:cycle` and never sends them anywhere. Export/import writes/reads a local `soft-calendar.json`. Clearing site data deletes it. Do not add sync, fertility/ovulation predictions, or medical claims without an explicit product decision.
 
 ## Owner mode
 

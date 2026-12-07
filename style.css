@@ -1213,6 +1213,7 @@
             --screen-meet: #FCEAF2;
             --screen-kiss: #FCEAF2;
             --screen-softday: #FCEAF2;
+            --screen-cycle: #FCEAF2;
         }
 
         :root[data-theme="dark"] {
@@ -1247,6 +1248,7 @@
             --screen-meet: #2E2438;
             --screen-kiss: #2E2438;
             --screen-softday: #2E2438;
+            --screen-cycle: #2E2438;
         }
 
         /* paper texture + pattern carried over from the original little site */
@@ -2839,6 +2841,299 @@
             .rain-drop { display: none; }
         }
 
+        /* ── soft calendar ── */
+        #screen-cycle { background: var(--screen-cycle); }
+        .cycle-header {
+            text-align: center;
+            max-width: 360px;
+            margin-bottom: 12px;
+            padding-top: 56px;
+        }
+        .cycle-kicker {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--soft-red);
+        }
+        .cycle-title {
+            font-size: 2.45rem;
+            line-height: 1;
+            color: var(--brown);
+            margin: 4px 0 6px;
+        }
+        .cycle-sub {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: var(--plum-soft);
+        }
+        .cycle-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            border-radius: 22px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: inset 0 0 0 2px rgba(248, 207, 223, 0.55), 0 5px 18px rgba(78, 59, 92, 0.07);
+        }
+        .cycle-next {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.65rem;
+            line-height: 1.1;
+            color: var(--soft-red);
+            text-align: center;
+        }
+        .cycle-window {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.76rem;
+            color: var(--plum-soft);
+            text-align: center;
+            margin: 4px 0 12px;
+        }
+        .cycle-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        #cycle-clear[hidden] { display: none; }
+        .cycle-cal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .cycle-month {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: var(--brown);
+        }
+        .cycle-arrow {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            background: var(--baby-pink);
+            color: var(--brown);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .cycle-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 700;
+            color: var(--plum-soft);
+            margin: 10px 0 4px;
+        }
+        .cycle-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+        }
+        .cycle-day {
+            position: relative;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.7rem;
+            color: var(--brown);
+        }
+        .cycle-day.blank { visibility: hidden; }
+        .cycle-day.phase-menstrual { background: rgba(233, 169, 198, 0.34); }
+        .cycle-day.phase-follicular { background: rgba(168, 212, 239, 0.30); }
+        .cycle-day.phase-ovulation { background: rgba(216, 199, 242, 0.45); }
+        .cycle-day.phase-luteal { background: rgba(185, 163, 224, 0.26); }
+        .cycle-log-dot {
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--soft-red);
+            transform: translateX(-50%);
+        }
+        .cycle-day.logged {
+            background: var(--pink-deep);
+            color: var(--brown);
+            font-weight: 700;
+        }
+        .cycle-day.predicted {
+            border: 1.5px dashed var(--soft-red);
+            color: var(--soft-red);
+        }
+        .cycle-day.today { box-shadow: 0 0 0 2px var(--lavender-deep); }
+        .cycle-legend {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 10px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.64rem;
+            color: var(--plum-soft);
+        }
+        .cycle-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+        .cycle-dot.logged { background: var(--pink-deep); }
+        .cycle-dot.predicted { border: 1.5px dashed var(--soft-red); }
+        .cycle-tap-hint {
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            color: var(--soft-red);
+            text-align: center;
+            margin: 8px 0 2px;
+        }
+        .cycle-phase-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 10px;
+            margin-top: 8px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.58rem;
+            color: var(--plum-soft);
+        }
+        .phase-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+        .phase-dot.menstrual { background: rgba(233, 169, 198, 0.9); }
+        .phase-dot.follicular { background: rgba(168, 212, 239, 0.9); }
+        .phase-dot.ovulation { background: rgba(216, 199, 242, 0.95); }
+        .phase-dot.luteal { background: rgba(185, 163, 224, 0.75); }
+        .cycle-insights {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: var(--plum-soft);
+            text-align: center;
+        }
+        .cycle-backup-copy {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.74rem;
+            line-height: 1.45;
+            color: var(--plum-soft);
+            margin-bottom: 10px;
+        }
+        .cycle-import-label { cursor: pointer; }
+        .cycle-log-form { display: flex; flex-direction: column; gap: 10px; }
+        .cycle-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--soft-red);
+        }
+        .cycle-input {
+            width: 100%;
+            border: 1px solid var(--beige);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.86rem;
+            color: var(--brown);
+            background: var(--cream);
+            text-transform: none;
+            letter-spacing: 0;
+            font-weight: 500;
+        }
+        .cycle-note-input { resize: vertical; min-height: 70px; text-transform: none; letter-spacing: 0; font-weight: 500; }
+        .cycle-log-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+        .cycle-card-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.35rem;
+            color: var(--brown);
+            margin-bottom: 8px;
+        }
+        .cycle-add-row { display: flex; align-items: center; gap: 8px; }
+        .cycle-date {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid var(--beige);
+            border-radius: 12px;
+            padding: 9px 10px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.82rem;
+            color: var(--brown);
+            background: var(--cream);
+        }
+        .cycle-settings { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+        .cycle-settings label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.66rem;
+            font-weight: 600;
+            color: var(--plum-soft);
+        }
+        .cycle-settings input {
+            width: 72px;
+            border: 1px solid var(--beige);
+            border-radius: 10px;
+            padding: 8px;
+            font-family: 'Quicksand', sans-serif;
+            color: var(--brown);
+            background: var(--cream);
+        }
+        .cycle-history { list-style: none; padding: 0; margin: 0; }
+        .cycle-history-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(155, 123, 184, 0.25);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.8rem;
+            color: var(--brown);
+        }
+        .cycle-remove {
+            border: none;
+            background: transparent;
+            color: var(--soft-red);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.68rem;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .cycle-empty {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.8rem;
+            color: var(--plum-soft);
+            padding: 8px 0;
+        }
+        .cycle-note {
+            font-family: 'Caveat', cursive;
+            font-size: 1.15rem;
+            color: var(--soft-red);
+            text-align: center;
+            margin: 4px 0 8px;
+        }
+        :root[data-theme="dark"] .cycle-arrow,
+        :root[data-theme="dark"] .cycle-day.logged { color: #1B1725; }
+
         /* ── accessibility ── */
         :focus-visible {
             outline: 3px solid var(--soft-red);
@@ -2921,7 +3216,8 @@
         .room-window { left: 5.5%; top: 5.8%; width: 25.5%; height: 19.3%; }
         .room-door { left: 3.6%; top: 32.7%; width: 19.1%; height: 33.1%; }
         .room-clipboard { left: 24.1%; top: 33.5%; width: 7.8%; height: 10.4%; }
-        .room-corkboard { left: 36.4%; top: 24.2%; width: 25%; height: 15.8%; }
+        .room-corkboard { left: 36.4%; top: 21.9%; width: 25%; height: 15.8%; }
+        .room-soft-calendar { left: 39.5%; top: 38.8%; width: 16.4%; height: 12.3%; }
         .room-jar { left: 75%; top: 19.5%; width: 7.8%; height: 8.5%; }
         .room-lamp { left: 89.1%; top: 52.3%; width: 6.4%; height: 18.1%; }
         .room-couch { left: 21.8%; top: 66.5%; width: 31.4%; height: 16.2%; }

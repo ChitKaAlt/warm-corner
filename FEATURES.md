@@ -26,6 +26,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 17 | Light / dark theme toggle | ✅ | `feat(theme): ...` |
 | 18 | Dark-mode fireflies | ✅ | `feat(theme): ...` |
 | 19 | Soft Day comfort page | ✅ | `feat(softday): ...` |
+| 20 | Soft calendar (local cycle log) | ✅ | `feat(cycle): ...` |
 
 ## Feature specs
 
@@ -149,6 +150,18 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Soft song card: random pick from `data/soft-songs.json`, album art, in-site player, YouTube + full playlist links; shuffle re-rolls
 - No tracking, no cycle prediction, no medical advice, no purchase links
 - Acceptance: page opens from room/drawer; heat timer and breathing work; signals copy + open IG; rain toggles; soft mode persists; both themes readable
+
+### Soft calendar
+- Separate screen opened from the small wall calendar under the corkboard, Soft Day and the drawer
+- Local-only `localStorage` key `cycle`: starts, cycle/period length, daily logs
+- Month calendar with logged period days, dashed predicted days, today ring, estimated phase tints (menstrual/follicular/ovulation-ish/luteal)
+- Tap a day for flow, cramps, mood, energy, sleep and a note; log dot on the calendar
+- Started-today / add-past-date logging, recent history with remove, two-step clear
+- Insights: recent cycle range, average and starts logged
+- Export/import a local JSON backup
+- Prediction averages the last up to 3 gaps, shown as "around X, give or take a couple of days"
+- No fertility window, no notifications, no sync, no medical claims
+- Acceptance: daily logs persist, phases render, insights/export/import work, both themes readable
 
 ### Contact buttons
 - Sad and silly mood responses include a "message me ♡" link

@@ -73,6 +73,7 @@
                         <button class="room-hotspot room-newspaper" id="room-newspaper" aria-label="read today's paper"></button>
                         <button class="room-hotspot room-calendar" id="room-calendar" aria-label="open the 19 december plan"></button>
                         <button class="room-hotspot room-softday" id="room-softday" aria-label="open soft day"></button>
+                <button class="room-hotspot room-soft-calendar" id="room-soft-calendar" aria-label="open soft calendar"></button>
 
                         <div class="room-sticky">
                             <span id="reminder-main" aria-live="polite">i am lucky to have you ♡</span>
@@ -92,6 +93,15 @@
 
                 <details class="room-drawer">
                     <summary>show everything ♡</summary>
+
+                <button class="feature-card" id="btn-cycle">
+                    <span class="feature-emoji">📅</span>
+                    <span class="feature-copy">
+                        <span class="feature-kicker">private, on this device</span>
+                        <span class="feature-label">soft calendar</span>
+                    </span>
+                    <span class="feature-arrow">→</span>
+                </button>
 
                 <button class="feature-card" id="btn-softday">
                     <span class="feature-emoji">🍵</span>
@@ -450,6 +460,92 @@
             </div>
         </div>
 
+        <!-- ─── SCREEN: SOFT CALENDAR ─── -->
+        <div id="screen-cycle" class="screen">
+            <button class="back-btn" id="cycle-back-btn">← home</button>
+            <div class="screen-content scrollable">
+                <div class="cycle-header">
+                    <div class="cycle-kicker">just for you</div>
+                    <h1 class="cycle-title handwritten">soft calendar ♡</h1>
+                    <p class="cycle-sub">this stays on your phone. i can't see it unless you show me.</p>
+                </div>
+
+                <section class="cycle-card">
+                    <div class="cycle-next" id="cycle-next">log a start when you want to.</div>
+                    <div class="cycle-window" id="cycle-window">no pressure. it is just here if you want it.</div>
+                    <div class="cycle-actions">
+                        <button class="btn btn-primary btn-small" id="cycle-today">started today</button>
+                        <button class="btn btn-tiny" id="cycle-clear">clear history</button>
+                    </div>
+                </section>
+
+                <section class="cycle-card">
+                    <div class="cycle-cal-head">
+                        <button class="cycle-arrow" id="cycle-prev" aria-label="previous month">←</button>
+                        <span class="cycle-month" id="cycle-month"></span>
+                        <button class="cycle-arrow" id="cycle-next-month" aria-label="next month">→</button>
+                    </div>
+                    <div class="cycle-weekdays">
+                        <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                    </div>
+                    <div class="cycle-grid" id="cycle-grid"></div>
+                    <p class="cycle-tap-hint">tap any day to log how it felt ♡</p>
+                    <div class="cycle-legend">
+                        <span><i class="cycle-dot logged"></i> logged</span>
+                        <span><i class="cycle-dot predicted"></i> rough guess</span>
+                    </div>
+                    <div class="cycle-phase-legend">
+                        <span><i class="phase-dot menstrual"></i> period</span>
+                        <span><i class="phase-dot follicular"></i> follicular</span>
+                        <span><i class="phase-dot ovulation"></i> ovulation-ish</span>
+                        <span><i class="phase-dot luteal"></i> luteal</span>
+                    </div>
+                </section>
+
+                <section class="cycle-card">
+                    <div class="cycle-card-title">your rhythm</div>
+                    <div class="cycle-insights" id="cycle-insights">log a couple of starts to see your rhythm.</div>
+                </section>
+
+                <section class="cycle-card">
+                    <div class="cycle-card-title">add a past start</div>
+                    <div class="cycle-add-row">
+                        <input type="date" id="cycle-date" class="cycle-date" />
+                        <button class="btn btn-soft btn-small" id="cycle-add">add</button>
+                    </div>
+                </section>
+
+                <section class="cycle-card">
+                    <div class="cycle-card-title">your settings</div>
+                    <div class="cycle-settings">
+                        <label>cycle length <input type="number" id="cycle-length" min="21" max="45" /></label>
+                        <label>period length <input type="number" id="cycle-period-length" min="2" max="10" /></label>
+                        <button class="btn btn-soft btn-small" id="cycle-save">save</button>
+                    </div>
+                </section>
+
+                <section class="cycle-card">
+                    <div class="cycle-card-title">backup</div>
+                    <p class="cycle-backup-copy">export a local copy, or import one on another device. importing replaces the current data.</p>
+                    <div class="cycle-actions">
+                        <button class="btn btn-soft btn-small" id="cycle-export">export data</button>
+                        <label class="btn btn-tiny cycle-import-label">
+                            import data
+                            <input type="file" id="cycle-import" accept="application/json,.json" hidden />
+                        </label>
+                    </div>
+                </section>
+
+                <section class="cycle-card">
+                    <div class="cycle-card-title">recent starts</div>
+                    <ul class="cycle-history" id="cycle-history"></ul>
+                </section>
+
+                <p class="cycle-note">just a rough guess. bodies are not clocks.</p>
+                <div style="height: 8px;"></div>
+            </div>
+        </div>
+
         <!-- ─── SCREEN: SOFT DAY ─── -->
         <div id="screen-softday" class="screen">
             <button class="back-btn" id="softday-back-btn">← home</button>
@@ -520,6 +616,15 @@
                         <span>rain sound</span>
                     </label>
                     <p class="soft-note">during soft mode, the room dims and we make some rain ♡</p>
+                </section>
+
+                <section class="soft-card">
+                    <div class="soft-card-head">
+                        <span class="soft-card-kicker">if you want</span>
+                        <h2 class="soft-card-title">soft calendar</h2>
+                    </div>
+                    <p class="soft-card-copy">a private little note of it, only on your phone.</p>
+                    <button class="btn btn-soft btn-small" id="open-cycle">open soft calendar ♡</button>
                 </section>
 
                 <p class="softday-footer">nothing to prove today. just rest, and let me love you from here ♡</p>

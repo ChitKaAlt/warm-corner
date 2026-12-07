@@ -121,7 +121,7 @@
   </g>
 
   <!-- corkboard -->
-  <g filter="url(#softShadow)">
+  <g filter="url(#softShadow)" transform="translate(0,-12)">
     <rect x="160" y="126" width="110" height="82" rx="6" fill="#8A5F86" stroke="#9B7BB8" stroke-width="3" />
     <rect x="167" y="133" width="96" height="68" rx="3" fill="#4A3A5A" />
     <rect x="167" y="133" width="96" height="68" rx="3" fill="url(#cork)" />
@@ -136,6 +136,31 @@
       <circle cx="201" cy="177" r="2.5" />
     </g>
     <path d="M174 212 Q214 200 254 212" stroke="#C9A9E8" stroke-width="1.5" fill="none" opacity="0.65" stroke-dasharray="3 4" />
+  </g>
+
+  <!-- soft calendar -->
+  <g filter="url(#softShadow)">
+    <rect x="174" y="202" width="72" height="64" rx="6" fill="#43355E" stroke="#9B7BB8" stroke-width="2.5" />
+    <rect x="174" y="202" width="72" height="15" rx="6" fill="#B5688A" />
+    <g fill="#C9A9E8">
+      <circle cx="185" cy="208" r="1.8" />
+      <circle cx="199" cy="208" r="1.8" />
+      <circle cx="213" cy="208" r="1.8" />
+      <circle cx="227" cy="208" r="1.8" />
+      <circle cx="241" cy="208" r="1.8" />
+    </g>
+    <text x="210" y="230" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="8" font-weight="700" fill="#C9A9E8">SOFT</text>
+    <g fill="#7A5FA6">
+      <circle cx="189" cy="242" r="2" />
+      <circle cx="200" cy="242" r="2" />
+      <circle cx="222" cy="242" r="2" />
+      <circle cx="233" cy="242" r="2" />
+      <circle cx="189" cy="253" r="2" />
+      <circle cx="200" cy="253" r="2" />
+      <circle cx="222" cy="253" r="2" />
+      <circle cx="233" cy="253" r="2" />
+    </g>
+    <path d="M210 256 C210 256 205 252 205 249 C205 246.5 208 246 210 248 C212 246 215 246.5 215 249 C215 252 210 256 210 256 Z" fill="#C9A9E8" />
   </g>
 
   <!-- calendar -->
