@@ -83,14 +83,7 @@ function renderSong(song) {
 
 async function renderPaper() {
     const { date } = istParts();
-    let songs = [];
-    try {
-        songs = await fetchSongs();
-    } catch {
-        songs = [];
-    }
-
-    const edition = buildEdition(date, dailySong(date));
+    const edition = buildEdition(date, null);
 
     $('paper-date').textContent = `${edition.displayDate} · Edition ${String(edition.edition).padStart(3, '0')}`;
     $('paper-headline').textContent = edition.headline;
@@ -99,7 +92,14 @@ async function renderPaper() {
     $('paper-footer').textContent = edition.special
         ? 'a special edition, printed for today ♡'
         : 'printed with love, daily ♡';
-    renderSong(edition.song);
+    renderSong(null);
+
+    try {
+        await fetchSongs();
+        renderSong(dailySong(date));
+    } catch {
+        renderSong(null);
+    }
 }
 
 function openPaper() {

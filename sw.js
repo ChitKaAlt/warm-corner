@@ -1,4 +1,4 @@
-const CACHE = 'warm-corner-v10';
+const CACHE = 'warm-corner-v11';
 const CORE = [
     './',
     './index.html',
