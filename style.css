@@ -2129,6 +2129,144 @@
             .paper-headline { font-size: 1.55rem; }
         }
 
+        /* ── 19 december ── */
+        .room-calendar { left: 75%; top: 6.5%; width: 16.4%; height: 14.6%; }
+        #app.meet-day .room-calendar {
+            background: radial-gradient(circle, rgba(249, 217, 167, 0.55), transparent 70%);
+            animation: calendar-glow 1.8s ease-in-out infinite;
+        }
+        @keyframes calendar-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(201, 92, 104, 0); }
+            50% { box-shadow: 0 0 0 5px rgba(201, 92, 104, 0.18); }
+        }
+        .meet-card {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            background: #FFFDF8;
+            border: 1px solid rgba(90, 65, 65, 0.16);
+            border-radius: 8px;
+            padding: 26px 20px 18px;
+            color: var(--brown);
+            box-shadow: 0 10px 26px rgba(90, 65, 65, 0.12);
+        }
+        .meet-card.today {
+            box-shadow: 0 0 0 2px rgba(201, 92, 104, 0.25), 0 14px 32px rgba(201, 92, 104, 0.18);
+        }
+        .meet-stamp {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            border: 2px solid var(--soft-red);
+            border-radius: 5px;
+            padding: 3px 7px;
+            color: var(--soft-red);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            transform: rotate(7deg);
+            opacity: 0.85;
+        }
+        .meet-stamp[hidden] { display: none; }
+        .meet-date {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            text-align: center;
+            color: var(--soft-red);
+        }
+        .meet-title {
+            font-size: 2.15rem;
+            line-height: 1.02;
+            text-align: center;
+            margin: 8px 0 5px;
+            color: var(--brown);
+        }
+        .meet-card.today .meet-title { color: var(--soft-red); }
+        .meet-sub {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #6f5353;
+            text-align: center;
+        }
+        .meet-note {
+            font-family: 'Caveat', cursive;
+            font-size: 1.25rem;
+            line-height: 1.2;
+            color: var(--soft-red);
+            text-align: center;
+            margin: 12px 0 16px;
+        }
+        .meet-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-top: 1px dashed rgba(201, 92, 104, 0.3);
+        }
+        .meet-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px dashed rgba(201, 92, 104, 0.3);
+        }
+        .meet-check {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            border: 2px solid var(--dusty-pink);
+            border-radius: 5px;
+            background: var(--cream);
+            cursor: pointer;
+            position: relative;
+            margin: 0;
+        }
+        .meet-check:checked {
+            background: var(--soft-red);
+            border-color: var(--soft-red);
+        }
+        .meet-check:checked::after {
+            content: '✓';
+            position: absolute;
+            inset: -1px 0 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cream);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .meet-emoji { font-size: 1.05rem; flex-shrink: 0; }
+        .meet-label {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.88rem;
+            line-height: 1.35;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .meet-item.done .meet-label { text-decoration: line-through; opacity: 0.55; }
+        .meet-item.done .meet-emoji { opacity: 0.55; }
+        .meet-footer {
+            font-family: 'Caveat', cursive;
+            font-size: 1.15rem;
+            color: var(--soft-red);
+            text-align: center;
+            margin-top: 16px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #app.meet-day .room-calendar { animation: none; }
+        }
+        @media (max-width: 380px) {
+            .meet-title { font-size: 1.9rem; }
+            .meet-card { padding: 24px 16px 16px; }
+        }
+
         /* ── accessibility ── */
         :focus-visible {
             outline: 3px solid var(--soft-red);

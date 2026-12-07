@@ -57,6 +57,7 @@
                         <button class="room-hotspot room-mirror" id="room-mirror" aria-label="open the virtual kiss"></button>
                         <button class="room-hotspot room-clipboard" id="room-clipboard" aria-label="open the checklist"></button>
                         <button class="room-hotspot room-newspaper" id="room-newspaper" aria-label="read today's paper"></button>
+                        <button class="room-hotspot room-calendar" id="room-calendar" aria-label="open the 19 december plan"></button>
 
                         <div class="room-sticky">
                             <span id="reminder-main" aria-live="polite">i am lucky to have you ♡</span>
@@ -76,6 +77,15 @@
 
                 <details class="room-drawer">
                     <summary>show everything ♡</summary>
+
+                <button class="feature-card" id="btn-meet">
+                    <span class="feature-emoji">🗓️</span>
+                    <span class="feature-copy">
+                        <span class="feature-kicker">19 december</span>
+                        <span class="feature-label">our date plan</span>
+                    </span>
+                    <span class="feature-arrow">→</span>
+                </button>
 
                 <button class="feature-card" id="btn-newspaper">
                     <span class="feature-emoji">📰</span>
@@ -413,6 +423,24 @@
                 <div class="quiet-btn-wrap">
                     <button class="btn btn-primary" id="quiet-ok-btn">okay ♡</button>
                 </div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN: 19 DECEMBER ─── -->
+        <div id="screen-meet" class="screen">
+            <button class="back-btn" id="meet-back-btn">← home</button>
+            <div class="screen-content scrollable">
+                <article class="meet-card" id="meet-card">
+                    <div class="meet-stamp" id="meet-stamp" hidden></div>
+                    <div class="meet-date" id="meet-date">19 · 12 · 2026</div>
+                    <h1 class="meet-title handwritten" id="meet-title">the day i finally see you ♡</h1>
+                    <p class="meet-sub" id="meet-sub">nothing official. just us doing whatever.</p>
+                    <p class="meet-note" id="meet-note"></p>
+
+                    <ul class="meet-list" id="meet-list"></ul>
+
+                    <p class="meet-footer" id="meet-footer"></p>
+                </article>
             </div>
         </div>
 

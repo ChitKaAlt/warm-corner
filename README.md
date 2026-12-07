@@ -19,7 +19,8 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
     ├── data/
     │   ├── config.js   # name, timezone, meet date, playlist, repo settings
     │   ├── content.js  # all editable text (notes, reasons, letters, coupons, moods)
-    │   └── newspaper.js # headlines, weather, horoscopes for The Khushi Times
+    │   ├── newspaper.js # headlines, weather, horoscopes for The Khushi Times
+    │   └── meet.js     # 19 December date plan and checklist
     ├── lib/
     │   ├── storage.js  # namespaced localStorage helpers
     │   ├── songs.js    # shared song loader, daily pick and player
@@ -28,6 +29,7 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
     │   ├── home.js
     │   ├── room.js       # cozy room hotspots -> existing feature buttons
     │   ├── newspaper.js  # daily edition renderer
+    │   ├── meet.js       # date-phase + persisted date checklist
     │   ├── itinerary.js
     │   └── hug.js
     └── games/

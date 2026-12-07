@@ -22,6 +22,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 13 | Virtual kiss | ✅ | `fix(kiss): ...` |
 | 14 | Cozy room home + everything drawer | ✅ | `feat(room): ...` |
 | 15 | The Khushi Times daily edition | ✅ | `feat(newspaper): ...` |
+| 16 | 19 December date plan | ✅ | `feat(meet): ...` |
 
 ## Feature specs
 
@@ -121,6 +122,13 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - 19 Dec automatically renders the `meetEdition` special
 - Copy lives in `js/data/newspaper.js`
 - Acceptance: same edition all day; special edition on meet date; song stable/playable
+
+### 19 December date plan
+- `js/data/meet.js`: date label, before/today/after titles, note, footer, checklist items
+- `js/features/meet.js`: phase from IST date, checkbox persistence, glow on the day
+- Screen `screen-meet`, calendar hotspot `room-calendar`, drawer card `btn-meet`
+- Before: "the day i finally see you"; on: "today's the day" + TODAY stamp; after: "the day we met" + WE MADE IT stamp
+- Acceptance: phases correct; ticks persist; all-done footer; calendar glows only on the meet date
 
 ### Contact buttons
 - Sad and silly mood responses include a "message me ♡" link
