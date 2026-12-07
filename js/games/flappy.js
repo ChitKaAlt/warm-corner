@@ -80,16 +80,24 @@ function flappyGameOver() {
     if (navigator.vibrate) navigator.vibrate(20);
 }
 
+function palette() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    return dark
+        ? { top: '#1E2C3A', bottom: '#2A1E2E', pipe: '#5B4A7A', pipeInner: '#243B52', accent: '#C9A9E8', text: '#C9BBDD', decor: '#5B4A7A' }
+        : { top: '#EAF6FD', bottom: '#F8CFDF', pipe: '#D8C7F2', pipeInner: '#CDE7F7', accent: '#8666A5', text: '#8A78A0', decor: '#D8C7F2' };
+}
+
 function drawFlappy() {
     const w = flappy.width, h = flappy.height;
+    const c = palette();
     fctx.clearRect(0, 0, w, h);
     
     const grad = fctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, '#EAF6FD'); grad.addColorStop(1, '#F8CFDF');
+    grad.addColorStop(0, c.top); grad.addColorStop(1, c.bottom);
     fctx.fillStyle = grad; fctx.fillRect(0, 0, w, h);
 
     // Decor lines
-    fctx.strokeStyle = '#D8C7F2'; fctx.lineWidth = 2; fctx.setLineDash([6, 8]);
+    fctx.strokeStyle = c.decor; fctx.lineWidth = 2; fctx.setLineDash([6, 8]);
     fctx.beginPath(); fctx.moveTo(0, h - 8); fctx.lineTo(w, h - 8); fctx.stroke();
     fctx.setLineDash([]);
 
@@ -97,12 +105,12 @@ function drawFlappy() {
     for (const p of flappy.pipes) {
         const x = p.x, topY = p.topY, gap = flappy.pipeGap, pw = flappy.pipeWidth;
         fctx.shadowColor = 'rgba(155,123,184,0.06)'; fctx.shadowBlur = 12;
-        fctx.fillStyle = '#D8C7F2'; fctx.beginPath(); fctx.roundRect(x, 0, pw, topY, 16); fctx.fill();
-        fctx.fillStyle = '#CDE7F7'; fctx.beginPath(); fctx.roundRect(x + 4, 4, pw - 8, Math.max(topY - 8, 4), 12); fctx.fill();
+        fctx.fillStyle = c.pipe; fctx.beginPath(); fctx.roundRect(x, 0, pw, topY, 16); fctx.fill();
+        fctx.fillStyle = c.pipeInner; fctx.beginPath(); fctx.roundRect(x + 4, 4, pw - 8, Math.max(topY - 8, 4), 12); fctx.fill();
         
         const bottomY = topY + gap; const bottomH = h - bottomY;
-        fctx.fillStyle = '#D8C7F2'; fctx.beginPath(); fctx.roundRect(x, bottomY, pw, bottomH, 16); fctx.fill();
-        fctx.fillStyle = '#CDE7F7'; fctx.beginPath(); fctx.roundRect(x + 4, bottomY + 4, pw - 8, Math.max(bottomH - 8, 4), 12); fctx.fill();
+        fctx.fillStyle = c.pipe; fctx.beginPath(); fctx.roundRect(x, bottomY, pw, bottomH, 16); fctx.fill();
+        fctx.fillStyle = c.pipeInner; fctx.beginPath(); fctx.roundRect(x + 4, bottomY + 4, pw - 8, Math.max(bottomH - 8, 4), 12); fctx.fill();
         
         fctx.shadowBlur = 0;
     }
@@ -110,7 +118,7 @@ function drawFlappy() {
     // Draw Player
     const px = flappy.player.x, py = flappy.player.y, r = flappy.player.radius, size = r * 1.6;
     fctx.shadowColor = 'rgba(155,123,184,0.15)'; fctx.shadowBlur = 20;
-    fctx.fillStyle = '#9B7BB8'; fctx.beginPath();
+    fctx.fillStyle = c.accent; fctx.beginPath();
     fctx.moveTo(px, py + size * 0.3);
     fctx.bezierCurveTo(px - size * 0.6, py - size * 0.3, px - size * 0.8, py + size * 0.2, px, py + size * 0.5);
     fctx.bezierCurveTo(px + size * 0.8, py + size * 0.2, px + size * 0.6, py - size * 0.3, px, py + size * 0.3);
@@ -118,7 +126,7 @@ function drawFlappy() {
     
     // Hint
     if (!flappy.started && !flappy.gameOver) {
-        fctx.fillStyle = '#8A78A0';
+        fctx.fillStyle = c.text;
         fctx.font = '18px Quicksand, sans-serif';
         fctx.textAlign = 'center';
         fctx.fillText('tap to start ♡', w / 2, h / 2 + 60);

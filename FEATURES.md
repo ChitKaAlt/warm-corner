@@ -23,6 +23,8 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 14 | Cozy room home + everything drawer | ✅ | `feat(room): ...` |
 | 15 | The Khushi Times daily edition | ✅ | `feat(newspaper): ...` |
 | 16 | 19 December date plan | ✅ | `feat(meet): ...` |
+| 17 | Light / dark theme toggle | ✅ | `feat(theme): ...` |
+| 18 | Dark-mode fireflies | ✅ | `feat(theme): ...` |
 
 ## Feature specs
 
@@ -129,6 +131,14 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Screen `screen-meet`, calendar hotspot `room-calendar`, drawer card `btn-meet`
 - Before: "the day i finally see you"; on: "today's the day" + TODAY stamp; after: "the day we met" + WE MADE IT stamp
 - Acceptance: phases correct; ticks persist; all-done footer; calendar glows only on the meet date
+
+### Light / dark theme
+- Toggle beside the sound button; defaults to light
+- Saves `warmcorner:theme`; early head script applies dark before paint
+- `js/features/theme.js` swaps `assets/room.svg` / `assets/room-dark.svg`, updates theme-color and dispatches `themechange`
+- Dark tokens in `:root[data-theme="dark"]`; games read `document.documentElement.dataset.theme`
+- Acceptance: toggle persists, no flash, all screens readable, room/game palettes switch
+- Dark mode spawns 16 fireflies inside the room (9 static when reduced motion is on)
 
 ### Contact buttons
 - Sad and silly mood responses include a "message me ♡" link

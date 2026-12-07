@@ -43,20 +43,20 @@ export function showScreen(id) {
     state.currentScreen = id;
 
     const bgMap = {
-        home: '#FFF9FE',
-        reasons: '#FFF9FE',
-        'open-when': '#F8CFDF',
-        coupons: '#FFF9FE',
-        music: '#FFF9FE',
-        kiss: '#FCEAF2',
-        newspaper: '#EDE3FA',
-        meet: '#FCEAF2',
-        owner: '#FFF9FE',
-        itinerary: '#FFF9FE',
-        hug: '#F8CFDF',
-        game: '#FFF9FE',
-        snake: '#FFF9FE',
-        quiet: '#FFF9FE',
+        home: 'var(--cream)',
+        reasons: 'var(--cream)',
+        'open-when': 'var(--screen-open-when)',
+        coupons: 'var(--cream)',
+        music: 'var(--cream)',
+        kiss: 'var(--screen-kiss)',
+        newspaper: 'var(--screen-newspaper)',
+        meet: 'var(--screen-meet)',
+        owner: 'var(--cream)',
+        itinerary: 'var(--cream)',
+        hug: 'var(--screen-hug)',
+        game: 'var(--cream)',
+        snake: 'var(--cream)',
+        quiet: 'var(--cream)',
     };
-    $('app').style.background = bgMap[id] || '#FFF9FE';
+    $('app').style.background = bgMap[id] || 'var(--cream)';
 }

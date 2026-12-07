@@ -27,6 +27,8 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
     │   └── ui.js       # sheet/modal, toast, randomPick, IST date, youtubeId
     ├── features/
     │   ├── home.js
+    │   ├── theme.js      # light/dark toggle, persistence, room swap
+    │   ├── fireflies.js  # dark-mode firefly ambience
     │   ├── room.js       # cozy room hotspots -> existing feature buttons
     │   ├── newspaper.js  # daily edition renderer
     │   ├── meet.js       # date-phase + persisted date checklist
@@ -55,7 +57,7 @@ Best scores: `localStorage` keys `flappyBest`, `snakeBest`.
 
 ## Palette
 
-Palette tokens live in the `:root` block near the bottom of `style.css`: lavender-white paper (`--cream`), mauve (`--beige`), pastel pink (`--baby-pink`), lavender (`--dusty-pink`), deep lavender accent (`--soft-red`), plum text (`--brown`), plus `--pastel-blue`, `--pastel-blue-deep`, `--lavender-deep`, `--pink-deep`, `--plum-soft`, `--lamp` and `--sage`. Room SVG colors and game canvas colors are hardcoded and must be updated alongside the tokens.
+Palette tokens live in the `:root` block near the bottom of `style.css`: lavender-white paper (`--cream`), mauve (`--beige`), pastel pink (`--baby-pink`), lavender (`--dusty-pink`), deep lavender accent (`--soft-red`), plum text (`--brown`), plus `--pastel-blue`, `--pastel-blue-deep`, `--lavender-deep`, `--pink-deep`, `--plum-soft`, `--lamp` and `--sage`. Dark overrides live in `:root[data-theme="dark"]`; `js/features/theme.js` toggles `data-theme` on `<html>`, saves `warmcorner:theme`, updates theme-color, and swaps `assets/room.svg` / `assets/room-dark.svg`. Games read `document.documentElement.dataset.theme` for their canvas palettes.
 
 ## Data layer
 

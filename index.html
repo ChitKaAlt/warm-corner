@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes" />
     <meta name="theme-color" content="#FFF9FE" />
+    <script>
+        try {
+            if (localStorage.getItem('warmcorner:theme') === 'dark') {
+                document.documentElement.dataset.theme = 'dark';
+            }
+        } catch (e) {}
+    </script>
     <meta name="robots" content="noindex, nofollow" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="a warm corner for Khushi ♡" />
@@ -27,6 +34,7 @@
         <div class="night-glow"></div>
         <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
         <button class="sound-toggle" id="sound-toggle" aria-label="turn sound on" aria-pressed="false">🔇</button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="switch to dark mode" aria-pressed="false">☾</button>
 
         <!-- ─── SCREEN 1: HOME ─── -->
         <div id="screen-home" class="screen active">
@@ -44,6 +52,7 @@
                     <div class="room-hint">tap around the room ♡</div>
                     <div class="room-scene" id="room-scene">
                         <img class="room-art" src="assets/room.svg" alt="a cozy little room" />
+                        <div class="room-fireflies" id="room-fireflies" aria-hidden="true"></div>
 
                         <button class="room-hotspot room-window" id="btn-daily-note" aria-label="open today's note"></button>
                         <button class="room-hotspot room-door" id="room-door" aria-label="open the letters"></button>
