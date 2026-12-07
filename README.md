@@ -10,7 +10,8 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
 ├── style.css           # single stylesheet; palette tokens in :root at the bottom
 ├── FEATURES.md         # product roadmap with per-feature specs
 ├── data/
-│   └── songs.json      # song rotation; written by owner mode, fetched at runtime
+│   ├── songs.json      # home song rotation; written by owner mode, fetched at runtime
+│   └── soft-songs.json # Soft Day rotation, seeded from the soft playlist
 └── js/
     ├── main.js         # entry point: setup, global listeners, button bindings
     ├── navigation.js   # showScreen(id) + teardown of active features
@@ -20,10 +21,12 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
     │   ├── config.js   # name, timezone, meet date, playlist, repo settings
     │   ├── content.js  # all editable text (notes, reasons, letters, coupons, moods)
     │   ├── newspaper.js # headlines, weather, horoscopes for The Khushi Times
-    │   └── meet.js     # 19 December date plan and checklist
+    │   ├── meet.js     # 19 December date plan and checklist
+    │   └── softday.js  # Soft Day menu, notes and signal messages
     ├── lib/
     │   ├── storage.js  # namespaced localStorage helpers
     │   ├── songs.js    # shared song loader, daily pick and player
+    │   ├── rain.js     # browser-generated rain audio
     │   └── ui.js       # sheet/modal, toast, randomPick, IST date, youtubeId
     ├── features/
     │   ├── home.js
@@ -32,6 +35,7 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
     │   ├── room.js       # cozy room hotspots -> existing feature buttons
     │   ├── newspaper.js  # daily edition renderer
     │   ├── meet.js       # date-phase + persisted date checklist
+    │   ├── softday.js    # heat timer, breathing, signals, soft mode
     │   ├── itinerary.js
     │   └── hug.js
     └── games/
@@ -61,7 +65,7 @@ Palette tokens live in the `:root` block near the bottom of `style.css`: lavende
 
 ## Data layer
 
-`js/data/config.js` holds non-secret settings (including the Instagram DM handle for the sad/silly contact links). `js/data/content.js` holds all editable text arrays. `data/songs.json` is fetched at runtime because owner mode commits to it directly. `js/lib/storage.js` prefixes every key with `config.storagePrefix`; `js/lib/ui.js` provides `openSheet()`, `toast()`, `randomPick()`, `istParts()` and `youtubeId()`.
+`js/data/config.js` holds non-secret settings (including the Instagram DM handle for the sad/silly contact links). `js/lib/songs.js` accepts a JSON path for `getSongs`, `fetchSongs` and `dailySong`; it defaults to `data/songs.json`, and Soft Day passes `data/soft-songs.json`. `js/data/content.js` holds all editable text arrays. `data/songs.json` is fetched at runtime because owner mode commits to it directly. `js/lib/storage.js` prefixes every key with `config.storagePrefix`; `js/lib/ui.js` provides `openSheet()`, `toast()`, `randomPick()`, `istParts()` and `youtubeId()`.
 
 ## Owner mode
 
@@ -99,7 +103,7 @@ Hidden panel (long-press on the music card or `?owner=1`). Stores a fine-grained
 
 ## PWA and metadata
 
-`assets/room.svg` is the illustrated room home; hotspots are positioned in CSS over it. `manifest.webmanifest` and the icons let the site be added to a home screen. There is deliberately **no service worker**: `sw.js` is only a kill switch for old clients, and `main.js` unregisters any existing worker and clears caches. This avoids stale-content bugs. Do not re-add caching without a robust versioning strategy. Icons and the share image are in `assets/` (generated with System.Drawing). `404.html` is a styled fallback, `og.png` is the Open Graph image, and `.nojekyll` prevents Jekyll processing on Pages. `robots: noindex, nofollow` keeps it out of search.
+`assets/room.svg` is the illustrated room home; `assets/softday-nook.svg` is the Soft Day hero scene (dark variant: `softday-nook-dark.svg`). Hotspots are positioned in CSS over both. `manifest.webmanifest` and the icons let the site be added to a home screen. There is deliberately **no service worker**: `sw.js` is only a kill switch for old clients, and `main.js` unregisters any existing worker and clears caches. This avoids stale-content bugs. Do not re-add caching without a robust versioning strategy. Icons and the share image are in `assets/` (generated with System.Drawing). `404.html` is a styled fallback, `og.png` is the Open Graph image, and `.nojekyll` prevents Jekyll processing on Pages. `robots: noindex, nofollow` keeps it out of search.
 
 ## Preview
 

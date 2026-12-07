@@ -1,22 +1,23 @@
 import { el, youtubeId, openSheet, vibrate } from './ui.js';
 
-let songs = [];
+const DEFAULT_PATH = 'data/songs.json';
+const lists = new Map();
 
-export function getSongs() {
-    return songs;
+export function getSongs(path = DEFAULT_PATH) {
+    return lists.get(path) || [];
 }
 
-export async function fetchSongs() {
+export async function fetchSongs(path = DEFAULT_PATH) {
     try {
-        const response = await fetch(`data/songs.json?t=${Date.now()}`);
+        const response = await fetch(`${path}?t=${Date.now()}`);
         if (response.ok) {
             const data = await response.json();
-            songs = Array.isArray(data.songs) ? data.songs : [];
+            lists.set(path, Array.isArray(data.songs) ? data.songs : []);
         }
     } catch {
-        songs = [];
+        lists.set(path, []);
     }
-    return songs;
+    return getSongs(path);
 }
 
 function hash(text, salt = '') {
@@ -25,7 +26,8 @@ function hash(text, salt = '') {
     return value;
 }
 
-export function dailySong(date) {
+export function dailySong(date, path = DEFAULT_PATH) {
+    const songs = getSongs(path);
     if (!songs.length) return null;
     return songs[hash(date, 'song') % songs.length];
 }

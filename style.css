@@ -1212,6 +1212,7 @@
             --screen-newspaper: #EDE3FA;
             --screen-meet: #FCEAF2;
             --screen-kiss: #FCEAF2;
+            --screen-softday: #FCEAF2;
         }
 
         :root[data-theme="dark"] {
@@ -1245,6 +1246,7 @@
             --screen-newspaper: #1E1929;
             --screen-meet: #2E2438;
             --screen-kiss: #2E2438;
+            --screen-softday: #2E2438;
         }
 
         /* paper texture + pattern carried over from the original little site */
@@ -2510,6 +2512,331 @@
         :root[data-theme="dark"] .game-tap-hint {
             background: rgba(36, 30, 49, 0.82);
             color: var(--brown);
+        }
+
+        /* ── soft day ── */
+        #screen-softday { background: var(--screen-softday); }
+        .softday-header {
+            text-align: center;
+            max-width: 360px;
+            margin-bottom: 12px;
+            padding-top: 56px;
+        }
+        .softday-kicker {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--soft-red);
+        }
+        .softday-title {
+            font-size: 2.7rem;
+            line-height: 1;
+            color: var(--brown);
+            margin: 4px 0 6px;
+        }
+        .softday-sub {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: var(--plum-soft);
+        }
+        .softday-nook {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 0;
+            padding-bottom: 54.545%;
+            border-radius: 22px;
+            overflow: hidden;
+            margin: 0 0 14px;
+            background: var(--card);
+            box-shadow: 0 8px 22px rgba(78, 59, 92, 0.12);
+            flex-shrink: 0;
+        }
+        .nook-art {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .nook-dark { display: none; }
+        :root[data-theme="dark"] .nook-light { display: none; }
+        :root[data-theme="dark"] .nook-dark { display: block; }
+        .nook-hotspot {
+            position: absolute;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .nook-hotspot:active {
+            background: rgba(255, 248, 240, 0.22);
+            box-shadow: 0 0 0 3px rgba(201, 92, 104, 0.18);
+        }
+        .nook-window { left: 5%; top: 9%; width: 24%; height: 39%; }
+        .nook-record { left: 8%; top: 53%; width: 21%; height: 18%; }
+        .nook-letter { left: 53%; top: 60%; width: 11%; height: 14%; }
+
+        .soft-menu {
+            width: 100%;
+            max-width: 400px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 14px 0;
+        }
+        .soft-menu-card {
+            border: none;
+            border-radius: 16px;
+            background: var(--card);
+            color: var(--brown);
+            padding: 10px 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            box-shadow: inset 0 0 0 2px var(--baby-pink), 0 3px 10px rgba(78, 59, 92, 0.06);
+        }
+        .soft-menu-card:active { transform: scale(0.96); }
+        .soft-menu-emoji { font-size: 1.4rem; line-height: 1; }
+        .soft-menu-label { font-family: 'Quicksand', sans-serif; font-size: 0.68rem; font-weight: 600; line-height: 1.1; }
+        .soft-response {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            box-shadow: inset 0 0 0 2px var(--baby-pink), 0 4px 14px rgba(78, 59, 92, 0.07);
+        }
+        .soft-response[hidden] { display: none; }
+        .soft-response-note {
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            line-height: 1.2;
+            color: var(--soft-red);
+        }
+        .soft-response-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .soft-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            border-radius: 22px;
+            padding: 16px;
+            margin-bottom: 14px;
+            text-align: center;
+            box-shadow: inset 0 0 0 2px rgba(248, 207, 223, 0.55), 0 5px 18px rgba(78, 59, 92, 0.07);
+        }
+        .soft-card-head { margin-bottom: 10px; }
+        .soft-card-kicker {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--soft-red);
+        }
+        .soft-card-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            line-height: 1.1;
+            color: var(--brown);
+            margin-top: 2px;
+        }
+        .soft-card-copy {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.82rem;
+            color: var(--plum-soft);
+            margin-bottom: 12px;
+        }
+        .soft-rain {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        #screen-softday.rain-on .soft-rain { opacity: 1; }
+        .rain-drop {
+            position: absolute;
+            top: -12%;
+            width: 1.5px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, transparent, rgba(168, 212, 239, 0.7));
+            animation: rain-fall linear infinite;
+        }
+        @keyframes rain-fall {
+            from { transform: translate3d(0, -120%, 0) rotate(12deg); }
+            to { transform: translate3d(-42px, 118vh, 0) rotate(12deg); }
+        }
+        .breath-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 4px auto 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, var(--lavender-soft), var(--pink-soft));
+            border: 2px solid var(--dusty-pink);
+            color: var(--brown);
+            font-family: 'Caveat', cursive;
+            font-size: 1.25rem;
+            transform: scale(0.85);
+            transition: transform 4s ease-in-out;
+        }
+        .breath-circle.inhale { transform: scale(1.2); transition-duration: 4s; }
+        .breath-circle.hold { transform: scale(1.2); transition-duration: 0.3s; }
+        .breath-circle.exhale { transform: scale(0.85); transition-duration: 8s; }
+        .breath-hint {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.72rem;
+            color: var(--plum-soft);
+            margin: 6px 0 10px;
+        }
+        .signal-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .signal-btn { min-height: 42px; }
+        .soft-song-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--cream);
+            border-radius: 18px;
+            padding: 10px;
+            margin: 6px 0 12px;
+            text-align: left;
+            box-shadow: inset 0 0 0 2px rgba(216, 199, 242, 0.55);
+        }
+        .soft-song-thumb {
+            position: relative;
+            width: 78px;
+            height: 62px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .soft-song-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .soft-song-play {
+            position: absolute;
+            inset: 0;
+            border: none;
+            background: rgba(78, 59, 92, 0.20);
+            color: var(--cream);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .soft-song-info { min-width: 0; flex: 1; }
+        .soft-song-kicker {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.55rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--soft-red);
+        }
+        .soft-song-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            line-height: 1.1;
+            color: var(--brown);
+        }
+        .soft-song-artist { font-family: 'Quicksand', sans-serif; font-size: 0.7rem; color: var(--plum-soft); }
+        .soft-song-empty {
+            width: 100%;
+            padding: 18px 10px;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            color: var(--soft-red);
+        }
+        .soft-song-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .soft-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 2px;
+            border-bottom: 1px dashed rgba(155, 123, 184, 0.25);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--brown);
+            text-align: left;
+        }
+        .soft-toggle input {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+            border-radius: 20px;
+            background: var(--beige);
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin: 0;
+        }
+        .soft-toggle input::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--card);
+            transition: transform 0.2s;
+        }
+        .soft-toggle input:checked { background: var(--soft-red); }
+        .soft-toggle input:checked::after { transform: translateX(20px); }
+        .soft-note {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.7rem;
+            color: var(--plum-soft);
+            line-height: 1.4;
+            margin-top: 10px;
+            text-align: left;
+        }
+        .softday-footer {
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            color: var(--soft-red);
+            text-align: center;
+            margin: 8px 0 4px;
+        }
+        .room-softday { left: 79.5%; top: 75.2%; width: 4.5%; height: 9.4%; }
+
+        #app.soft-mode .room-art { filter: brightness(0.82) saturate(0.88); }
+        #app.soft-mode .firefly,
+        #app.soft-mode .room-beam,
+        #app.soft-mode .room-lamp-glow,
+        #app.soft-mode .room-record-spin,
+        #app.soft-mode .ambient-particle {
+            animation-play-state: paused;
+        }
+        #app.soft-mode .firefly { opacity: 0.25; }
+        #app.soft-mode .stars-deco { opacity: 0.2; }
+
+        @media (max-width: 380px) {
+            .softday-title { font-size: 2.3rem; }
+            .soft-menu { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .breath-circle { animation: none; transition: none; }
+            .rain-drop { display: none; }
         }
 
         /* ── accessibility ── */

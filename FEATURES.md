@@ -25,6 +25,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 16 | 19 December date plan | ✅ | `feat(meet): ...` |
 | 17 | Light / dark theme toggle | ✅ | `feat(theme): ...` |
 | 18 | Dark-mode fireflies | ✅ | `feat(theme): ...` |
+| 19 | Soft Day comfort page | ✅ | `feat(softday): ...` |
 
 ## Feature specs
 
@@ -139,6 +140,15 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Dark tokens in `:root[data-theme="dark"]`; games read `document.documentElement.dataset.theme`
 - Acceptance: toggle persists, no flash, all screens readable, room/game palettes switch
 - Dark mode spawns 16 fireflies inside the room (9 static when reduced motion is on)
+
+### Soft Day
+- Discreet entry: hot water bottle on the bed + `soft day ♡` drawer card
+- Bed-nook hero scene with window (rain), record player (soft songs), letter (note)
+- Comfort menu, 4-7-8 breathing, Instagram signal buttons
+- Soft mode pauses room animation/dims the room; optional browser-generated rain with on-screen rain drops
+- Soft song card: random pick from `data/soft-songs.json`, album art, in-site player, YouTube + full playlist links; shuffle re-rolls
+- No tracking, no cycle prediction, no medical advice, no purchase links
+- Acceptance: page opens from room/drawer; heat timer and breathing work; signals copy + open IG; rain toggles; soft mode persists; both themes readable
 
 ### Contact buttons
 - Sad and silly mood responses include a "message me ♡" link

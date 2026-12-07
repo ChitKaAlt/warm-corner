@@ -252,6 +252,14 @@
     <rect x="420" y="428" width="8" height="10" rx="2" fill="#9B7BB8" />
   </g>
 
+  <!-- hot water bottle on the bed -->
+  <g filter="url(#softShadow)">
+    <path d="M350 404 Q350 396 360 396 Q370 396 370 404 L370 432 Q370 440 360 440 Q350 440 350 432 Z" fill="#D084A5" stroke="#9B7BB8" stroke-width="2" />
+    <rect x="355" y="390" width="10" height="8" rx="3" fill="#C9A9E8" stroke="#9B7BB8" stroke-width="1.5" />
+    <path d="M360 416 C360 416 355 412 355 409 C355 406.5 358 406 360 408 C362 406 365 406.5 365 409 C365 412 360 416 360 416 Z" fill="#E9DFFF" opacity="0.9" />
+    <path d="M352 408 Q360 402 368 408" stroke="#E9DFFF" stroke-width="1.5" fill="none" opacity="0.5" />
+  </g>
+
   <!-- slippers by the bed -->
   <g filter="url(#softShadow)">
     <path d="M296 454 Q296 446 306 446 Q316 446 316 454 Q316 462 306 462 Q298 462 296 454 Z" fill="#D084A5" stroke="#9B7BB8" stroke-width="1.5" />

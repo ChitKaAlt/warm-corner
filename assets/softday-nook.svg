@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="240" viewBox="0 0 440 240">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7E8F6" />
+      <stop offset="1" stop-color="#EAD9F2" />
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3CFEA" />
+      <stop offset="1" stop-color="#D7BFE2" />
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFD9EE" />
+      <stop offset="1" stop-color="#E6F1F7" />
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFE3B8" stop-opacity="0.75" />
+      <stop offset="1" stop-color="#FFE3B8" stop-opacity="0" />
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#4E3B5C" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <!-- wall + floor -->
+  <rect width="440" height="178" fill="url(#wall)" />
+  <rect y="178" width="440" height="62" fill="url(#floor)" />
+  <rect y="174" width="440" height="6" fill="#D8C7E8" />
+
+  <!-- window -->
+  <g filter="url(#soft)">
+    <rect x="24" y="24" width="100" height="90" rx="6" fill="#FFFDFF" stroke="#4E3B5C" stroke-width="2.5" />
+    <rect x="30" y="30" width="88" height="78" rx="3" fill="url(#sky)" />
+    <g stroke="#8FB8D8" stroke-width="1.5" opacity="0.8">
+      <path d="M38 34 L30 52 M52 32 L42 56 M66 34 L56 60 M80 32 L70 58 M94 38 L84 64 M106 34 L98 54 M116 44 L110 58" />
+    </g>
+    <path d="M40 84 Q52 76 64 84 Q76 76 88 84" stroke="#FFFDFF" stroke-width="2" fill="none" opacity="0.5" />
+    <path d="M74 30 V108 M30 69 H118" stroke="#4E3B5C" stroke-width="2.5" />
+    <rect x="20" y="112" width="108" height="6" rx="3" fill="#D8C7F2" stroke="#4E3B5C" stroke-width="1.5" />
+    <path d="M16 20 Q34 42 30 116 L16 116 Z" fill="#F2B8CF" opacity="0.9" />
+    <path d="M132 20 Q114 42 118 116 L132 116 Z" fill="#F2B8CF" opacity="0.9" />
+    <path d="M22 28 Q32 50 28 96 M126 28 Q116 50 120 96" stroke="#FFFDFF" stroke-width="1.5" fill="none" opacity="0.5" />
+    <rect x="12" y="16" width="124" height="5" rx="2.5" fill="#4E3B5C" />
+  </g>
+
+  <!-- pendant lamp -->
+  <g filter="url(#soft)">
+    <path d="M286 0 V26" stroke="#4E3B5C" stroke-width="2" />
+    <circle cx="286" cy="44" r="26" fill="url(#lampGlow)" />
+    <path d="M270 26 H302 L294 44 H278 Z" fill="#F2B8CF" stroke="#4E3B5C" stroke-width="2" />
+  </g>
+
+  <!-- bed -->
+  <g filter="url(#soft)">
+    <rect x="150" y="98" width="270" height="30" rx="12" fill="#F2B8CF" stroke="#4E3B5C" stroke-width="2.5" />
+    <g fill="#FFFDFF" opacity="0.55">
+      <circle cx="180" cy="112" r="2" /><circle cx="210" cy="112" r="2" /><circle cx="240" cy="112" r="2" /><circle cx="270" cy="112" r="2" /><circle cx="300" cy="112" r="2" /><circle cx="330" cy="112" r="2" />
+    </g>
+    <rect x="150" y="120" width="270" height="96" rx="12" fill="#FCEAF2" stroke="#4E3B5C" stroke-width="2.5" />
+    <rect x="150" y="148" width="270" height="68" rx="12" fill="#F8CFDF" stroke="#4E3B5C" stroke-width="2.5" />
+    <path d="M150 156 Q190 146 230 156 T310 156 T420 156" stroke="#F2B8CF" stroke-width="2" fill="none" opacity="0.8" />
+    <rect x="166" y="126" width="58" height="24" rx="8" fill="#FFFDFF" stroke="#4E3B5C" stroke-width="2" />
+    <rect x="234" y="126" width="58" height="24" rx="8" fill="#FFFDFF" stroke="#4E3B5C" stroke-width="2" />
+    <rect x="356" y="164" width="52" height="28" rx="6" fill="#F2B8CF" stroke="#4E3B5C" stroke-width="2" />
+    <path d="M362 172 H402" stroke="#FFFDFF" stroke-width="2" stroke-dasharray="3 3" opacity="0.8" />
+    <rect x="390" y="140" width="26" height="38" rx="8" fill="#F2B8CF" stroke="#4E3B5C" stroke-width="2" />
+    <rect x="397" y="134" width="12" height="8" rx="3" fill="#9B7BB8" stroke="#4E3B5C" stroke-width="1.5" />
+    <path d="M403 160 C403 160 398 156 398 153 C398 150.5 401 150 403 152 C405 150 408 150.5 408 153 C408 156 403 160 403 160 Z" fill="#FFFDFF" opacity="0.9" />
+    <ellipse cx="330" cy="205" rx="15" ry="9" fill="#9B7BB8" />
+    <circle cx="316" cy="200" r="7" fill="#9B7BB8" />
+    <path d="M311 195 L309 190 L314 193 Z M319 194 L321 189 L323 194 Z" fill="#9B7BB8" />
+    <path d="M341 206 Q350 210 352 202" stroke="#9B7BB8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+  </g>
+
+  <!-- letter on the bed -->
+  <g filter="url(#soft)">
+    <rect x="238" y="146" width="44" height="30" rx="3" fill="#FFFDFF" stroke="#4E3B5C" stroke-width="2" />
+    <path d="M238 146 L260 162 L282 146" stroke="#F2B8CF" stroke-width="2.5" fill="none" stroke-linejoin="round" />
+    <path d="M260 168 C260 168 255 164 255 161 C255 158.5 258 158 260 160 C262 158 265 158.5 265 161 C265 164 260 168 260 168 Z" fill="#9B7BB8" />
+  </g>
+
+  <!-- record player on the nightstand -->
+  <g filter="url(#soft)">
+    <rect x="36" y="154" width="86" height="10" rx="4" fill="#D8C7F2" stroke="#4E3B5C" stroke-width="2" />
+    <rect x="44" y="164" width="8" height="38" fill="#4E3B5C" />
+    <rect x="106" y="164" width="8" height="38" fill="#4E3B5C" />
+    <rect x="48" y="130" width="62" height="24" rx="4" fill="#4E3B5C" />
+    <circle cx="66" cy="142" r="9" fill="#F2B8CF" stroke="#FFFDFF" stroke-width="1.5" />
+    <circle cx="66" cy="142" r="2.5" fill="#4E3B5C" />
+    <circle cx="94" cy="142" r="4" fill="#F2B8CF" />
+  </g>
+</svg>

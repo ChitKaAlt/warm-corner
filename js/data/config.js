@@ -19,5 +19,10 @@ export const config = {
         instagram: 'Chitrangothermia',
         instagramUrl: 'https://ig.me/m/Chitrangothermia',
     },
+    softPlaylist: {
+        title: 'soft songs',
+        url: 'https://www.youtube.com/playlist?list=PLrLH4v55RWMNwxL3JJGEzKm-bUIPBRqJ0',
+        musicUrl: 'https://music.youtube.com/playlist?list=PLrLH4v55RWMNwxL3JJGEzKm-bUIPBRqJ0&si=VvvrSeJTMStAMNtv&drli=1',
+    },
     storagePrefix: 'warmcorner:',
 };

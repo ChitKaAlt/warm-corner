@@ -72,6 +72,7 @@
                         <button class="room-hotspot room-clipboard" id="room-clipboard" aria-label="open the checklist"></button>
                         <button class="room-hotspot room-newspaper" id="room-newspaper" aria-label="read today's paper"></button>
                         <button class="room-hotspot room-calendar" id="room-calendar" aria-label="open the 19 december plan"></button>
+                        <button class="room-hotspot room-softday" id="room-softday" aria-label="open soft day"></button>
 
                         <div class="room-sticky">
                             <span id="reminder-main" aria-live="polite">i am lucky to have you ♡</span>
@@ -91,6 +92,15 @@
 
                 <details class="room-drawer">
                     <summary>show everything ♡</summary>
+
+                <button class="feature-card" id="btn-softday">
+                    <span class="feature-emoji">🍵</span>
+                    <span class="feature-copy">
+                        <span class="feature-kicker">for the soft days</span>
+                        <span class="feature-label">soft day ♡</span>
+                    </span>
+                    <span class="feature-arrow">→</span>
+                </button>
 
                 <button class="feature-card" id="btn-meet">
                     <span class="feature-emoji">🗓️</span>
@@ -437,6 +447,83 @@
                 <div class="quiet-btn-wrap">
                     <button class="btn btn-primary" id="quiet-ok-btn">okay ♡</button>
                 </div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN: SOFT DAY ─── -->
+        <div id="screen-softday" class="screen">
+            <button class="back-btn" id="softday-back-btn">← home</button>
+            <div class="soft-rain" id="soft-rain" aria-hidden="true"></div>
+            <div class="screen-content scrollable">
+                <div class="softday-header">
+                    <div class="softday-kicker">for the days your body needs extra care</div>
+                    <h1 class="softday-title handwritten">soft day ♡</h1>
+                    <p class="softday-sub">you don't have to do anything today. i've got you.</p>
+                </div>
+
+                <div class="softday-nook">
+                    <img class="nook-art nook-light" src="assets/softday-nook.svg" alt="a soft bed with rain outside the window" />
+                    <img class="nook-art nook-dark" src="assets/softday-nook-dark.svg" alt="a soft bed with rain outside the window" />
+                    <button class="nook-hotspot nook-window" id="nook-rain" aria-label="toggle rain"></button>
+                    <button class="nook-hotspot nook-record" id="nook-playlist" aria-label="open soft songs"></button>
+                    <button class="nook-hotspot nook-letter" id="nook-note" aria-label="open a soft note"></button>
+                </div>
+
+                <div class="soft-menu" id="soft-menu"></div>
+                <div class="soft-response" id="soft-response" hidden></div>
+
+                <section class="soft-card">
+                    <div class="soft-card-head">
+                        <span class="soft-card-kicker">for your head</span>
+                        <h2 class="soft-card-title">breathe with me</h2>
+                    </div>
+                    <div class="breath-circle" id="breath-circle"><span id="breath-text">ready?</span></div>
+                    <p class="breath-hint">in 4 · hold 7 · out 8</p>
+                    <button class="btn btn-soft btn-small" id="breath-start">start breathing</button>
+                </section>
+
+                <section class="soft-card" id="signal-card">
+                    <div class="soft-card-head">
+                        <span class="soft-card-kicker">no explaining</span>
+                        <h2 class="soft-card-title">send me a signal</h2>
+                    </div>
+                    <p class="soft-card-copy">one tap. i'll understand.</p>
+                    <div class="signal-row" id="signal-row"></div>
+                </section>
+
+                <section class="soft-card soft-song-card">
+                    <div class="soft-card-head">
+                        <span class="soft-card-kicker">for the background</span>
+                        <h2 class="soft-card-title">a soft song</h2>
+                    </div>
+                    <div class="soft-song-row" id="soft-song-row">
+                        <div class="soft-song-empty">picking a song for you ♡</div>
+                    </div>
+                    <div class="soft-song-actions">
+                        <button class="btn btn-soft btn-small" id="soft-song-shuffle">another song ♡</button>
+                        <a class="btn btn-tiny" id="soft-song-youtube" target="_blank" rel="noopener">open on YouTube →</a>
+                        <a class="btn btn-tiny" id="soft-song-playlist" target="_blank" rel="noopener">full soft playlist</a>
+                    </div>
+                </section>
+
+                <section class="soft-card">
+                    <div class="soft-card-head">
+                        <span class="soft-card-kicker">make it quieter</span>
+                        <h2 class="soft-card-title">keep it quiet</h2>
+                    </div>
+                    <label class="soft-toggle">
+                        <input type="checkbox" id="soft-mode-toggle" />
+                        <span>soft mode</span>
+                    </label>
+                    <label class="soft-toggle">
+                        <input type="checkbox" id="rain-toggle" />
+                        <span>rain sound</span>
+                    </label>
+                    <p class="soft-note">during soft mode, the room dims and we make some rain ♡</p>
+                </section>
+
+                <p class="softday-footer">nothing to prove today. just rest, and let me love you from here ♡</p>
+                <div style="height: 8px;"></div>
             </div>
         </div>
 
