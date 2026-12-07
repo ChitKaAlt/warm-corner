@@ -18,13 +18,16 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
     ├── utils.js        # $() and canvas roundRect polyfill
     ├── data/
     │   ├── config.js   # name, timezone, meet date, playlist, repo settings
-    │   └── content.js  # all editable text (notes, reasons, letters, coupons, moods)
+    │   ├── content.js  # all editable text (notes, reasons, letters, coupons, moods)
+    │   └── newspaper.js # headlines, weather, horoscopes for The Khushi Times
     ├── lib/
     │   ├── storage.js  # namespaced localStorage helpers
+    │   ├── songs.js    # shared song loader, daily pick and player
     │   └── ui.js       # sheet/modal, toast, randomPick, IST date, youtubeId
     ├── features/
     │   ├── home.js
     │   ├── room.js       # cozy room hotspots -> existing feature buttons
+    │   ├── newspaper.js  # daily edition renderer
     │   ├── itinerary.js
     │   └── hug.js
     └── games/

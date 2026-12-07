@@ -12,7 +12,7 @@
     <title>a warm corner for Khushi ♡</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Dancing+Script:wght@400;600;700&family=Playfair+Display:wght@600;700;800&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/png" href="assets/icon-192.png" />
     <link rel="apple-touch-icon" href="assets/icon-192.png" />
@@ -56,6 +56,7 @@
                         <button class="room-hotspot room-tv" id="room-tv" aria-label="open the games"></button>
                         <button class="room-hotspot room-mirror" id="room-mirror" aria-label="open the virtual kiss"></button>
                         <button class="room-hotspot room-clipboard" id="room-clipboard" aria-label="open the checklist"></button>
+                        <button class="room-hotspot room-newspaper" id="room-newspaper" aria-label="read today's paper"></button>
 
                         <div class="room-sticky">
                             <span id="reminder-main" aria-live="polite">i am lucky to have you ♡</span>
@@ -75,6 +76,15 @@
 
                 <details class="room-drawer">
                     <summary>show everything ♡</summary>
+
+                <button class="feature-card" id="btn-newspaper">
+                    <span class="feature-emoji">📰</span>
+                    <span class="feature-copy">
+                        <span class="feature-kicker">today's edition</span>
+                        <span class="feature-label">The Khushi Times</span>
+                    </span>
+                    <span class="feature-arrow">→</span>
+                </button>
 
                 <button class="feature-card" id="btn-kiss">
                     <span class="feature-emoji">💋</span>
@@ -403,6 +413,41 @@
                 <div class="quiet-btn-wrap">
                     <button class="btn btn-primary" id="quiet-ok-btn">okay ♡</button>
                 </div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN: THE KHUSHI TIMES ─── -->
+        <div id="screen-newspaper" class="screen">
+            <button class="back-btn" id="newspaper-back-btn">← home</button>
+            <div class="screen-content scrollable">
+                <article class="newspaper" aria-label="The Khushi Times">
+                    <header class="paper-masthead">
+                        <div class="paper-topline">a very serious publication</div>
+                        <h1 class="paper-title">The Khushi Times</h1>
+                        <div class="paper-rule"></div>
+                        <div class="paper-date" id="paper-date"></div>
+                    </header>
+
+                    <section class="paper-lead">
+                        <div class="paper-kicker">breaking ♡</div>
+                        <h2 class="paper-headline" id="paper-headline"></h2>
+                    </section>
+
+                    <div class="paper-columns">
+                        <section class="paper-block">
+                            <div class="paper-label">weather</div>
+                            <p id="paper-weather"></p>
+                        </section>
+                        <section class="paper-block">
+                            <div class="paper-label">horoscope</div>
+                            <p id="paper-horoscope"></p>
+                        </section>
+                    </div>
+
+                    <section class="paper-song" id="paper-song" hidden></section>
+
+                    <footer class="paper-footer" id="paper-footer">printed with love, daily ♡</footer>
+                </article>
             </div>
         </div>
 

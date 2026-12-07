@@ -21,6 +21,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 12 | PWA, icons, share card, 404, noindex | ✅ | `chore(finish): ...` |
 | 13 | Virtual kiss | ✅ | `fix(kiss): ...` |
 | 14 | Cozy room home + everything drawer | ✅ | `feat(room): ...` |
+| 15 | The Khushi Times daily edition | ✅ | `feat(newspaper): ...` |
 
 ## Feature specs
 
@@ -112,6 +113,14 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Tap sends a kiss: floating 💋/♡ particles, pop animation, count stored locally
 - "show me cute kisses ♡" shows random cat/couple kiss GIFs from `kissGifs`, with "another one ♡"
 - Acceptance: count persists across reload; GIFs load; reduced-motion disables particle movement
+
+### The Khushi Times
+- Short daily edition opened from the coffee-table newspaper or the drawer card
+- Masthead/date/edition number; date-seeded headline, weather and horoscope
+- Song of the day is a stable daily pick from `data/songs.json` and opens the shared player
+- 19 Dec automatically renders the `meetEdition` special
+- Copy lives in `js/data/newspaper.js`
+- Acceptance: same edition all day; special edition on meet date; song stable/playable
 
 ### Contact buttons
 - Sad and silly mood responses include a "message me ♡" link

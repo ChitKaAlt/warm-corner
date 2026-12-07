@@ -2,34 +2,11 @@ import { $ } from '../utils.js';
 import { showScreen } from '../navigation.js';
 import { config } from '../data/config.js';
 import { getStore, setStore } from '../lib/storage.js';
-import { el, youtubeId, openSheet, vibrate, randomPick } from '../lib/ui.js';
-
-let songs = [];
-
-export function getSongs() {
-    return songs;
-}
-
-function openPlayer(song, id) {
-    const wrap = el('div', 'song-player');
-    if (id) {
-        const frame = el('iframe');
-        frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-        frame.title = song.title || 'song';
-        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        frame.allowFullscreen = true;
-        wrap.appendChild(frame);
-    } else if (song.youtube) {
-        const link = el('a', 'btn btn-primary', 'open this song ♡');
-        link.href = song.youtube;
-        link.target = '_blank';
-        link.rel = 'noopener';
-        wrap.appendChild(link);
-    }
-    openSheet({ title: song.title || 'a song for you', node: wrap });
-}
+import { el, youtubeId, randomPick, vibrate } from '../lib/ui.js';
+import { fetchSongs, getSongs, playSong } from '../lib/songs.js';
 
 function render() {
+    const songs = getSongs();
     const card = $('song-card');
     const label = $('home-song-label');
     const picked = songs.length ? randomPick(songs, 'lastSong', { getStore, setStore }) : null;
@@ -58,7 +35,7 @@ function render() {
     }
     const play = el('button', 'song-play', '▶');
     play.setAttribute('aria-label', 'play song');
-    play.addEventListener('click', () => { openPlayer(song, id); vibrate(10); });
+    play.addEventListener('click', () => playSong(song));
     thumb.appendChild(play);
 
     const info = el('div', 'song-info');
@@ -71,15 +48,7 @@ function render() {
 }
 
 export async function loadSongs() {
-    try {
-        const response = await fetch(`data/songs.json?t=${Date.now()}`);
-        if (response.ok) {
-            const data = await response.json();
-            songs = Array.isArray(data.songs) ? data.songs : [];
-        }
-    } catch {
-        songs = [];
-    }
+    await fetchSongs();
     render();
 }
 
@@ -88,7 +57,7 @@ export function setupMusic() {
     $('music-back-btn')?.addEventListener('click', () => showScreen('home'));
 
     $('song-shuffle')?.addEventListener('click', () => {
-        if (songs.length < 2) { vibrate(5); return; }
+        if (getSongs().length < 2) { vibrate(5); return; }
         render();
         vibrate(10);
     });

@@ -1972,6 +1972,163 @@
             #screen-hug .hug-heart { animation: none; }
         }
 
+        /* ── the khushi times ── */
+        #screen-newspaper {
+            background: #F1E4D8;
+        }
+        .newspaper {
+            width: 100%;
+            max-width: 400px;
+            background: #FFFDF8;
+            border: 1px solid rgba(90, 65, 65, 0.16);
+            padding: 18px 18px 14px;
+            color: var(--brown);
+            box-shadow: 0 10px 26px rgba(90, 65, 65, 0.12);
+        }
+        .paper-topline {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-align: center;
+            color: var(--dusty-pink);
+        }
+        .paper-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.25rem;
+            font-weight: 800;
+            line-height: 0.95;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin: 4px 0 6px;
+            color: var(--brown);
+        }
+        .paper-rule {
+            height: 5px;
+            border-top: 2px solid var(--brown);
+            border-bottom: 1px solid var(--brown);
+            margin: 2px 0 7px;
+        }
+        .paper-date {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.64rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-align: center;
+            color: #6f5353;
+        }
+        .paper-lead {
+            padding: 14px 0 12px;
+            border-bottom: 1px solid rgba(90, 65, 65, 0.22);
+        }
+        .paper-kicker {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--soft-red);
+            margin-bottom: 5px;
+        }
+        .paper-headline {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0;
+            color: var(--brown);
+        }
+        .paper-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(90, 65, 65, 0.22);
+        }
+        .paper-block + .paper-block {
+            border-left: 1px solid rgba(90, 65, 65, 0.2);
+            padding-left: 14px;
+        }
+        .paper-label {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--soft-red);
+            margin-bottom: 4px;
+        }
+        .paper-block p {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            margin: 0;
+        }
+        .paper-song {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(90, 65, 65, 0.22);
+        }
+        .paper-song[hidden] { display: none; }
+        .paper-song-thumb {
+            width: 74px;
+            height: 56px;
+            flex-shrink: 0;
+            border-radius: 4px;
+            overflow: hidden;
+            background: var(--beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+        .paper-song-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .paper-song-info { flex: 1; min-width: 0; }
+        .paper-song-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.15;
+        }
+        .paper-song-artist { font-family: 'Quicksand', sans-serif; font-size: 0.72rem; color: #6f5353; }
+        .paper-song-play {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: none;
+            background: var(--soft-red);
+            color: var(--cream);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .paper-song-play:active { transform: scale(0.94); }
+        .paper-footer {
+            font-family: 'Caveat', cursive;
+            font-size: 1.15rem;
+            color: var(--soft-red);
+            text-align: center;
+            padding-top: 12px;
+        }
+        .room-newspaper { left: 29.5%; top: 79.5%; width: 23%; height: 11%; }
+
+        @media (max-width: 380px) {
+            .paper-columns { grid-template-columns: 1fr; gap: 10px; }
+            .paper-block + .paper-block {
+                border-left: none;
+                border-top: 1px solid rgba(90, 65, 65, 0.2);
+                padding-left: 0;
+                padding-top: 10px;
+            }
+            .paper-title { font-size: 2rem; }
+            .paper-headline { font-size: 1.55rem; }
+        }
+
         /* ── accessibility ── */
         :focus-visible {
             outline: 3px solid var(--soft-red);

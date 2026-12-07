@@ -1,4 +1,4 @@
-const CACHE = 'warm-corner-v9';
+const CACHE = 'warm-corner-v10';
 const CORE = [
     './',
     './index.html',
@@ -15,8 +15,10 @@ const CORE = [
     './js/utils.js',
     './js/data/config.js',
     './js/data/content.js',
+    './js/data/newspaper.js',
     './js/lib/storage.js',
     './js/lib/ui.js',
+    './js/lib/songs.js',
     './js/features/home.js',
     './js/features/room.js',
     './js/features/dailyNote.js',
@@ -27,6 +29,7 @@ const CORE = [
     './js/features/reminder.js',
     './js/features/music.js',
     './js/features/kiss.js',
+    './js/features/newspaper.js',
     './js/features/owner.js',
     './js/features/ambience.js',
     './js/features/itinerary.js',
