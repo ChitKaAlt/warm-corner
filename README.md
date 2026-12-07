@@ -86,7 +86,7 @@ Hidden panel (long-press on the music card or `?owner=1`). Stores a fine-grained
 
 ## PWA and metadata
 
-`manifest.webmanifest` + `sw.js` make the site installable. The service worker caches same-origin files only; third-party requests (fonts, YouTube) bypass it. Bump `CACHE` when core assets change. Icons and the share image are in `assets/` (generated with System.Drawing). `404.html` is a styled fallback, `og.png` is the Open Graph image, and `.nojekyll` prevents Jekyll processing on Pages. `robots: noindex, nofollow` keeps it out of search.
+`manifest.webmanifest` + `sw.js` make the site installable. The service worker caches same-origin files only; third-party requests (fonts, YouTube) bypass it. HTML/JS/CSS/JSON are network-first (cache is only the offline fallback), so updates are not trapped behind an old cache; images/fonts are cache-first. Bump `CACHE` when core assets change — the new worker clears old caches and refreshes open tabs once. Icons and the share image are in `assets/` (generated with System.Drawing). `404.html` is a styled fallback, `og.png` is the Open Graph image, and `.nojekyll` prevents Jekyll processing on Pages. `robots: noindex, nofollow` keeps it out of search.
 
 ## Preview
 

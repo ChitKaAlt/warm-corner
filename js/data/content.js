@@ -43,16 +43,10 @@ export const reminders = [
     'i love that we can talk about literally anything.',
     'your eyes. that is the whole line.',
     'this weird chemistry still makes me stupid.',
-    'you are not a phase. you are the whole plot.',
-    'if i had to pick one person to be soft with, it would be you.',
     'you make ordinary days feel like they count.',
     'i am glad you are mine. quietly, but really.',
-    'even the boring parts are my favorite parts with you.',
     "you don't have to be amazing every day. i am still here.",
     'i would listen to your voice about nothing forever.',
-    'we skipped awkward and went straight to home.',
-    'you are my favorite person to be dumb with.',
-    'some people feel like luck. you feel like coming home.',
 ];
 
 export const openWhen = [
