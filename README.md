@@ -27,15 +27,18 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
     │   ├── storage.js  # namespaced localStorage helpers
     │   ├── songs.js    # shared song loader, daily pick and player
     │   ├── rain.js     # browser-generated rain audio
-    │   └── ui.js       # sheet/modal, toast, randomPick, IST date, youtubeId
+    │   ├── ui.js       # sheet/modal, toast, randomPick, IST date, youtubeId
+    │   └── viewMode.js # shared site-wide 2D/3D preference (warmcorner:room3d)
     ├── features/
     │   ├── home.js
     │   ├── theme.js      # light/dark toggle, persistence, room swap
     │   ├── fireflies.js  # dark-mode firefly ambience
-    │   ├── room.js       # cozy room hotspots -> existing feature buttons
+    │   ├── room.js       # cozy room hotspots -> existing feature buttons + 2D/3D toggle
+    │   ├── room3d.js     # lazy Three.js main-room clay diorama (2D SVG is the default)
     │   ├── newspaper.js  # daily edition renderer
     │   ├── meet.js       # date-phase + persisted date checklist
     │   ├── softday.js    # breathing, signals, soft mode, rain
+    │   ├── nook3d.js     # lazy Three.js rose-days nook diorama (SVG fallback)
     │   ├── cycle.js      # local-only period tracker and prediction
     │   ├── itinerary.js
     │   └── hug.js
@@ -106,7 +109,7 @@ Hidden panel (long-press on the music card or `?owner=1`). Stores a fine-grained
 
 ## PWA and metadata
 
-`assets/room.svg` is the illustrated room home; `assets/softday-nook.svg` is the rose days hero scene (dark variant: `softday-nook-dark.svg`). Hotspots are positioned in CSS over both. `manifest.webmanifest` and the icons let the site be added to a home screen. There is deliberately **no service worker**: `sw.js` is only a kill switch for old clients, and `main.js` unregisters any existing worker and clears caches. This avoids stale-content bugs. Do not re-add caching without a robust versioning strategy. Icons and the share image are in `assets/` (generated with System.Drawing). `404.html` is a styled fallback, `og.png` is the Open Graph image, and `.nojekyll` prevents Jekyll processing on Pages. `robots: noindex, nofollow` keeps it out of search.
+`assets/room.svg` is the illustrated room home; `assets/softday-nook.svg` is the rose days hero scene (dark variant: `softday-nook-dark.svg`). Hotspots are positioned in CSS over both. The Rose Days nook and home room share one site-wide 2D/3D view preference (`js/lib/viewMode.js`, stored in `warmcorner:room3d`, 2D default; `#room-view-toggle` under the home room flips both and fires `viewmodechange`). When 3D is on, opening Rose Days lazily builds `js/features/nook3d.js` over the nook and crossfades it in; in 2D mode the SVG stays and no Three.js module is fetched. The SVG is the instant fallback if WebGL or the module fails. Three.js + RoundedBoxGeometry are vendored under `js/vendor/` and resolved through the import map in `index.html` (no CDN at runtime). Reduced-motion users get a single static 3D frame, and soft mode dims/holds the 3D scene via CSS + the animation loop. The 3D-ready hotspots get separate percentages in `style.css` (with 44px minimum tap boxes and a mobile media query); the base `.nook-*` rules stay tuned for the SVG fallback. Mobile conventions: every scroll container is `.scrollable` (plus `.sheet` / `.sheet-body`), the global `touchmove` guard in `main.js` allows those; `.screen` gets top clearance for the floating back/theme/sound buttons under 500px; 3D renderers cap DPR at 1.5 on phones and ignore touch-driven parallax. The home room loads `js/features/room3d.js` only when 3D is requested; while in 3D, `room3d.js` projects each scene object's box onto the canvas and writes scoped hotspot percentages, and syncs the sticky note + `#reminder-main`. Switching back to 2D hides both 3D canvases via their `-ready` classes so each screen shows SVG again. Tapping the nook lamp toggles a lamp-off state (`nooklamp` event + `.lamp-off` class). Both 3D scenes freeze their static shadow map, cap pixel ratio, throttle canvas-sky redraws, and draw nothing while off-screen. `manifest.webmanifest` and the icons let the site be added to a home screen. There is deliberately **no service worker**: `sw.js` is only a kill switch for old clients, and `main.js` unregisters any existing worker and clears caches. This avoids stale-content bugs. Do not re-add caching without a robust versioning strategy. Icons and the share image are in `assets/` (generated with System.Drawing). `404.html` is a styled fallback, `og.png` is the Open Graph image, and `.nojekyll` prevents Jekyll processing on Pages. `robots: noindex, nofollow` keeps it out of search.
 
 ## Preview
 

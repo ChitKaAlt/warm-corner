@@ -60,9 +60,11 @@ window.addEventListener('resize', function() {
     }, 200);
 });
 
-// Prevent rubber-band scrolling on mobile, but allow the scrollable areas
+// Prevent rubber-band scrolling on mobile, but allow every scrollable area
+// (screens, sheets/modals, form fields and the game canvases).
 document.addEventListener('touchmove', function(e) {
-    if (e.target.closest('.scrollable')) return;
+    const target = e.target;
+    if (target && target.closest && target.closest('.scrollable, .sheet, .sheet-body, textarea, input, select, .game-screen')) return;
     e.preventDefault();
 }, { passive: false });
 

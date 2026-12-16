@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#FFF9FE" />
     <script>
         try {
@@ -20,6 +20,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Dancing+Script:wght@400;600;700&family=Playfair+Display:wght@600;700;800&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./js/vendor/three.module.min.js"
+            }
+        }
+    </script>
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/png" href="assets/icon-192.png" />
     <link rel="apple-touch-icon" href="assets/icon-192.png" />
@@ -52,6 +59,7 @@
                     <div class="room-hint">tap around the room ♡</div>
                     <div class="room-scene" id="room-scene">
                         <img class="room-art" src="assets/room.svg" alt="a cozy little room" />
+                        <canvas class="room-canvas" id="room-canvas" aria-hidden="true"></canvas>
                         <div class="room-fireflies" id="room-fireflies" aria-hidden="true"></div>
                         <div class="room-beam room-beam-day" aria-hidden="true"></div>
                         <div class="room-beam room-beam-night" aria-hidden="true"></div>
@@ -78,6 +86,12 @@
                         <div class="room-sticky">
                             <span id="reminder-main" aria-live="polite">i am lucky to have you ♡</span>
                         </div>
+                    </div>
+                    <div class="room-view-row">
+                        <button class="room-view-toggle" id="room-view-toggle" type="button" aria-pressed="false">
+                            <span class="room-view-toggle-icon" aria-hidden="true">✦</span>
+                            <span id="room-view-toggle-label">view in 3d ♡</span>
+                        </button>
                     </div>
                 </div>
 
@@ -620,9 +634,11 @@
                 <div class="softday-nook">
                     <img class="nook-art nook-light" src="assets/softday-nook.svg" alt="a soft bed with rain outside the window" />
                     <img class="nook-art nook-dark" src="assets/softday-nook-dark.svg" alt="a soft bed with rain outside the window" />
+                    <canvas class="nook-canvas" id="nook-canvas" aria-hidden="true"></canvas>
                     <button class="nook-hotspot nook-window" id="nook-rain" aria-label="toggle rain"></button>
                     <button class="nook-hotspot nook-record" id="nook-playlist" aria-label="open soft songs"></button>
                     <button class="nook-hotspot nook-letter" id="nook-note" aria-label="open a soft note"></button>
+                    <button class="nook-hotspot nook-lamp" id="nook-lamp" aria-label="turn the lamp off"></button>
                 </div>
 
                 <div class="soft-menu" id="soft-menu"></div>

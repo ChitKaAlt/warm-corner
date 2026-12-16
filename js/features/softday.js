@@ -1,6 +1,7 @@
 import { $ } from '../utils.js';
 import { showScreen } from '../navigation.js';
 import { config } from '../data/config.js';
+import { is3DView } from '../lib/viewMode.js';
 import { softMenu, softNotes, softSignals } from '../data/softday.js';
 import { getStore, setStore } from '../lib/storage.js';
 import { el, openSheet, toast, vibrate, randomPick, youtubeId } from '../lib/ui.js';
@@ -263,11 +264,54 @@ export function setupSoftDay() {
     $('breath-start')?.addEventListener('click', toggleBreath);
     $('soft-song-shuffle')?.addEventListener('click', () => loadSoftSong());
 
+    // little lamp easter egg in the nook
+    $('nook-lamp')?.addEventListener('click', () => {
+        const nook = document.querySelector('.softday-nook');
+        if (!nook) return;
+        const off = nook.classList.toggle('lamp-off');
+        window.dispatchEvent(new CustomEvent('nooklamp', { detail: { on: !off } }));
+        $('nook-lamp')?.setAttribute('aria-label', off ? 'turn the lamp on' : 'turn the lamp off');
+        toast(off ? 'lamp off ♡' : 'lamp on ♡');
+        vibrate(4);
+    });
+
+    let nook3dRequested = false;
+    let nook3dInstance = null;
+    const syncNookVisibility = () => {
+        const nook = document.querySelector('.softday-nook');
+        if (!nook) return;
+        if (is3DView() && nook3dInstance) nook.classList.add('nook-3d-ready');
+        else nook.classList.remove('nook-3d-ready');
+    };
+    const ensureNook3D = () => {
+        syncNookVisibility();
+        if (!is3DView()) return;
+        if (navigator.connection && navigator.connection.saveData) return;
+        if (nook3dRequested) return;
+        nook3dRequested = true;
+        import('./nook3d.js')
+            .then((mod) => mod.initNook3D())
+            .then((instance) => {
+                nook3dInstance = instance;
+                if (instance) syncNookVisibility();
+            })
+            .catch(() => {
+                nook3dRequested = false;
+                // SVG nook stays as the fallback
+            });
+    };
+    window.addEventListener('viewmodechange', () => {
+        // don't fetch the 3D module in the background just because the toggle was flipped on home;
+        // wait until the rose days screen is actually open (or a 3D nook already exists)
+        if (is3DView() && !nook3dInstance && !document.getElementById('screen-softday')?.classList.contains('active')) return;
+        ensureNook3D();
+    });
     const open = () => {
         showScreen('softday');
         const response = $('soft-response');
         if (response) response.hidden = true;
         loadSoftSong();
+        ensureNook3D();
     };
     $('room-softday')?.addEventListener('click', open);
     $('btn-softday')?.addEventListener('click', open);

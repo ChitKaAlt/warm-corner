@@ -145,12 +145,25 @@ Status legend: ✅ done · 🔜 next · 💡 later
 
 ### Rose days
 - Entry: hot water bottle on the bed + `rose days ♡` drawer card
-- Bed-nook hero scene with window (rain), record player (soft songs), letter (note)
+- Bed-nook hero scene with window (rain), record player (soft songs), letter (note) — clay-pastel SVG light/dark pair, plus a lazy-loaded Three.js 3D diorama (pastel clay bed, cat, lamp, fairy lights, shelf plant, rain sky, dust/steam) with crossfade and SVG fallback
+- The nook's 3D follows the shared 2D/3D view preference; it only loads when the site is in 3D mode and Rose Days is opened. In 2D mode the SVG stays and no Three.js module is fetched
+- 3D nook: follow theme via `themechange`, dim/hold in soft mode, static frame for reduced motion, CSS hotspots repositioned with `.nook-3d-ready`; no CDN (three vendored in `js/vendor/`)
+- Lamp easter egg: tapping the nook pendant toggles lamp/glow/light-cone (dimmed SVG fallback); stays in sync across theme changes
+- Generated 3D hotspots: `.nook-lamp` projected from camera
 - Comfort menu, 4-7-8 breathing, Instagram signal buttons
 - Soft mode pauses room animation/dims the room; optional browser-generated rain with on-screen rain drops
 - Soft song card: random pick from `data/soft-songs.json`, album art, in-site player, YouTube + full playlist links; shuffle re-rolls
 - No tracking, no cycle prediction, no medical advice, no purchase links
 - Acceptance: page opens from room/drawer; breathing works; signals copy + open IG; rain toggles; soft mode persists; both themes readable
+
+### 2D / 3D view (site-wide)
+- 2D SVG is the default and costs nothing extra; `#room-view-toggle` under the home room flips the whole site between 2D and 3D (`view in 3d ♡` / `back to 2d ♡`)
+- Shared preference stored in `warmcorner:room3d` via `js/lib/viewMode.js` (`is3DView`, `set3DView`, `viewmodechange` event); both the home room and the Rose Days nook follow it, including after reloads
+- Switching to 3D loads `room3d.js`, and the nook loads `nook3d.js` the next time Rose Days opens; switching back to 2D hides both canvases so both show SVG (3D modules are not fetched in 2D mode)
+- Falls back to 2D with a toast if WebGL is unavailable
+- Home room 3D: clay-pastel door, window with day/night sky + curtains, corkboard, soft calendar, wall calendar, shelf + reason jar, mirror, fairy lights, lamp, TV/console, sofa, record cabinet + spinning player, bed + cat + hot water bottle, coffee table + newspaper + mug, rug, plant, books, slippers
+- Sticky note is rendered in 3D for the room and synced live from `#reminder-main` via MutationObserver; lamp hotspot cycles reminders
+- Themes switch live via `themechange`; hotspots auto-computed from object bounds with minimum tap sizes; static shadow map frozen, sky texture throttled, rAF skips work when screen inactive
 
 ### Period tracker
 - Separate screen opened from the small wall calendar under the corkboard, rose days and the drawer
@@ -175,6 +188,13 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - `noindex, nofollow`, `.nojekyll`
 - Accessibility pass: focus states, aria-live, focus trap in sheets
 - Acceptance: installable, share preview renders, 404 returns same style
+
+### Mobile polish
+- Scrollable screens use momentum scrolling with `overscroll-behavior: contain`; home, sheets and forms scroll cleanly on touch
+- Top padding on mobile clears the floating back/theme/sound buttons; small-phone layout tuned at 320px
+- Tap targets ≥44px for primary controls and 3D hotspots; inputs are 16px to avoid iOS focus zoom
+- Safe-area padding + `100dvh`; sheets size to the dynamic viewport and scroll internally
+- 3D: mobile camera stays pinch-zoomable, touch drags do not swing the diorama, DPR capped at 1.5 on phones, WebGL context-loss is handled by Three.js
 
 ## Content to replace
 
