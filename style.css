@@ -2516,7 +2516,7 @@
             color: var(--brown);
         }
 
-        /* ── soft day ── */
+        /* ── period page ── */
         #screen-softday { background: var(--screen-softday); }
         .softday-header {
             text-align: center;
@@ -2841,7 +2841,7 @@
             .rain-drop { display: none; }
         }
 
-        /* ── soft calendar ── */
+        /* ── period tracker ── */
         #screen-cycle { background: var(--screen-cycle); }
         .cycle-header {
             text-align: center;
@@ -3133,6 +3133,9 @@
         }
         :root[data-theme="dark"] .cycle-arrow,
         :root[data-theme="dark"] .cycle-day.logged { color: #1B1725; }
+        @media (max-width: 380px) {
+            .cycle-title { font-size: 2rem; }
+        }
 
         /* ── accessibility ── */
         :focus-visible {

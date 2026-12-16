@@ -11,7 +11,7 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
 ├── FEATURES.md         # product roadmap with per-feature specs
 ├── data/
 │   ├── songs.json      # home song rotation; written by owner mode, fetched at runtime
-│   └── soft-songs.json # Soft Day rotation, seeded from the soft playlist
+│   └── soft-songs.json # rose days rotation, seeded from the soft playlist
 └── js/
     ├── main.js         # entry point: setup, global listeners, button bindings
     ├── navigation.js   # showScreen(id) + teardown of active features
@@ -22,7 +22,7 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
     │   ├── content.js  # all editable text (notes, reasons, letters, coupons, moods)
     │   ├── newspaper.js # headlines, weather, horoscopes for The Khushi Times
     │   ├── meet.js     # 19 December date plan and checklist
-    │   └── softday.js  # Soft Day menu, notes and signal messages
+    │   └── softday.js  # period menu, notes and signal messages
     ├── lib/
     │   ├── storage.js  # namespaced localStorage helpers
     │   ├── songs.js    # shared song loader, daily pick and player
@@ -36,7 +36,7 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
     │   ├── newspaper.js  # daily edition renderer
     │   ├── meet.js       # date-phase + persisted date checklist
     │   ├── softday.js    # breathing, signals, soft mode, rain
-    │   ├── cycle.js      # local-only soft calendar and prediction
+    │   ├── cycle.js      # local-only period tracker and prediction
     │   ├── itinerary.js
     │   └── hug.js
     └── games/
@@ -66,9 +66,9 @@ Palette tokens live in the `:root` block near the bottom of `style.css`: lavende
 
 ## Data layer
 
-`js/data/config.js` holds non-secret settings (including the Instagram DM handle for the sad/silly contact links). `js/lib/songs.js` accepts a JSON path for `getSongs`, `fetchSongs` and `dailySong`; it defaults to `data/songs.json`, and Soft Day passes `data/soft-songs.json`. `js/data/content.js` holds all editable text arrays. `data/songs.json` is fetched at runtime because owner mode commits to it directly. `js/lib/storage.js` prefixes every key with `config.storagePrefix`; `js/lib/ui.js` provides `openSheet()`, `toast()`, `randomPick()`, `istParts()` and `youtubeId()`.
+`js/data/config.js` holds non-secret settings (including the Instagram DM handle for the sad/silly contact links). `js/lib/songs.js` accepts a JSON path for `getSongs`, `fetchSongs` and `dailySong`; it defaults to `data/songs.json`, and rose days passes `data/soft-songs.json`. `js/data/content.js` holds all editable text arrays. `data/songs.json` is fetched at runtime because owner mode commits to it directly. `js/lib/storage.js` prefixes every key with `config.storagePrefix`; `js/lib/ui.js` provides `openSheet()`, `toast()`, `randomPick()`, `istParts()` and `youtubeId()`.
 
-The soft calendar (`js/features/cycle.js`) is intentionally local-only. It stores `starts`, `cycleLength`, `periodLength` and the `logs` object under `warmcorner:cycle` and never sends them anywhere. Export/import writes/reads a local `soft-calendar.json`. Clearing site data deletes it. Do not add sync, fertility/ovulation predictions, or medical claims without an explicit product decision.
+The period tracker (`js/features/cycle.js`) is intentionally local-only. It stores `starts`, `cycleLength`, `periodLength` and the `logs` object under `warmcorner:cycle` and never sends them anywhere. Export/import writes/reads a local `period-tracker.json`. Clearing site data deletes it. Do not add sync, fertility/ovulation predictions, or medical claims without an explicit product decision.
 
 ## Owner mode
 
@@ -106,7 +106,7 @@ Hidden panel (long-press on the music card or `?owner=1`). Stores a fine-grained
 
 ## PWA and metadata
 
-`assets/room.svg` is the illustrated room home; `assets/softday-nook.svg` is the Soft Day hero scene (dark variant: `softday-nook-dark.svg`). Hotspots are positioned in CSS over both. `manifest.webmanifest` and the icons let the site be added to a home screen. There is deliberately **no service worker**: `sw.js` is only a kill switch for old clients, and `main.js` unregisters any existing worker and clears caches. This avoids stale-content bugs. Do not re-add caching without a robust versioning strategy. Icons and the share image are in `assets/` (generated with System.Drawing). `404.html` is a styled fallback, `og.png` is the Open Graph image, and `.nojekyll` prevents Jekyll processing on Pages. `robots: noindex, nofollow` keeps it out of search.
+`assets/room.svg` is the illustrated room home; `assets/softday-nook.svg` is the rose days hero scene (dark variant: `softday-nook-dark.svg`). Hotspots are positioned in CSS over both. `manifest.webmanifest` and the icons let the site be added to a home screen. There is deliberately **no service worker**: `sw.js` is only a kill switch for old clients, and `main.js` unregisters any existing worker and clears caches. This avoids stale-content bugs. Do not re-add caching without a robust versioning strategy. Icons and the share image are in `assets/` (generated with System.Drawing). `404.html` is a styled fallback, `og.png` is the Open Graph image, and `.nojekyll` prevents Jekyll processing on Pages. `robots: noindex, nofollow` keeps it out of search.
 
 ## Preview
 

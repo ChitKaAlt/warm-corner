@@ -14,7 +14,9 @@ function hash(text, salt = '') {
 }
 
 function pick(list, date, salt) {
-    return list[hash(date, salt) % list.length];
+    const day = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86400000);
+    const offset = hash(salt) % list.length;
+    return list[(day + offset) % list.length];
 }
 
 function editionNumber(date) {

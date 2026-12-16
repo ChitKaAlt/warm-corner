@@ -418,7 +418,7 @@ function exportData() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'soft-calendar.json';
+    link.download = 'period-tracker.json';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     toast('exported ♡');

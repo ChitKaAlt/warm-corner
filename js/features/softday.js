@@ -133,7 +133,7 @@ function showResponse(item) {
             const note = softNotes[Math.floor(Math.random() * softNotes.length)];
             const paper = el('div', 'paper-note');
             paper.appendChild(el('p', 'hand-note', note));
-            paper.appendChild(el('p', 'note-signoff', '— for the soft days ♡'));
+            paper.appendChild(el('p', 'note-signoff', '— for days like this ♡'));
             openSheet({ title: 'a soft note', node: paper });
         });
         actions.appendChild(button);

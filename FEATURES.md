@@ -25,8 +25,8 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 16 | 19 December date plan | ✅ | `feat(meet): ...` |
 | 17 | Light / dark theme toggle | ✅ | `feat(theme): ...` |
 | 18 | Dark-mode fireflies | ✅ | `feat(theme): ...` |
-| 19 | Soft Day comfort page | ✅ | `feat(softday): ...` |
-| 20 | Soft calendar (local cycle log) | ✅ | `feat(cycle): ...` |
+| 19 | Period comfort page | ✅ | `feat(softday): ...` |
+| 20 | Period tracker (local cycle log) | ✅ | `feat(cycle): ...` |
 
 ## Feature specs
 
@@ -124,8 +124,9 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Masthead/date/edition number; date-seeded headline, weather and horoscope
 - Song of the day is a stable daily pick from `data/songs.json` and opens the shared player
 - 19 Dec automatically renders the `meetEdition` special
-- Copy lives in `js/data/newspaper.js`
-- Acceptance: same edition all day; special edition on meet date; song stable/playable
+- Copy lives in `js/data/newspaper.js`; ~30 lines per section
+- Each section rotates one line per day, so consecutive editions never repeat a line
+- Acceptance: same edition all day; special edition on meet date; song stable/playable; consecutive days differ
 
 ### 19 December date plan
 - `js/data/meet.js`: date label, before/today/after titles, note, footer, checklist items
@@ -142,17 +143,17 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Acceptance: toggle persists, no flash, all screens readable, room/game palettes switch
 - Dark mode spawns 16 fireflies inside the room (9 static when reduced motion is on)
 
-### Soft Day
-- Discreet entry: hot water bottle on the bed + `soft day ♡` drawer card
+### Rose days
+- Entry: hot water bottle on the bed + `rose days ♡` drawer card
 - Bed-nook hero scene with window (rain), record player (soft songs), letter (note)
 - Comfort menu, 4-7-8 breathing, Instagram signal buttons
 - Soft mode pauses room animation/dims the room; optional browser-generated rain with on-screen rain drops
 - Soft song card: random pick from `data/soft-songs.json`, album art, in-site player, YouTube + full playlist links; shuffle re-rolls
 - No tracking, no cycle prediction, no medical advice, no purchase links
-- Acceptance: page opens from room/drawer; heat timer and breathing work; signals copy + open IG; rain toggles; soft mode persists; both themes readable
+- Acceptance: page opens from room/drawer; breathing works; signals copy + open IG; rain toggles; soft mode persists; both themes readable
 
-### Soft calendar
-- Separate screen opened from the small wall calendar under the corkboard, Soft Day and the drawer
+### Period tracker
+- Separate screen opened from the small wall calendar under the corkboard, rose days and the drawer
 - Local-only `localStorage` key `cycle`: starts, cycle/period length, daily logs
 - Month calendar with logged period days, dashed predicted days, today ring, estimated phase tints (menstrual/follicular/ovulation-ish/luteal)
 - Tap a day for flow, cramps, mood, energy, sleep and a note; log dot on the calendar
