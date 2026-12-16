@@ -167,10 +167,26 @@
 
                 <button class="feature-card" id="btn-reasons">
                     <span class="feature-emoji">
-                        <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
-                            <rect x="12" y="4" width="16" height="4" rx="2" fill="#E4D6EE" stroke="#4E3B5C" stroke-width="1.5" />
-                            <path d="M9 10 Q20 13 31 10 L28 35 Q20 38 12 35 Z" fill="#FCEAF2" stroke="#4E3B5C" stroke-width="1.8" stroke-linejoin="round" />
-                            <path d="M14 18 h12 M15 24 h10" stroke="#9B7BB8" stroke-width="1.5" stroke-linecap="round" />
+                        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="jarGlassSm" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#FFFDFF" />
+                                    <stop offset="1" stop-color="#F8CFDF" />
+                                </linearGradient>
+                            </defs>
+                            <ellipse cx="20" cy="36.5" rx="10" ry="2" fill="#4E3B5C" opacity="0.12" />
+                            <rect x="11" y="4" width="18" height="5" rx="2.5" fill="#E4D6EE" stroke="#4E3B5C" stroke-width="1.6" />
+                            <path d="M14 4 Q17 1.5 20 4 Q23 1.5 26 4" stroke="#E9A9C6" stroke-width="1.6" fill="none" stroke-linecap="round" />
+                            <path d="M9 10 Q20 13 31 10 L28 34.5 Q20 38 12 34.5 Z" fill="url(#jarGlassSm)" stroke="#4E3B5C" stroke-width="1.8" stroke-linejoin="round" />
+                            <path d="M12.5 14 Q11.5 24 13.5 31" stroke="#FFFDFF" stroke-width="1.4" fill="none" opacity="0.75" stroke-linecap="round" />
+                            <path d="M28.6 12.5 Q30 22 28.2 30" stroke="#D98FAF" stroke-width="1.8" fill="none" opacity="0.28" stroke-linecap="round" />
+                            <circle cx="14.5" cy="27" r="0.9" fill="#FFFDFF" opacity="0.8" />
+                            <g fill="#FFFDFF" stroke="#9B7BB8" stroke-width="1.1">
+                                <rect x="15" y="17" width="13" height="6.5" rx="1.5" transform="rotate(-7 21.5 20.2)" />
+                                <rect x="14.5" y="24.5" width="14" height="6.5" rx="1.5" transform="rotate(5 21.5 27.7)" />
+                            </g>
+                            <path d="M17.5 20.4 H24 M17.5 27.4 H23" stroke="#D8C7F2" stroke-width="1.1" stroke-linecap="round" />
+                            <path d="M21.5 31.2 C21.5 31.2 19.4 29.9 19.4 28.4 C19.4 27.3 20.6 27 21.5 27.8 C22.4 27 23.6 27.3 23.6 28.4 C23.6 29.9 21.5 31.2 21.5 31.2 Z" fill="#E9A9C6" />
                         </svg>
                     </span>
                     <span class="feature-copy">
@@ -416,15 +432,60 @@
             <div class="screen-content scrollable">
                 <div class="itinerary-title handwritten">♡ reasons i like you</div>
                 <div class="jar-wrap" id="jar-wrap" role="button" tabindex="0" aria-label="pick a reason">
-                    <svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
-                        <rect x="44" y="18" width="72" height="16" rx="8" fill="#E4D6EE" stroke="#4E3B5C" stroke-width="3" />
-                        <path d="M38 38 Q80 48 122 38 L116 136 Q80 148 44 136 Z" fill="rgba(248,207,223,0.85)" stroke="#4E3B5C" stroke-width="3" stroke-linejoin="round" />
-                        <g fill="#FFFDFF" stroke="#9B7BB8" stroke-width="1.5">
-                            <rect x="58" y="66" width="44" height="22" rx="3" transform="rotate(-8 80 77)" />
-                            <rect x="54" y="94" width="48" height="22" rx="3" transform="rotate(6 78 105)" />
-                            <rect x="60" y="118" width="40" height="20" rx="3" transform="rotate(-4 80 128)" />
+                    <svg viewBox="0 0 160 160" width="176" height="176" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#FFFDFF" />
+                                <stop offset="0.55" stop-color="#FCEAF2" />
+                                <stop offset="1" stop-color="#F2B8CF" />
+                            </linearGradient>
+                            <radialGradient id="jarGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0" stop-color="#FFE3B8" stop-opacity="0.55" />
+                                <stop offset="1" stop-color="#FFE3B8" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                        <ellipse cx="80" cy="146" rx="34" ry="5" fill="#4E3B5C" opacity="0.12" />
+                        <circle cx="80" cy="84" r="62" fill="url(#jarGlow)" opacity="0.6" />
+                        <!-- ribbon bow -->
+                        <path d="M60 20 Q68 8 80 17 Q92 8 100 20" stroke="#E9A9C6" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                        <path d="M80 17 Q76 12 72 14 M80 17 Q84 12 88 14" stroke="#E9A9C6" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                        <!-- lid -->
+                        <rect x="42" y="16" width="76" height="18" rx="9" fill="#E4D6EE" stroke="#4E3B5C" stroke-width="3" />
+                        <path d="M50 20.5 Q80 17 110 20.5" stroke="#FFF9FE" stroke-width="2.2" fill="none" opacity="0.8" stroke-linecap="round" />
+                        <!-- glass body -->
+                        <path d="M36 38 Q80 48 124 38 L117 136 Q80 150 43 136 Z" fill="url(#jarGlass)" stroke="#4E3B5C" stroke-width="3" stroke-linejoin="round" />
+                        <path d="M46 46 Q42 84 48 128" stroke="#FFF9FE" stroke-width="5" fill="none" opacity="0.55" stroke-linecap="round" />
+                        <path d="M108 44 Q113 84 107 130" stroke="#D98FAF" stroke-width="6" fill="none" opacity="0.2" stroke-linecap="round" />
+                        <path d="M112 48 Q115 74 113 96" stroke="#FFF9FE" stroke-width="2.5" fill="none" opacity="0.38" stroke-linecap="round" />
+                        <path d="M50 56 Q47 68 46 80" stroke="#FFF9FE" stroke-width="2" fill="none" opacity="0.45" stroke-linecap="round" />
+                        <g fill="#FFF9FE" opacity="0.55">
+                            <circle cx="52" cy="106" r="2" /><circle cx="56" cy="118" r="1.3" /><circle cx="108" cy="70" r="1.6" />
                         </g>
-                        <path d="M70 76 L90 76 M70 104 L90 104 M72 126 L88 126" stroke="#D8C7F2" stroke-width="2" stroke-linecap="round" />
+                        <!-- paper shadows -->
+                        <g fill="#4E3B5C" opacity="0.1">
+                            <rect x="59" y="62" width="44" height="22" rx="4" transform="rotate(-8 80 71)" />
+                            <rect x="55" y="90" width="48" height="22" rx="4" transform="rotate(6 78 99)" />
+                            <rect x="63" y="116" width="40" height="20" rx="4" transform="rotate(-4 82 124)" />
+                        </g>
+                        <!-- paper slips -->
+                        <g fill="#FFFDFF" stroke="#9B7BB8" stroke-width="2.5">
+                            <rect x="58" y="60" width="44" height="22" rx="4" transform="rotate(-8 80 71)" />
+                            <rect x="54" y="88" width="48" height="22" rx="4" transform="rotate(6 78 99)" />
+                            <rect x="62" y="114" width="40" height="20" rx="4" transform="rotate(-4 82 124)" />
+                        </g>
+                        <g stroke="#D8C7F2" stroke-width="2.4" stroke-linecap="round">
+                            <path d="M67 68 H92 M68 74 H86" transform="rotate(-8 80 71)" />
+                            <path d="M64 97 H93 M66 103 H88" transform="rotate(6 78 99)" />
+                            <path d="M71 122 H91 M72 128 H87" transform="rotate(-4 82 124)" />
+                        </g>
+                        <path d="M80 108 C80 108 75.5 105 75.5 102 C75.5 99.8 78.3 99.2 80 100.8 C81.7 99.2 84.5 99.8 84.5 102 C84.5 105 80 108 80 108 Z" fill="#E9A9C6" />
+                        <!-- sparkles -->
+                        <path d="M130 50 l2 4.6 l4.6 2 l-4.6 2 l-2 4.6 l-2 -4.6 l-4.6 -2 l4.6 -2 Z" fill="#FFE3B8" />
+                        <path d="M28 78 l1.5 3.4 l3.4 1.5 l-3.4 1.5 l-1.5 3.4 l-1.5 -3.4 l-3.4 -1.5 l3.4 -1.5 Z" fill="#D8C7F2" />
+                        <path d="M118 118 l1.3 3 l3 1.3 l-3 1.3 l-1.3 3 l-1.3 -3 l-3 -1.3 l3 -1.3 Z" fill="#F2B8CF" />
+                        <!-- little heart tag on the neck -->
+                        <path d="M122 40 V48" stroke="#9B7BB8" stroke-width="1.8" />
+                        <path d="M122 50 C122 50 116 46 116 42.6 C116 40.2 119.4 39.5 122 41.4 C124.6 39.5 128 40.2 128 42.6 C128 46 122 50 122 50 Z" fill="#F2B8CF" stroke="#4E3B5C" stroke-width="1.6" />
                     </svg>
                 </div>
                 <p class="jar-hint">tap the jar, baby ♡</p>

@@ -3365,3 +3365,496 @@
         @media (prefers-reduced-motion: reduce) {
             .kiss-main, .kiss-main.pop, .kiss-particle { animation: none !important; }
         }
+
+        /* ══════════════════════════════════════════════════════
+           aesthetic pass: depth, light, texture + micro-motion
+           ══════════════════════════════════════════════════════ */
+        :root {
+            --shadow-xs: 0 1px 3px rgba(78, 59, 92, 0.06);
+            --shadow-sm: 0 4px 12px rgba(78, 59, 92, 0.08);
+            --shadow-md: 0 10px 26px rgba(78, 59, 92, 0.11);
+            --shadow-lg: 0 22px 54px rgba(78, 59, 92, 0.16);
+            --ring-soft: inset 0 0 0 1.5px rgba(255, 253, 255, 0.75);
+            --glow-pink: rgba(248, 207, 223, 0.42);
+            --glow-blue: rgba(205, 231, 247, 0.38);
+            --glow-lavender: rgba(216, 199, 242, 0.4);
+            --glow-warm: rgba(255, 227, 184, 0.34);
+        }
+        :root[data-theme="dark"] {
+            --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+            --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.38);
+            --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.48);
+            --ring-soft: inset 0 0 0 1.5px rgba(255, 255, 255, 0.06);
+            --glow-pink: rgba(231, 168, 194, 0.10);
+            --glow-blue: rgba(111, 168, 201, 0.12);
+            --glow-lavender: rgba(185, 163, 224, 0.12);
+            --glow-warm: rgba(255, 217, 160, 0.10);
+        }
+
+        ::selection {
+            background: rgba(233, 169, 198, 0.45);
+            color: var(--brown);
+        }
+
+        body {
+            background:
+                radial-gradient(1000px 700px at 10% 0%, var(--glow-pink), transparent 60%),
+                radial-gradient(900px 650px at 95% 15%, var(--glow-blue), transparent 62%),
+                radial-gradient(900px 800px at 50% 110%, var(--glow-lavender), transparent 65%),
+                var(--cream);
+        }
+        #app {
+            background:
+                radial-gradient(620px 440px at 88% -6%, var(--glow-warm), transparent 62%),
+                radial-gradient(540px 440px at -4% 104%, var(--glow-blue), transparent 62%),
+                var(--cream);
+            box-shadow: 0 30px 80px rgba(78, 59, 92, 0.16), 0 2px 0 rgba(255, 255, 255, 0.6) inset;
+        }
+        :root[data-theme="dark"] #app {
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(201, 169, 232, 0.08) inset;
+        }
+        @media (min-width: 500px) {
+            #app { box-shadow: 0 28px 80px rgba(78, 59, 92, 0.2), 0 2px 0 rgba(255, 255, 255, 0.6) inset; }
+            :root[data-theme="dark"] #app { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(201, 169, 232, 0.08) inset; }
+        }
+        .pattern-overlay { opacity: 0.55; }
+        :root[data-theme="dark"] .texture-overlay { mix-blend-mode: soft-light; opacity: 0.22; }
+
+        /* balanced hand-written headings */
+        h1, h2, h3,
+        .paper-title, .paper-headline,
+        .softday-title, .cycle-title, .home-greeting,
+        .soft-card-title, .timer-title, .kiss-title {
+            text-wrap: balance;
+        }
+
+        /* screen washes */
+        #screen-softday,
+        #screen-cycle {
+            background:
+                radial-gradient(460px 330px at 88% 0%, rgba(255, 227, 184, 0.4), transparent 68%),
+                radial-gradient(560px 440px at 0% 100%, rgba(233, 169, 198, 0.2), transparent 64%),
+                var(--screen-softday);
+        }
+        :root[data-theme="dark"] #screen-softday,
+        :root[data-theme="dark"] #screen-cycle {
+            background:
+                radial-gradient(460px 330px at 88% 0%, rgba(255, 217, 160, 0.09), transparent 68%),
+                radial-gradient(560px 440px at 0% 100%, rgba(181, 104, 138, 0.13), transparent 64%),
+                var(--screen-softday);
+        }
+        #screen-newspaper {
+            background:
+                radial-gradient(460px 300px at 50% 0%, rgba(255, 255, 255, 0.34), transparent 70%),
+                radial-gradient(520px 420px at 100% 100%, rgba(216, 199, 242, 0.3), transparent 65%),
+                var(--screen-newspaper);
+        }
+        :root[data-theme="dark"] #screen-newspaper {
+            background:
+                radial-gradient(460px 300px at 50% 0%, rgba(255, 255, 255, 0.04), transparent 70%),
+                radial-gradient(520px 420px at 100% 100%, rgba(122, 95, 166, 0.16), transparent 65%),
+                var(--screen-newspaper);
+        }
+        #screen-hug {
+            background:
+                radial-gradient(400px 320px at 82% 6%, rgba(255, 255, 255, 0.36), transparent 66%),
+                radial-gradient(440px 380px at 4% 100%, rgba(216, 199, 242, 0.36), transparent 66%),
+                var(--screen-hug);
+        }
+        :root[data-theme="dark"] #screen-hug {
+            background:
+                radial-gradient(400px 320px at 82% 6%, var(--glow-warm), transparent 66%),
+                radial-gradient(440px 380px at 4% 100%, rgba(122, 95, 166, 0.18), transparent 66%),
+                var(--screen-hug);
+        }
+
+        /* buttons: soft dimensional fill */
+        .btn {
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 58%);
+            box-shadow: 0 5px 16px rgba(155, 123, 184, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(78, 59, 92, 0.06);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, background-color 0.18s ease;
+        }
+        .btn-primary {
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 60%);
+            box-shadow: 0 6px 20px rgba(134, 102, 165, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+        }
+        .btn-soft {
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 60%);
+            box-shadow: 0 3px 12px rgba(155, 123, 184, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+        .btn-tiny {
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 60%);
+            box-shadow: 0 2px 8px rgba(155, 123, 184, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+        .btn-outline {
+            background-image: none;
+            box-shadow: inset 0 0 0 2px var(--beige);
+        }
+        .btn:focus-visible { outline-offset: 3px; }
+
+        .back-btn {
+            background: rgba(255, 249, 254, 0.78);
+            box-shadow: 0 2px 12px rgba(78, 59, 92, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+        }
+        :root[data-theme="dark"] .back-btn {
+            background: rgba(36, 30, 49, 0.72);
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        /* shared cards: consistent lift + light */
+        .feature-card,
+        .home-card,
+        .soft-menu-card,
+        .soft-card,
+        .cycle-card,
+        .reason-card,
+        .paper-note {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+        }
+        .feature-card {
+            box-shadow:
+                inset 0 0 0 2px rgba(255, 249, 254, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.75),
+                0 5px 16px rgba(155, 123, 184, 0.1);
+        }
+        :root[data-theme="dark"] .feature-card {
+            box-shadow:
+                inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12),
+                0 5px 16px rgba(0, 0, 0, 0.25);
+        }
+        .home-card {
+            box-shadow:
+                inset 0 0 0 2px var(--baby-pink),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6),
+                0 5px 16px rgba(155, 123, 184, 0.12);
+        }
+        .soft-card,
+        .cycle-card {
+            box-shadow:
+                inset 0 0 0 2px rgba(248, 207, 223, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8),
+                0 8px 22px rgba(78, 59, 92, 0.08);
+        }
+        :root[data-theme="dark"] .soft-card,
+        :root[data-theme="dark"] .cycle-card {
+            box-shadow:
+                inset 0 0 0 1.5px rgba(201, 169, 232, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                0 10px 26px rgba(0, 0, 0, 0.28);
+        }
+        .soft-menu-card {
+            box-shadow:
+                inset 0 0 0 2px var(--baby-pink),
+                inset 0 1px 0 rgba(255, 255, 255, 0.65),
+                0 4px 12px rgba(78, 59, 92, 0.07);
+        }
+        .soft-song-row {
+            box-shadow:
+                inset 0 0 0 2px rgba(216, 199, 242, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7),
+                0 2px 8px rgba(78, 59, 92, 0.04);
+        }
+        .paper-note,
+        .reason-card {
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 45%);
+            box-shadow: 0 10px 26px rgba(78, 59, 92, 0.13), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+        }
+
+        /* room frame + hotspots */
+        .room-wrap { margin-top: 14px; }
+        .room-hint {
+            letter-spacing: 0.01em;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+        :root[data-theme="dark"] .room-hint { text-shadow: none; }
+        .room-scene {
+            border-radius: 26px;
+            box-shadow:
+                0 18px 40px rgba(78, 59, 92, 0.17),
+                0 3px 0 rgba(255, 255, 255, 0.75) inset,
+                0 0 0 1px rgba(78, 59, 92, 0.06);
+        }
+        :root[data-theme="dark"] .room-scene {
+            box-shadow:
+                0 20px 42px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(201, 169, 232, 0.16),
+                0 1px 0 rgba(255, 255, 255, 0.08) inset;
+        }
+        :root:not([data-theme="dark"]) .room-art {
+            filter: saturate(1.06) sepia(0.03) brightness(0.98) contrast(1.02);
+        }
+        .room-sticky {
+            border-radius: 2px;
+            box-shadow: 0 4px 12px rgba(78, 59, 92, 0.16);
+        }
+        .room-sticky::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            width: 46%;
+            height: 7px;
+            transform: translateX(-50%) rotate(-1.5deg);
+            background: rgba(255, 249, 254, 0.68);
+            box-shadow: 0 1px 2px rgba(78, 59, 92, 0.12);
+        }
+        :root[data-theme="dark"] .room-sticky::before { background: rgba(233, 223, 255, 0.28); }
+        .room-hotspot {
+            transition: background 0.25s ease, box-shadow 0.25s ease;
+        }
+        .room-drawer summary {
+            box-shadow: inset 0 0 0 2px rgba(255, 249, 254, 0.6), 0 3px 10px rgba(78, 59, 92, 0.07);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        :root[data-theme="dark"] .room-drawer summary {
+            background: rgba(181, 104, 138, 0.24);
+            box-shadow: inset 0 0 0 1.5px rgba(201, 169, 232, 0.2), 0 3px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* rose days nook frame */
+        .softday-nook {
+            box-shadow:
+                0 16px 34px rgba(78, 59, 92, 0.17),
+                0 0 0 1px rgba(255, 255, 255, 0.55) inset;
+        }
+        :root[data-theme="dark"] .softday-nook {
+            box-shadow:
+                0 18px 38px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(201, 169, 232, 0.14) inset;
+        }
+        .softday-nook::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(circle at 65% 16%, rgba(255, 227, 184, 0.26), transparent 34%);
+            box-shadow: inset 0 0 30px rgba(78, 59, 92, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            animation: nook-lamp-breathe 5.8s ease-in-out infinite;
+        }
+        :root[data-theme="dark"] .softday-nook::after {
+            background: radial-gradient(circle at 65% 16%, rgba(255, 217, 160, 0.26), transparent 36%);
+            box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        @keyframes nook-lamp-breathe {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        .breath-circle {
+            box-shadow: 0 0 0 8px rgba(216, 199, 242, 0.18), 0 8px 24px rgba(155, 123, 184, 0.18), inset 0 0 18px rgba(255, 255, 255, 0.55);
+        }
+        :root[data-theme="dark"] .breath-circle {
+            box-shadow: 0 0 0 8px rgba(201, 169, 232, 0.08), 0 8px 26px rgba(0, 0, 0, 0.3), inset 0 0 18px rgba(255, 255, 255, 0.05);
+        }
+        .soft-song-thumb { box-shadow: 0 3px 10px rgba(78, 59, 92, 0.14); }
+        .soft-song-play {
+            background: linear-gradient(180deg, rgba(78, 59, 92, 0.12), rgba(78, 59, 92, 0.34));
+            transition: background 0.2s ease;
+        }
+        .soft-toggle input {
+            box-shadow: inset 0 1px 2px rgba(78, 59, 92, 0.12);
+        }
+        .soft-toggle input::after {
+            box-shadow: 0 1px 4px rgba(78, 59, 92, 0.25);
+        }
+
+        /* period tracker polish */
+        .cycle-day { transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; }
+        .cycle-day.today {
+            box-shadow: 0 0 0 2px var(--lavender-deep), 0 0 0 5px rgba(134, 102, 165, 0.14);
+        }
+        .cycle-day.logged {
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 60%);
+        }
+        .cycle-arrow {
+            box-shadow: 0 2px 8px rgba(155, 123, 184, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .cycle-input:focus-visible {
+            outline: 2px solid var(--soft-red);
+            outline-offset: 1px;
+        }
+        .cycle-input { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .cycle-input:hover { border-color: var(--baby-pink); }
+
+        /* the khushi times */
+        .newspaper {
+            border: 1px solid rgba(78, 59, 92, 0.18);
+            border-radius: 3px;
+            background:
+                repeating-linear-gradient(0deg, rgba(78, 59, 92, 0.022) 0 1px, transparent 1px 4px),
+                var(--card);
+            box-shadow:
+                0 16px 34px rgba(78, 59, 92, 0.15),
+                0 1px 0 rgba(255, 255, 255, 0.8) inset,
+                0 0 0 4px rgba(255, 255, 255, 0.28);
+        }
+        :root[data-theme="dark"] .newspaper {
+            border-color: rgba(201, 169, 232, 0.2);
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.45),
+                0 1px 0 rgba(255, 255, 255, 0.05) inset,
+                0 0 0 4px rgba(201, 169, 232, 0.05);
+        }
+        .paper-title { letter-spacing: -0.015em; }
+        .paper-song-play {
+            box-shadow: 0 4px 12px rgba(134, 102, 165, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .paper-song-thumb { box-shadow: 0 3px 10px rgba(78, 59, 92, 0.16); }
+
+        /* sheets + drawer */
+        .sheet {
+            border-radius: 30px 30px 0 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.65);
+            background:
+                radial-gradient(360px 200px at 50% 0%, rgba(255, 227, 184, 0.18), transparent 70%),
+                var(--cream);
+            box-shadow: 0 -16px 50px rgba(78, 59, 92, 0.22);
+        }
+        :root[data-theme="dark"] .sheet {
+            border-top-color: rgba(255, 255, 255, 0.08);
+            background:
+                radial-gradient(360px 200px at 50% 0%, rgba(255, 217, 160, 0.06), transparent 70%),
+                var(--cream);
+            box-shadow: 0 -16px 50px rgba(0, 0, 0, 0.5);
+        }
+        .sheet::before {
+            content: '';
+            display: block;
+            flex-shrink: 0;
+            width: 44px;
+            height: 4px;
+            margin: 10px auto 0;
+            border-radius: 99px;
+            background: var(--beige);
+            opacity: 0.85;
+        }
+        .sheet-head { padding-top: 8px; }
+        .sheet-close {
+            box-shadow: 0 2px 8px rgba(78, 59, 92, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        /* jar */
+        .jar-wrap svg { filter: drop-shadow(0 6px 10px rgba(78, 59, 92, 0.12)); }
+
+        /* dark-mode contrast fixes */
+        :root[data-theme="dark"] .home-card { color: var(--brown); }
+        :root[data-theme="dark"] .home-card:nth-child(2),
+        :root[data-theme="dark"] .home-card.wide { color: #1B1725; }
+        .soft-song-play { color: #FFF9FE; }
+        :root[data-theme="dark"] .paper-note,
+        :root[data-theme="dark"] .reason-card {
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 45%);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+        }
+
+        /* entrances */
+        @keyframes card-rise {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .screen.active .soft-card,
+        .screen.active .cycle-card,
+        .screen.active .softday-nook,
+        .screen.active .newspaper,
+        .screen.active .feature-card {
+            animation: card-rise 0.45s cubic-bezier(0.22, 0.8, 0.3, 1) backwards;
+        }
+        .screen.active .soft-card:nth-of-type(2) { animation-delay: 0.04s; }
+        .screen.active .soft-card:nth-of-type(3) { animation-delay: 0.08s; }
+        .screen.active .soft-card:nth-of-type(4) { animation-delay: 0.12s; }
+        .screen.active .cycle-card:nth-of-type(2) { animation-delay: 0.04s; }
+        .screen.active .cycle-card:nth-of-type(3) { animation-delay: 0.08s; }
+
+        /* hover-capable pointers only */
+        @media (hover: hover) {
+            .btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 8px 22px rgba(155, 123, 184, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            }
+            .btn-soft:hover { box-shadow: 0 6px 16px rgba(155, 123, 184, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+            .btn-tiny:hover { box-shadow: 0 4px 12px rgba(155, 123, 184, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+            .back-btn:hover { background: rgba(255, 249, 254, 0.94); box-shadow: 0 4px 14px rgba(78, 59, 92, 0.12); }
+            :root[data-theme="dark"] .back-btn:hover { background: rgba(46, 38, 62, 0.86); }
+            .feature-card:hover,
+            .home-card:hover {
+                transform: translateY(-2px);
+                box-shadow: inset 0 0 0 2px rgba(255, 249, 254, 0.7), 0 10px 24px rgba(78, 59, 92, 0.14);
+            }
+            :root[data-theme="dark"] .feature-card:hover {
+                box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.2), 0 10px 24px rgba(0, 0, 0, 0.35);
+            }
+            .feature-card:hover .feature-arrow { transform: translateX(3px); }
+            .feature-arrow { transition: transform 0.2s ease; display: inline-block; }
+            .soft-menu-card:hover {
+                transform: translateY(-2px);
+                box-shadow: inset 0 0 0 2px var(--baby-pink), 0 8px 18px rgba(78, 59, 92, 0.12);
+            }
+            .soft-menu-card:hover .soft-menu-emoji { transform: scale(1.12) rotate(-4deg); }
+            .soft-menu-emoji { transition: transform 0.2s ease; display: inline-block; }
+            .room-hotspot:hover {
+                background: rgba(255, 249, 254, 0.12);
+                box-shadow: 0 0 0 2px rgba(255, 249, 254, 0.34), 0 0 24px rgba(255, 227, 184, 0.3);
+            }
+            :root[data-theme="dark"] .room-hotspot:hover {
+                background: rgba(201, 169, 232, 0.1);
+                box-shadow: 0 0 0 2px rgba(201, 169, 232, 0.26), 0 0 24px rgba(255, 217, 160, 0.22);
+            }
+            .nook-hotspot:hover {
+                background: rgba(255, 249, 254, 0.14);
+                box-shadow: 0 0 0 2px rgba(255, 249, 254, 0.34), 0 0 22px rgba(255, 227, 184, 0.28);
+            }
+            :root[data-theme="dark"] .nook-hotspot:hover {
+                background: rgba(201, 169, 232, 0.1);
+                box-shadow: 0 0 0 2px rgba(201, 169, 232, 0.24), 0 0 22px rgba(255, 217, 160, 0.2);
+            }
+            .room-drawer summary:hover {
+                transform: translateY(-1px);
+                background: rgba(248, 207, 223, 0.74);
+                box-shadow: inset 0 0 0 2px rgba(255, 249, 254, 0.7), 0 6px 16px rgba(78, 59, 92, 0.1);
+            }
+            :root[data-theme="dark"] .room-drawer summary:hover {
+                background: rgba(181, 104, 138, 0.32);
+                box-shadow: inset 0 0 0 1.5px rgba(201, 169, 232, 0.26), 0 6px 16px rgba(0, 0, 0, 0.3);
+            }
+            .cycle-day:not(.blank):hover {
+                transform: scale(1.12);
+                box-shadow: 0 0 0 2px rgba(134, 102, 165, 0.35);
+                z-index: 2;
+            }
+            .cycle-arrow:hover { transform: scale(1.08); background: var(--pink-deep); }
+            .paper-song-play:hover { transform: scale(1.08); }
+            .soft-song-play:hover { background: linear-gradient(180deg, rgba(78, 59, 92, 0.22), rgba(78, 59, 92, 0.48)); }
+        }
+
+        @media (max-width: 380px) {
+            .room-scene { border-radius: 22px; }
+            .softday-nook { border-radius: 18px; }
+            .newspaper { padding: 16px 14px 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .screen.active .soft-card,
+            .screen.active .cycle-card,
+            .screen.active .softday-nook,
+            .screen.active .newspaper,
+            .screen.active .feature-card {
+                animation: none !important;
+            }
+            .feature-card,
+            .home-card,
+            .soft-menu-card,
+            .soft-card,
+            .cycle-card,
+            .paper-note,
+            .reason-card,
+            .cycle-day,
+            .room-sticky {
+                transition: none !important;
+            }
+            .softday-nook::after { animation: none !important; opacity: 1; }
+        }
