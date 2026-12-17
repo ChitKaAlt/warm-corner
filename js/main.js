@@ -30,6 +30,8 @@ import { setupCatcher, resizeCatcher } from './games/catcher.js';
 import { setupBubble, resizeBubble } from './games/bubble.js';
 import { setupSlime, resizeSlime } from './games/slime.js';
 import { setupChimes, resizeChimes } from './games/chimes.js';
+import { setupKitty, resizeKitty } from './games/kitty.js';
+import { setupGarden, resizeGarden } from './games/garden.js';
 import { openGame } from './games/launch.js';
 
 // 1. Initialize
@@ -61,6 +63,8 @@ setupCatcher();
 setupBubble();
 setupSlime();
 setupChimes();
+setupKitty();
+setupGarden();
 
 // 2. Global listeners
 
@@ -74,6 +78,8 @@ window.addEventListener('resize', function() {
         if (state.currentScreen === 'catcher') resizeCatcher();
         if (state.currentScreen === 'slime') resizeSlime();
         if (state.currentScreen === 'chimes') resizeChimes();
+        if (state.currentScreen === 'kitty') resizeKitty();
+        if (state.currentScreen === 'garden') resizeGarden();
     }, 200);
 });
 
@@ -145,6 +151,8 @@ $('itinerary-back-btn').addEventListener('click', () => showScreen('home'));
     ['btn-bubble', 'bubble'],
     ['btn-slime', 'slime'],
     ['btn-chimes', 'chimes'],
+    ['btn-kitty', 'kitty'],
+    ['btn-garden', 'garden'],
 ].forEach(([buttonId, gameId]) => {
     $(buttonId)?.addEventListener('click', () => openGame(gameId));
 });
@@ -168,6 +176,8 @@ setTimeout(() => {
     resizeBubble();
     resizeSlime();
     resizeChimes();
+    resizeKitty();
+    resizeGarden();
 }, 50);
 
 // No service worker anymore: clear any old registration/cache so updates are

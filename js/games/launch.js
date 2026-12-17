@@ -9,6 +9,8 @@ import { startCatcher } from './catcher.js';
 import { startBubble } from './bubble.js';
 import { startSlime } from './slime.js';
 import { startChimes } from './chimes.js';
+import { startKitty } from './kitty.js';
+import { startGarden } from './garden.js';
 
 export const GAMES = [
     { id: 'game', label: 'flappy heart', emoji: '🎮', start: startFlappy },
@@ -19,6 +21,8 @@ export const GAMES = [
     { id: 'bubble', label: 'bubble wrap', emoji: '💭', start: startBubble },
     { id: 'slime', label: 'squishy slime', emoji: '🍮', start: startSlime },
     { id: 'chimes', label: 'little chimes', emoji: '🎐', start: startChimes },
+    { id: 'kitty', label: 'kitty cuddles', emoji: '🐱', start: startKitty },
+    { id: 'garden', label: 'tiny garden', emoji: '🌷', start: startGarden },
 ];
 
 export function openGame(id) {

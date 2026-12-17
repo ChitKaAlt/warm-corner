@@ -9,6 +9,8 @@ import { stopCatcher } from './games/catcher.js';
 import { stopBubble } from './games/bubble.js';
 import { stopSlime } from './games/slime.js';
 import { stopChimes } from './games/chimes.js';
+import { stopKitty } from './games/kitty.js';
+import { stopGarden } from './games/garden.js';
 
 export function showScreen(id) {
     // Stop whatever was running before we leave it
@@ -21,6 +23,8 @@ export function showScreen(id) {
     if (state.currentScreen === 'bubble' && id !== 'bubble') stopBubble();
     if (state.currentScreen === 'slime' && id !== 'slime') stopSlime();
     if (state.currentScreen === 'chimes' && id !== 'chimes') stopChimes();
+    if (state.currentScreen === 'kitty' && id !== 'kitty') stopKitty();
+    if (state.currentScreen === 'garden' && id !== 'garden') stopGarden();
 
     const screens = {
         home: $('screen-home'),
@@ -44,6 +48,8 @@ export function showScreen(id) {
         bubble: $('screen-bubble'),
         slime: $('screen-slime'),
         chimes: $('screen-chimes'),
+        kitty: $('screen-kitty'),
+        garden: $('screen-garden'),
         quiet: $('screen-quiet'),
     };
 
@@ -84,6 +90,8 @@ export function showScreen(id) {
         bubble: 'var(--cream)',
         slime: 'var(--cream)',
         chimes: 'var(--cream)',
+        kitty: 'var(--cream)',
+        garden: 'var(--cream)',
         quiet: 'var(--cream)',
     };
     $('app').style.background = bgMap[id] || 'var(--cream)';

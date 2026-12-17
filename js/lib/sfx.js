@@ -142,6 +142,95 @@ export function sfxChime(freq, { gain = 0.06, dur = 1.8, when = 0 } = {}) {
     }
 }
 
+// Tiny kitty "mew": two soft upward/downward sine chirps with a little sparkle harmonic.
+export function sfxMew() {
+    sfxTone(760, { dur: 0.12, type: 'sine', gain: 0.055, slideTo: 1080 });
+    sfxTone(1380, { dur: 0.09, type: 'triangle', gain: 0.014, when: 0.03, slideTo: 1560 });
+    sfxTone(1020, { dur: 0.17, type: 'sine', gain: 0.045, when: 0.13, slideTo: 760 });
+}
+
+// Continuous kitty purr: a low triangle rumble + soft low-passed breath noise, both
+// amplitude-modulated by a ~25 Hz "purr" LFO. `setPurr(level)` eases the volume with how
+// happily she's being petted; `stopPurr()` fades it out. Silent when sound is off.
+let purr = null;
+
+export function setPurr(level) {
+    const amount = Math.max(0, Math.min(1, level));
+    if (amount <= 0.02) {
+        if (purr) stopPurr();
+        return;
+    }
+    if (!getStore('soundOn', true)) {
+        if (purr) stopPurr();
+        return;
+    }
+    const ac = audio();
+    if (!ac) {
+        if (purr) stopPurr();
+        return;
+    }
+    try {
+        const now = ac.currentTime;
+        if (!purr) {
+            const osc = ac.createOscillator();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(54, now);
+            const oscGain = ac.createGain();
+            oscGain.gain.setValueAtTime(0.75, now);
+            const noiseSrc = ac.createBufferSource();
+            noiseSrc.buffer = noise(ac);
+            noiseSrc.loop = true;
+            const noiseGain = ac.createGain();
+            noiseGain.gain.setValueAtTime(0.8, now);
+            const lp = ac.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(190, now);
+            lp.Q.setValueAtTime(0.7, now);
+            const am = ac.createGain();
+            am.gain.setValueAtTime(0.55, now);
+            const lfo = ac.createOscillator();
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(25, now);
+            const lfoDepth = ac.createGain();
+            lfoDepth.gain.setValueAtTime(0.4, now);
+            lfo.connect(lfoDepth).connect(am.gain);
+            const master = ac.createGain();
+            master.gain.setValueAtTime(0.0001, now);
+            osc.connect(oscGain).connect(lp);
+            noiseSrc.connect(noiseGain).connect(lp);
+            lp.connect(am).connect(master).connect(ac.destination);
+            osc.start(now);
+            noiseSrc.start(now);
+            lfo.start(now);
+            purr = { ac, osc, noiseSrc, lfo, master, level: 0 };
+        }
+        purr.master.gain.setTargetAtTime(Math.max(0.0001, amount * 0.12), now, 0.09);
+        purr.lfo.frequency.setTargetAtTime(24 + 6 * amount, now, 0.14);
+        purr.osc.frequency.setTargetAtTime(52 + 10 * amount, now, 0.16);
+        purr.level = amount;
+    } catch {
+        purr = null;
+    }
+}
+
+export function stopPurr() {
+    if (!purr) return;
+    const old = purr;
+    purr = null;
+    try {
+        const now = old.ac.currentTime;
+        old.master.gain.cancelScheduledValues(now);
+        old.master.gain.setTargetAtTime(0.0001, now, 0.06);
+        setTimeout(() => {
+            try { old.osc.stop(); } catch { /* already stopped */ }
+            try { old.noiseSrc.stop(); } catch { /* already stopped */ }
+            try { old.lfo.stop(); } catch { /* already stopped */ }
+        }, 480);
+    } catch {
+        // already gone
+    }
+}
+
 // Wet, rubbery squish for the slime: low elastic "blup" + downward-swept noise slurp.
 export function sfxSquelch(strength = 1) {
     const ac = audio();

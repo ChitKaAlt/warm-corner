@@ -6,16 +6,23 @@ import { $ } from '../utils.js';
 import { showScreen } from '../navigation.js';
 import { getStore, setStore } from '../lib/storage.js';
 import { vibrate, toast } from '../lib/ui.js';
-import { sfxSquelch, sfxChime } from '../lib/sfx.js';
+import { sfxSquelch, sfxChime, sfxPop } from '../lib/sfx.js';
 
 const N = 40;
 const FLAVORS = ['blue', 'pink', 'purple'];
 const FLAVOR_NAMES = { blue: 'blue raspberry', pink: 'strawberry', purple: 'grape' };
-const MOLD_CUTE = 0.13;     // how far the mold can warp a normal blob
-const MOLD_MONSTER = 0.4;   // ...and a fully grown blob monster
-const MOLD_DECAY = 0.03;    // mold relax rate (slowed by 90% at full monster)
+const MOLD_CUTE = 0.17;     // how far the mold can warp a normal blob
+const MOLD_MONSTER = 0.62;  // ...and a fully grown blob monster (deep lumps + drips)
+const MOLD_DECAY = 0.025;   // mold relax rate (slowed by 90% at full monster)
 const GOO_MONSTER = 0.7;    // goo level at which it officially becomes a blob monster
-const GOO_DECAY = 0.0045;   // goo slowly calms down when left alone
+const GOO_DECAY = 0.0035;   // goo slowly calms down when left alone
+const GOO_POKE = 0.015;     // goo per finger poke
+const GOO_PRESS = 0.02;     // goo when a press is released
+const GOO_STRETCH = 0.04;   // goo when a stretch is released
+const STRETCH_CAPTURE = 0.24; // how much of a stretch pose the mold remembers
+const PRESS_CAPTURE = 0.10;   // ...and of a press
+const POKE_DENT = 0.032;    // mold dent from one poke
+const BUBBLE_COUNT = 6;
 
 const PALETTES = {
     blue: {
@@ -289,12 +296,8 @@ const sim = {
     cy: 0,
     R: 100,
     points: [],
-    down: false,
-    pointerId: null,
-    press: null,
-    pressing: false,
-    grab: null,
-    startPoint: null,
+    pointers: new Map(),      // active fingers on the blob: pointerId -> { x, y, startX, startY, mode: 'press' | 'grab', points, ux, uy }
+    pointerSeq: 0,
     flavor: 'blue',
     shapeIndex: 0,
     shapeBag: [],
@@ -323,6 +326,7 @@ const sim = {
     lookUntil: 0,
     bokeh: [],
     bubbles: [],
+    popFX: [],
     ripples: [],
     hearts: [],
     nextIdleJiggle: 6,
@@ -392,18 +396,103 @@ function seedBackground() {
     }
 }
 
+function spawnBubble(b) {
+    b.alive = true;
+    b.respawn = 0;
+    b.ang = Math.random() * Math.PI * 2;
+    b.dir = Math.random() < 0.5 ? -1 : 1;
+    b.angVel = b.dir * (0.3 + Math.random() * 0.42);
+    b.rad = 1.28 + Math.random() * 0.32;
+    b.radWobble = 0.08 + Math.random() * 0.09;
+    b.radSpeed = 0.55 + Math.random() * 0.5;
+    b.phase = Math.random() * Math.PI * 2;
+    b.r = 0.095 + Math.random() * 0.07;
+    b.speed = 0.03 + Math.random() * 0.035;
+    b.scale = 0.25;
+    return b;
+}
+
 function seedBubbles() {
     sim.bubbles = [];
-    for (let i = 0; i < 5; i += 1) {
-        sim.bubbles.push({
-            homeX: (i % 2 === 0 ? -1 : 1) * (0.12 + Math.random() * 0.18),
-            ox: 0,
-            oy: -0.45 + Math.random() * 0.9,
-            r: 0.028 + Math.random() * 0.03,
-            speed: 0.03 + Math.random() * 0.035,
-            phase: Math.random() * Math.PI * 2,
+    for (let i = 0; i < BUBBLE_COUNT; i += 1) {
+        const b = spawnBubble({});
+        // spread the first batch out around the blob, alternating directions
+        b.ang = (i / BUBBLE_COUNT) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
+        b.dir = i % 2 === 0 ? 1 : -1;
+        b.angVel = b.dir * (0.3 + Math.random() * 0.42);
+        b.scale = 1;
+        sim.bubbles.push(b);
+    }
+    sim.popFX = [];
+}
+
+// where a bubble is right now (screen px) — it lazily orbits the blob with a bob + radial wander
+function bubblePos(b) {
+    const reduce = reducedMotion();
+    const R = sim.R;
+    const rad = b.rad + b.radWobble * Math.sin(sim.time * b.radSpeed + b.phase);
+    const ang = b.ang;
+    const rr = b.r * R * (0.35 + 0.65 * (1 - Math.pow(1 - clamp(b.scale, 0, 1), 2)));
+    let x = sim.cx + Math.cos(ang) * rad * R;
+    let y = sim.cy + Math.sin(ang) * rad * R * 0.94
+        + Math.sin(sim.time * (reduce ? 0.55 : 1.15) + b.phase * 1.3) * R * (reduce ? 0.03 : 0.075);
+    x = clamp(x, rr + 4, sim.width - rr - 4);
+    y = clamp(y, rr + 4, sim.height - rr - 4);
+    return { x, y, r: rr, rx: 1 + 0.045 * Math.sin(sim.time * 2.2 + b.phase), ang };
+}
+
+function pointInBlob(px, py) {
+    const pts = sim.points;
+    const n = pts.length;
+    if (n < 3) return false;
+    let inside = false;
+    for (let i = 0, j = n - 1; i < n; j = i, i += 1) {
+        const a = pts[i];
+        const b = pts[j];
+        if (((a.y > py) !== (b.y > py)) && (px < (b.x - a.x) * (py - a.y) / (b.y - a.y) + a.x)) inside = !inside;
+    }
+    return inside;
+}
+
+// a visible bubble under the finger (hidden ones behind the jelly don't count)
+function bubbleAt(px, py) {
+    if (pointInBlob(px, py)) return null;
+    let best = null;
+    let bestD = Infinity;
+    for (const b of sim.bubbles) {
+        if (!b.alive) continue;
+        const pos = bubblePos(b);
+        const d = Math.hypot(px - pos.x, py - pos.y);
+        const reach = Math.max(pos.r + 12, sim.R * 0.24);
+        if (d <= reach && d < bestD) { bestD = d; best = b; }
+    }
+    return best;
+}
+
+function popBubble(b, px, py) {
+    const pos = bubblePos(b);
+    const x = px ?? pos.x;
+    const y = py ?? pos.y;
+    b.alive = false;
+    b.respawn = 0.55 + Math.random() * 0.55;
+    const drops = [];
+    const dropCount = reducedMotion() ? 3 : 5 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < dropCount; i += 1) {
+        const ang = (i / dropCount) * Math.PI * 2 + Math.random() * 0.8;
+        const speed = 26 + Math.random() * 54;
+        drops.push({
+            ang,
+            vx: Math.cos(ang) * speed,
+            vy: Math.sin(ang) * speed - 22,
+            x: 0,
+            y: 0,
+            size: 1.4 + Math.random() * 2.2,
+            kind: i === 0 ? 'star' : 'drop',
         });
     }
+    sim.popFX.push({ x, y, r: pos.r, life: 0.55, max: 0.55, drops });
+    sfxPop(0.6);
+    vibrate(3);
 }
 
 function spawnAmbientHeart(px = null, py = null) {
@@ -510,12 +599,7 @@ function applyShape(index, animate, persist = true) {
             q.my = 0;
         });
     }
-    sim.down = false;
-    sim.pressing = false;
-    sim.grab = null;
-    sim.press = null;
-    sim.startPoint = null;
-    sim.pointerId = null;
+    sim.pointers.clear();
     sim.bursts = [];
     sim.ripples = [];
     sim.expr = 'happy';
@@ -571,7 +655,7 @@ function updateHint() {
     if (!hint) return;
     hint.textContent = isMonster()
         ? 'blob monster ♡ · squish it more or fresh blob to tame it'
-        : `${SHAPES[sim.shapeIndex].name} slime ♡ · poke, squish or drag to stretch`;
+        : `${SHAPES[sim.shapeIndex].name} slime ♡ · squish, stretch or pinch with two fingers`;
 }
 
 function spawnBurst(x, y, count = 7, power = 1) {
@@ -607,7 +691,6 @@ function registerSquish() {
     sim.squishes += 1;
     sim.total += 1;
     setStore('slimeSquishes', sim.total);
-    addGoo(0.03);
     updateCounters();
     markHint();
 }
@@ -646,7 +729,7 @@ function smoothMold(passes = 2) {
 function moldPose(strength) {
     const pts = sim.points;
     const R = sim.R;
-    const k = strength * (1 + 0.4 * monsterLevel()) * (reducedMotion() ? 0.6 : 1);
+    const k = strength * (1 + 0.9 * monsterLevel()) * (reducedMotion() ? 0.6 : 1);
     pts.forEach((q) => {
         const curX = (q.x - sim.cx) / R;
         const curY = (q.y - sim.cy) / R;
@@ -656,14 +739,14 @@ function moldPose(strength) {
     smoothMold(2);
 }
 
-function pokeSlime(px, py) {
+function pokeSlime(px, py, scale = 1) {
     const R = sim.R;
     const dist = Math.hypot(px - sim.cx, py - sim.cy);
     if (dist > R * 1.95) return false;
     const reduce = reducedMotion();
     const sigma = R * 0.5;
-    const power = reduce ? 130 : 250;
-    const dent = 0.045 * (1 + 0.7 * monsterLevel());
+    const power = (reduce ? 130 : 250) * scale;
+    const dent = POKE_DENT * scale * (1 + 1.0 * monsterLevel());
     for (const q of sim.points) {
         const ddx = q.x - px;
         const ddy = q.y - py;
@@ -680,27 +763,33 @@ function pokeSlime(px, py) {
         q.my += (towardY / len) * dent * w;
     }
     smoothMold(1);
-    sim.ripples.push({ x: px, y: py, r: R * 0.06, grow: R * 1.15, life: 0.55, max: 0.55, width: Math.max(2, R * 0.034) });
-    sim.ripples.push({ x: px, y: py, r: R * 0.04, grow: R * 0.8, life: 0.7, max: 0.7, width: Math.max(1.6, R * 0.024) });
-    spawnBurst(px, py, 5, 0.7);
+    sim.ripples.push({ x: px, y: py, r: R * 0.06, grow: R * 1.15 * Math.min(1, scale + 0.15), life: 0.55, max: 0.55, width: Math.max(2, R * 0.034) });
+    sim.ripples.push({ x: px, y: py, r: R * 0.04, grow: R * 0.8 * Math.min(1, scale + 0.15), life: 0.7, max: 0.7, width: Math.max(1.6, R * 0.024) });
+    spawnBurst(px, py, scale < 0.8 ? 3 : 5, 0.7 * scale);
     return true;
 }
 
-function startStretch(px, py) {
-    const press = sim.press || { x: px, y: py };
+// a press has moved far enough: that finger now grabs its own little patch of the boundary
+function startGrab(p) {
+    const pts = sim.points;
     let best = 0;
     let bestDist = Infinity;
-    sim.points.forEach((q, i) => {
-        const d = Math.hypot(q.x - press.x, q.y - press.y);
+    pts.forEach((q, i) => {
+        const d = Math.hypot(q.x - p.startX, q.y - p.startY);
         if (d < bestDist) { bestDist = d; best = i; }
     });
     const grabbable = [];
     [[0, 1], [1, 0.62], [-1, 0.62], [2, 0.28], [-2, 0.28]].forEach(([offset, weight]) => {
         grabbable.push({ i: (best + offset + N) % N, w: weight });
     });
-    sim.pressing = false;
-    sim.grab = { x: px, y: py, points: grabbable };
-    sim.grabSpark = 0.05;
+    p.mode = 'grab';
+    p.points = grabbable;
+    // rest direction of the grabbed spot (used to keep two fingers from pushing through each other)
+    const ax = pts[best].x - sim.cx;
+    const ay = pts[best].y - sim.cy;
+    const len = Math.hypot(ax, ay) || 1;
+    p.ux = ax / len;
+    p.uy = ay / len;
 }
 
 function updateSlime(dt) {
@@ -716,7 +805,26 @@ function updateSlime(dt) {
     const damp = reduce ? 9 : 3.0;
     const sub = 2;
     const h = dt / sub;
-    const grab = sim.grab;
+    const pointers = [...sim.pointers.values()];
+    const grabs = pointers.filter((p) => p.mode === 'grab');
+    const presses = pointers.filter((p) => p.mode === 'press');
+    const hasGrab = grabs.length > 0;
+    const hasPress = presses.length > 0;
+    // each grabbing finger pulls its own patch; with two fingers, neither target can be pushed
+    // past the middle (so pinching squishes into a waist instead of turning the blob inside-out)
+    const grabTargets = grabs.map((p) => {
+        let tx = p.x;
+        let ty = p.y;
+        if (grabs.length > 1) {
+            const pr = (tx - cx) * p.ux + (ty - cy) * p.uy;
+            const minProj = R * 0.18;
+            if (pr < minProj) {
+                tx += p.ux * (minProj - pr);
+                ty += p.uy * (minProj - pr);
+            }
+        }
+        return { x: tx, y: ty, points: p.points };
+    });
     const monsterRate = monsterLevel();
     const moldDecay = Math.exp(-(MOLD_DECAY * (1 - 0.9 * monsterRate)) * dt);
 
@@ -732,19 +840,20 @@ function updateSlime(dt) {
             const next = pts[(i + 1) % n];
             ax += ((prev.x + next.x) * 0.5 - q.x) * kNb;
             ay += ((prev.y + next.y) * 0.5 - q.y) * kNb;
-            if (grab) {
-                for (const g of grab.points) {
-                    if (g.i === i) {
-                        ax += (grab.x - q.x) * 310 * g.w;
-                        ay += (grab.y - q.y) * 310 * g.w;
+            for (const g of grabTargets) {
+                for (const gp of g.points) {
+                    if (gp.i === i) {
+                        ax += (g.x - q.x) * 310 * gp.w;
+                        ay += (g.y - q.y) * 310 * gp.w;
                     }
                 }
-            } else if (sim.pressing && sim.press) {
-                const ddx = q.x - sim.press.x;
-                const ddy = q.y - sim.press.y;
+            }
+            for (const pr of presses) {
+                const ddx = q.x - pr.x;
+                const ddy = q.y - pr.y;
                 const w = Math.exp(-(ddx * ddx + ddy * ddy) / (2 * (R * 0.58) * (R * 0.58)));
-                ax += (sim.press.x - q.x) * 84 * w;
-                ay += (sim.press.y - q.y) * 84 * w;
+                ax += (pr.x - q.x) * 84 * w;
+                ay += (pr.y - q.y) * 84 * w;
             }
             q.vx += ax * h;
             q.vy += ay * h;
@@ -796,6 +905,29 @@ function updateSlime(dt) {
         if (sim.ripples[i].life <= 0) sim.ripples.splice(i, 1);
     }
 
+    // soapy bubbles: slow orbit around the blob, pop-in after a respawn
+    for (const b of sim.bubbles) {
+        if (b.alive) {
+            if (!reduce) b.ang += b.angVel * dt;
+            if (b.scale < 1) b.scale = Math.min(1, b.scale + dt * 3.4);
+        } else {
+            b.respawn -= dt;
+            if (b.respawn <= 0) spawnBubble(b);
+        }
+    }
+    // popped bubble rings + droplets
+    for (let i = sim.popFX.length - 1; i >= 0; i -= 1) {
+        const fx = sim.popFX[i];
+        fx.life -= dt;
+        if (fx.life <= 0) { sim.popFX.splice(i, 1); continue; }
+        for (const d of fx.drops) {
+            d.vy += 60 * dt;
+            d.vx *= Math.exp(-1.3 * dt);
+            d.x += d.vx * dt;
+            d.y += d.vy * dt;
+        }
+    }
+
     // floating hearts & stars drifting up from the blob
     for (let i = sim.hearts.length - 1; i >= 0; i -= 1) {
         const ht = sim.hearts[i];
@@ -810,11 +942,11 @@ function updateSlime(dt) {
     }
 
     // sparkle trail at the fingertips while stretching
-    if (grab && !reduce) {
+    if (hasGrab && !reduce) {
         sim.grabSpark -= dt;
         if (sim.grabSpark <= 0) {
             sim.grabSpark = 0.13 + Math.random() * 0.09;
-            spawnAmbientHeart(grab.x, grab.y);
+            grabs.forEach((g) => spawnAmbientHeart(g.x, g.y));
         }
     } else {
         sim.grabSpark = 0.05;
@@ -823,7 +955,7 @@ function updateSlime(dt) {
     // now and then the blob does a tiny contented jelly jiggle all by itself
     if (sim.time > sim.nextIdleJiggle) {
         sim.nextIdleJiggle = sim.time + 5 + Math.random() * 3.5;
-        if (!sim.down && !reduce) {
+        if (sim.pointers.size === 0 && !reduce) {
             const wave = 2 + Math.floor(Math.random() * 2);
             const phase = Math.random() * Math.PI * 2;
             const amp = R * 1.25;
@@ -844,7 +976,7 @@ function updateSlime(dt) {
         def += Math.hypot(q.x - (cx + (q.nx + q.mx) * R), q.y - (cy + (q.ny + q.my) * R));
     }
     def = def / n / R;
-    const squish = clamp(def * 2.8 + (sim.pressing ? 0.32 : 0) + (grab ? 0.5 : 0), 0, 1);
+    const squish = clamp(def * 2.8 + (hasPress ? 0.32 : 0) + (hasGrab ? 0.5 : 0), 0, 1);
     sim.squish = squish;
 
     // gaze eases toward the pointer, then drifts back to centre
@@ -857,9 +989,9 @@ function updateSlime(dt) {
     sim.lookY += (sim.lookTY - sim.lookY) * ease;
 
     // expression state machine
-    if (grab) {
+    if (hasGrab) {
         sim.expr = 'stretch';
-    } else if (sim.pressing) {
+    } else if (hasPress) {
         sim.expr = 'squish';
     } else if (sim.time < sim.exprUntil) {
         // keep the forced expression (star / surprised / cheer / wink / tongue …)
@@ -1125,35 +1257,79 @@ function drawBackdrop(pal) {
     }
     ctx.restore();
 
-    // a few slow, soapy bubbles floating around the blob
+    // soapy bubbles orbiting the blob (they can be popped!)
     ctx.save();
     for (const b of sim.bubbles) {
-        const bob = reduce ? 0 : 1;
-        const bx = sim.cx + (b.homeX * 3.3 + 0.1 * Math.sin(t * 0.55 + b.phase) * bob) * R;
-        const by = sim.cy + (b.oy * 2.05 + 0.16 * Math.sin(t * 0.42 + b.phase * 1.7) * bob) * R;
-        const rr = b.r * R * 2.5;
-        ctx.globalAlpha = 0.55;
+        if (!b.alive) continue;
+        const pos = bubblePos(b);
+        const rr = pos.r;
+        if (rr < 1) continue;
+        const rx = rr * pos.rx;
+        const ry = rr / pos.rx;
+        ctx.globalAlpha = 0.5;
         ctx.fillStyle = pal.hi;
         ctx.beginPath();
-        ctx.arc(bx, by, rr, 0, Math.PI * 2);
+        ctx.ellipse(pos.x, pos.y, rx, ry, 0, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalAlpha = 0.42;
+        ctx.globalAlpha = 0.48;
         ctx.strokeStyle = pal.edge;
-        ctx.lineWidth = 1.3;
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.arc(bx, by, rr, 0, Math.PI * 2);
+        ctx.ellipse(pos.x, pos.y, rx, ry, 0, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.globalAlpha = 0.8;
+        ctx.save();
+        ctx.translate(pos.x, pos.y);
+        ctx.rotate(b.ang * 0.6 + b.phase);
+        ctx.globalAlpha = 0.85;
         ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = Math.max(1.3, rr * 0.17);
+        ctx.lineWidth = Math.max(1.4, rr * 0.17);
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.arc(bx, by, rr * 0.62, Math.PI * 1.08, Math.PI * 1.42);
+        ctx.ellipse(0, 0, rx * 0.64, ry * 0.64, 0, Math.PI * 1.05, Math.PI * 1.42);
         ctx.stroke();
         ctx.fillStyle = '#FFFFFF';
         ctx.beginPath();
-        ctx.arc(bx + rr * 0.36, by + rr * 0.34, rr * 0.12, 0, Math.PI * 2);
+        ctx.arc(rx * 0.34, ry * 0.34, rr * 0.13, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
+    }
+    ctx.restore();
+
+    // popped bubbles: a soft ring + droplets drifting down
+    ctx.save();
+    for (const fx of sim.popFX) {
+        const k = clamp(fx.life / fx.max, 0, 1);
+        const grow = 1 - (1 - k) * (1 - k);
+        ctx.globalAlpha = k * 0.75;
+        ctx.strokeStyle = pal.hi;
+        ctx.lineWidth = Math.max(1.4, fx.r * 0.16 * k);
+        ctx.beginPath();
+        ctx.arc(fx.x, fx.y, fx.r * (1 + grow * 0.9), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = k * 0.45;
+        ctx.strokeStyle = pal.edge;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(fx.x, fx.y, fx.r * (1 + grow * 1.35), 0, Math.PI * 2);
+        ctx.stroke();
+        for (const d of fx.drops) {
+            const dx = fx.x + d.x;
+            const dy = fx.y + d.y;
+            ctx.globalAlpha = clamp(k * 1.3, 0, 1);
+            ctx.fillStyle = '#FFFFFF';
+            if (d.kind === 'star') {
+                starPath(ctx, dx, dy, d.size * 1.5 * (0.6 + 0.4 * k));
+                ctx.fill();
+            } else {
+                ctx.beginPath();
+                ctx.arc(dx, dy, d.size * (0.55 + 0.45 * k), 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = clamp(k * 1.3, 0, 1) * 0.6;
+                ctx.strokeStyle = pal.edge;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+        }
     }
     ctx.restore();
 }
@@ -1430,6 +1606,7 @@ export function startSlime() {
     sim.hearts = [];
     sim.ripples = [];
     sim.bursts = [];
+    sim.pointers.clear();
     sim.grabSpark = 0;
     seedBackground();
     const saved = getStore('slimeFlavor', 'blue');
@@ -1448,11 +1625,7 @@ export function startSlime() {
 
 export function stopSlime() {
     sim.running = false;
-    sim.down = false;
-    sim.pressing = false;
-    sim.grab = null;
-    sim.press = null;
-    sim.startPoint = null;
+    sim.pointers.clear();
     if (sim.goo > 0) setStore('slimeGoo', Number(sim.goo.toFixed(3)));
     if (state.slimeLoopId) {
         cancelAnimationFrame(state.slimeLoopId);
@@ -1514,68 +1687,82 @@ export function setupSlime() {
     };
 
     canvas.addEventListener('pointerdown', (e) => {
-        if (state.currentScreen !== 'slime' || sim.down) return;
+        if (state.currentScreen !== 'slime') return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
         const pt = localPoint(e);
         if (e.pointerType !== 'mouse') e.preventDefault();
         updateLook(pt);
-        sim.pointerId = e.pointerId;
-        sim.down = true;
-        sim.press = pt;
-        sim.startPoint = pt;
-        sim.grab = null;
-        if (pokeSlime(pt.x, pt.y)) {
-            sim.pressing = true;
-            setExpr('surprised', 0.3);
-            registerSquish();
-            sfxSquelch(0.9);
-            vibrate(5);
-        } else {
-            sim.pressing = false;
-            sim.down = false;
+        // a visible bubble under the finger pops first (hidden ones behind the jelly stay safe)
+        const bub = bubbleAt(pt.x, pt.y);
+        if (bub) {
+            popBubble(bub, pt.x, pt.y);
+            return;
         }
+        if (sim.pointers.has(e.pointerId) || sim.pointers.size >= 2) return;
+        const second = sim.pointers.size >= 1;
+        if (!pokeSlime(pt.x, pt.y, second ? 0.55 : 1)) return;
+        sim.pointers.set(e.pointerId, {
+            id: e.pointerId,
+            x: pt.x,
+            y: pt.y,
+            startX: pt.x,
+            startY: pt.y,
+            mode: 'press',
+            points: [],
+            ux: 0,
+            uy: 0,
+            order: ++sim.pointerSeq,
+        });
+        try { canvas.setPointerCapture(e.pointerId); } catch { /* not fatal */ }
+        if (!second) setExpr('surprised', 0.3);
+        registerSquish();
+        addGoo(GOO_POKE);
+        sfxSquelch(second ? 0.72 : 0.9);
+        vibrate(second ? 3 : 5);
     });
 
     canvas.addEventListener('pointermove', (e) => {
         const pt = localPoint(e);
         if (state.currentScreen === 'slime') updateLook(pt);
-        if (!sim.down || e.pointerId !== sim.pointerId) return;
-        if (!sim.grab && sim.startPoint) {
-            const moved = Math.hypot(pt.x - sim.startPoint.x, pt.y - sim.startPoint.y);
-            if (moved > 12) startStretch(pt.x, pt.y);
-        }
-        if (sim.grab) {
-            sim.grab.x = pt.x;
-            sim.grab.y = pt.y;
+        const p = sim.pointers.get(e.pointerId);
+        if (!p) return;
+        p.x = pt.x;
+        p.y = pt.y;
+        if (p.mode === 'press') {
+            const moved = Math.hypot(pt.x - p.startX, pt.y - p.startY);
+            if (moved > 12) startGrab(p);
         }
     });
 
     const release = (e) => {
-        if (!sim.down) return;
-        if (e && sim.pointerId !== null && e.pointerId !== sim.pointerId) return;
-        const wasStretch = Boolean(sim.grab);
-        sim.down = false;
-        sim.pressing = false;
-        sim.grab = null;
-        sim.press = null;
-        sim.startPoint = null;
-        sim.pointerId = null;
-        if (wasStretch) {
-            moldPose(0.34);
-            addGoo(0.075);
+        const p = sim.pointers.get(e.pointerId);
+        if (!p) return;
+        sim.pointers.delete(e.pointerId);
+        try {
+            if (canvas.hasPointerCapture?.(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+        } catch { /* ignore */ }
+        if (p.mode === 'grab') {
+            moldPose(STRETCH_CAPTURE);
+            addGoo(GOO_STRETCH);
             sfxSquelch(0.7);
             vibrate([4, 16, 6]);
             spawnBurst(sim.cx, sim.cy - sim.R * 0.4, 8, 0.9);
         } else {
             setExpr('surprised', 0.32);
-            moldPose(0.16);
-            addGoo(0.03);
+            moldPose(PRESS_CAPTURE);
+            addGoo(GOO_PRESS);
         }
     };
     canvas.addEventListener('pointerup', release);
     canvas.addEventListener('pointercancel', release);
+    window.addEventListener('blur', () => {
+        sim.pointers.clear();
+    });
     canvas.addEventListener('pointerleave', () => {
-        sim.lookTX = 0;
-        sim.lookTY = 0;
+        if (sim.pointers.size === 0) {
+            sim.lookTX = 0;
+            sim.lookTY = 0;
+        }
     });
     canvas.addEventListener('touchmove', (e) => {
         if (state.currentScreen === 'slime') e.preventDefault();

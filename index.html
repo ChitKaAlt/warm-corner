@@ -246,6 +246,14 @@
                         <span class="emoji-big">🎐</span>
                         <span class="label-text">little chimes</span>
                     </button>
+                    <button class="btn home-card" id="btn-kitty">
+                        <span class="emoji-big">🐱</span>
+                        <span class="label-text">kitty cuddles</span>
+                    </button>
+                    <button class="btn home-card" id="btn-garden">
+                        <span class="emoji-big">🌷</span>
+                        <span class="label-text">tiny garden</span>
+                    </button>
                     <button class="btn home-card wide" id="btn-quiet">
                         <span class="emoji-big">🌙</span>
                         <span class="label-text">leave me alone for a while</span>
@@ -536,6 +544,52 @@
             <div class="game-canvas-wrap chimes-wrap">
                 <canvas id="chimes-canvas" aria-label="little wind chimes"></canvas>
                 <div class="game-tap-hint chimes-hint" id="chimes-hint">tap or drag across the tubes ♡</div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN 12: KITTY CUDDLES ─── -->
+        <div id="screen-kitty" class="screen game-screen">
+            <button class="back-btn" id="kitty-back-btn">← home</button>
+            <div class="game-header">
+                <span class="game-title handwritten">kitty cuddles ♡</span>
+                <div class="game-scores">
+                    <span id="kitty-cuddles">0</span>
+                    <span class="high-score" id="kitty-total">✨ 0</span>
+                </div>
+            </div>
+            <div class="game-canvas-wrap kitty-wrap">
+                <canvas id="kitty-canvas" aria-label="kitty cuddles"></canvas>
+                <div class="game-tap-hint kitty-hint" id="kitty-hint">drag across the kitty to pet her ♡</div>
+            </div>
+            <div class="cozy-controls kitty-controls">
+                <div class="cozy-swatches kitty-swatches" id="kitty-swatches" role="group" aria-label="kitty coat">
+                    <button class="cozy-swatch kitty-swatch kitty-swatch-cream" type="button" data-coat="cream" aria-label="cream kitty" aria-pressed="true"></button>
+                    <button class="cozy-swatch kitty-swatch kitty-swatch-mochi" type="button" data-coat="mochi" aria-label="mochi grey kitty" aria-pressed="false"></button>
+                    <button class="cozy-swatch kitty-swatch kitty-swatch-peach" type="button" data-coat="peach" aria-label="peach kitty" aria-pressed="false"></button>
+                    <button class="cozy-swatch kitty-swatch kitty-swatch-lilac" type="button" data-coat="lilac" aria-label="lilac kitty" aria-pressed="false"></button>
+                    <button class="cozy-swatch kitty-swatch kitty-swatch-tuxedo" type="button" data-coat="tuxedo" aria-label="tuxedo kitty" aria-pressed="false"></button>
+                </div>
+                <button class="btn btn-soft btn-small cozy-reset" id="kitty-reset" type="button">fresh kitty ♡</button>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN 13: TINY GARDEN ─── -->
+        <div id="screen-garden" class="screen game-screen">
+            <button class="back-btn" id="garden-back-btn">← home</button>
+            <div class="game-header">
+                <span class="game-title handwritten">tiny garden ♡</span>
+                <div class="game-scores">
+                    <span id="garden-blooms">0</span>
+                    <span class="high-score" id="garden-total">✨ 0</span>
+                </div>
+            </div>
+            <div class="game-canvas-wrap garden-wrap">
+                <canvas id="garden-canvas" aria-label="tiny garden"></canvas>
+                <div class="game-tap-hint garden-hint" id="garden-hint">tap the soil to plant ♡ drag to make it rain</div>
+            </div>
+            <div class="cozy-controls garden-controls">
+                <button class="btn btn-soft btn-small garden-book" id="garden-book" type="button">flower book ♡ 0/12</button>
+                <button class="btn btn-soft btn-small garden-fresh" id="garden-fresh" type="button">fresh patch ♡</button>
             </div>
         </div>
 

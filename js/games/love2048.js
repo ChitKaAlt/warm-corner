@@ -1,4 +1,5 @@
-// love 2048 — slide, merge and grow from 2 all the way to "us ♡".
+// love 2048 - slide, merge and grow from 2 all the way to "my love ♡".
+// (flirty little labels kick in from 16: kiss → hug → sweetheart → my person → cutieee → babyyyy → hottie → my love)
 import { state } from '../state.js';
 import { $ } from '../utils.js';
 import { showScreen } from '../navigation.js';
@@ -13,10 +14,10 @@ const LABELS = {
     32: 'hug',
     64: 'sweetheart',
     128: 'my person',
-    256: 'home',
-    512: 'forever',
-    1024: 'soulmate',
-    2048: 'us ♡',
+    256: 'cutieee',
+    512: 'babyyyy',
+    1024: 'hottie',
+    2048: 'my love',
 };
 const VECTORS = {
     left: { dr: 0, dc: -1 },
