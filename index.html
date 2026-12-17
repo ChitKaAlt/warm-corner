@@ -238,6 +238,14 @@
                         <span class="emoji-big">💭</span>
                         <span class="label-text">bubble wrap</span>
                     </button>
+                    <button class="btn home-card" id="btn-slime">
+                        <span class="emoji-big">🍮</span>
+                        <span class="label-text">squishy slime</span>
+                    </button>
+                    <button class="btn home-card" id="btn-chimes">
+                        <span class="emoji-big">🎐</span>
+                        <span class="label-text">little chimes</span>
+                    </button>
                     <button class="btn home-card wide" id="btn-quiet">
                         <span class="emoji-big">🌙</span>
                         <span class="label-text">leave me alone for a while</span>
@@ -488,6 +496,46 @@
                     <button class="btn btn-soft btn-small" id="bubble-new" type="button">fresh sheet ♡</button>
                 </div>
                 <p class="bubble-hint" id="bubble-hint">tap or drag across the bubbles ♡</p>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN 10: SQUISHY SLIME ─── -->
+        <div id="screen-slime" class="screen game-screen">
+            <button class="back-btn" id="slime-back-btn">← home</button>
+            <div class="game-header">
+                <span class="game-title handwritten">squishy slime ♡</span>
+                <div class="game-scores">
+                    <span id="slime-squishes">0</span>
+                    <span class="high-score" id="slime-total">✨ 0</span>
+                </div>
+            </div>
+            <div class="game-canvas-wrap slime-wrap">
+                <canvas id="slime-canvas" aria-label="squishy slime"></canvas>
+                <div class="game-tap-hint slime-hint" id="slime-hint">classic slime ♡ · poke, squish or drag to stretch</div>
+            </div>
+            <div class="slime-controls">
+                <div class="slime-swatches" id="slime-swatches" role="group" aria-label="slime flavour">
+                    <button class="slime-swatch slime-swatch-blue" type="button" data-flavor="blue" aria-label="blue raspberry slime" aria-pressed="true"></button>
+                    <button class="slime-swatch slime-swatch-pink" type="button" data-flavor="pink" aria-label="strawberry slime" aria-pressed="false"></button>
+                    <button class="slime-swatch slime-swatch-purple" type="button" data-flavor="purple" aria-label="grape slime" aria-pressed="false"></button>
+                </div>
+                <button class="btn btn-soft btn-small slime-reset" id="slime-reset" type="button">fresh blob ♡</button>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN 11: LITTLE CHIMES ─── -->
+        <div id="screen-chimes" class="screen game-screen">
+            <button class="back-btn" id="chimes-back-btn">← home</button>
+            <div class="game-header">
+                <span class="game-title handwritten">little chimes ♡</span>
+                <div class="game-scores">
+                    <span id="chimes-count">0</span>
+                    <span class="high-score" id="chimes-total">✨ 0</span>
+                </div>
+            </div>
+            <div class="game-canvas-wrap chimes-wrap">
+                <canvas id="chimes-canvas" aria-label="little wind chimes"></canvas>
+                <div class="game-tap-hint chimes-hint" id="chimes-hint">tap or drag across the tubes ♡</div>
             </div>
         </div>
 

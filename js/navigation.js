@@ -7,6 +7,8 @@ import { stopTictactoe } from './games/tictactoe.js';
 import { stopLove2048 } from './games/love2048.js';
 import { stopCatcher } from './games/catcher.js';
 import { stopBubble } from './games/bubble.js';
+import { stopSlime } from './games/slime.js';
+import { stopChimes } from './games/chimes.js';
 
 export function showScreen(id) {
     // Stop whatever was running before we leave it
@@ -17,6 +19,8 @@ export function showScreen(id) {
     if (state.currentScreen === 'love2048' && id !== 'love2048') stopLove2048();
     if (state.currentScreen === 'catcher' && id !== 'catcher') stopCatcher();
     if (state.currentScreen === 'bubble' && id !== 'bubble') stopBubble();
+    if (state.currentScreen === 'slime' && id !== 'slime') stopSlime();
+    if (state.currentScreen === 'chimes' && id !== 'chimes') stopChimes();
 
     const screens = {
         home: $('screen-home'),
@@ -38,6 +42,8 @@ export function showScreen(id) {
         love2048: $('screen-love2048'),
         catcher: $('screen-catcher'),
         bubble: $('screen-bubble'),
+        slime: $('screen-slime'),
+        chimes: $('screen-chimes'),
         quiet: $('screen-quiet'),
     };
 
@@ -76,6 +82,8 @@ export function showScreen(id) {
         love2048: 'var(--cream)',
         catcher: 'var(--cream)',
         bubble: 'var(--cream)',
+        slime: 'var(--cream)',
+        chimes: 'var(--cream)',
         quiet: 'var(--cream)',
     };
     $('app').style.background = bgMap[id] || 'var(--cream)';

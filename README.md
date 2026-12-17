@@ -49,26 +49,28 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
         ├── love2048.js   # love 2048
         ├── catcher.js    # catch my hearts (45s canvas round)
         ├── bubble.js     # bubble wrap sheets (63 layouts incl. detailed 10-wide shapes, colored bubbles, pop sound + haptics)
+        ├── slime.js      # squishy slime soft-body blob (30 rest shapes, mold memory, 9 expressions, 3 flavours)
+        ├── chimes.js     # little chimes pastel glass wind chimes (5-note pentatonic)
         └── launch.js     # game list + openGame(id)
 ```
 
 ## Screens
 
-IDs: `home`, `itinerary`, `hug`, `game`, `snake`, `tictactoe`, `love2048`, `catcher`, `bubble`, `quiet`.
+IDs: `home`, `itinerary`, `hug`, `game`, `snake`, `tictactoe`, `love2048`, `catcher`, `bubble`, `slime`, `chimes`, `quiet`.
 
 All screens exist in `index.html` and are hidden with `opacity: 0; pointer-events: none`. `showScreen(id)` in `js/navigation.js` toggles `.active` / `.exit` and sets `#app` background via `bgMap`.
 
 Layout rule: screens use `justify-content: flex-start` with `.screen-content { margin: auto 0; }` to avoid top-clipping on mobile when content overflows.
 
-`js/state.js` holds `currentScreen`. `showScreen()` stops running features before leaving: `stopHugHearts()`, `stopFlappy()`, `stopSnake()`, `stopTictactoe()`, `stopLove2048()`, `stopCatcher()`, `stopBubble()`. Add new teardown calls here.
+`js/state.js` holds `currentScreen`. `showScreen()` stops running features before leaving: `stopHugHearts()`, `stopFlappy()`, `stopSnake()`, `stopTictactoe()`, `stopLove2048()`, `stopCatcher()`, `stopBubble()`, `stopSlime()`, `stopChimes()`. Add new teardown calls here.
 
 ## Game modules
 
-Each exports `setupX()`, `startX()`, `stopX()`, `resizeX()`. Setup binds events once from `main.js`. Loops save their `requestAnimationFrame` id in `state` (`gameLoopId`, `snakeLoopId`, `catcherLoopId`), and `stopX()` cancels it. `resizeX()` accounts for `devicePixelRatio` (catcher caps it at 2; the DOM-based games export a no-op).
+Each exports `setupX()`, `startX()`, `stopX()`, `resizeX()`. Setup binds events once from `main.js`. Loops save their `requestAnimationFrame` id in `state` (`gameLoopId`, `snakeLoopId`, `catcherLoopId`, `slimeLoopId`, `chimesLoopId`), and `stopX()` cancels it. `resizeX()` accounts for `devicePixelRatio` (canvas toy games cap it at 2; the DOM-based games export a no-op).
 
 `js/games/launch.js` lists every game (`GAMES`) and exports `openGame(id)`, which switches screen and starts the game. Home cards and the room TV sheet both go through it.
 
-Best scores / tallies: `localStorage` keys `flappyBest`, `snakeBest`, `warmcorner:tttTally`, `warmcorner:love2048Best`, `warmcorner:catcherBest`, `warmcorner:bubbleTotal` (new games use `getStore`/`setStore` from `js/lib/storage.js`). `js/lib/sfx.js` has tiny WebAudio helpers (`sfxTone`, `sfxNotes`, `sfxPop`, `sfxPrize`); sound is on by default and the speaker toggle (`warmcorner:soundOn`) mutes everything. `vibrate(pattern)` in `js/lib/ui.js` is the single haptics helper (wraps `navigator.vibrate`, accepts a duration or pattern, no-ops on iOS).
+Best scores / tallies: `localStorage` keys `flappyBest`, `snakeBest`, `warmcorner:tttTally`, `warmcorner:love2048Best`, `warmcorner:catcherBest`, `warmcorner:bubbleTotal`, `warmcorner:slimeSquishes`, `warmcorner:slimeFlavor`, `warmcorner:slimeShape`, `warmcorner:chimeNotes` (new games use `getStore`/`setStore` from `js/lib/storage.js`). `js/lib/sfx.js` has tiny WebAudio helpers (`sfxTone`, `sfxNotes`, `sfxPop`, `sfxPrize`, `sfxChime`, `sfxSquelch`); sound is on by default and the speaker toggle (`warmcorner:soundOn`) mutes everything. `vibrate(pattern)` in `js/lib/ui.js` is the single haptics helper (wraps `navigator.vibrate`, accepts a duration or pattern, no-ops on iOS).
 
 ## Palette
 

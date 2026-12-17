@@ -112,3 +112,71 @@ export function sfxPrize() {
     sfxTone(1318, { dur: 0.14, gain: 0.04, when: 0.07 });
     sfxTone(1760, { dur: 0.2, gain: 0.035, when: 0.14 });
 }
+
+// Soft glass wind-chime note: a few decaying partials with a long gentle tail.
+export function sfxChime(freq, { gain = 0.06, dur = 1.8, when = 0 } = {}) {
+    const ac = audio();
+    if (!ac) return;
+    try {
+        const t0 = ac.currentTime + Math.max(0, when);
+        const partials = [
+            { ratio: 1, amp: 1, decay: 1 },
+            { ratio: 2.01, amp: 0.4, decay: 0.62 },
+            { ratio: 2.99, amp: 0.16, decay: 0.42 },
+            { ratio: 4.18, amp: 0.07, decay: 0.3 },
+        ];
+        partials.forEach((p) => {
+            const osc = ac.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq * p.ratio, t0);
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain * p.amp), t0 + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur * p.decay);
+            osc.connect(g).connect(ac.destination);
+            osc.start(t0);
+            osc.stop(t0 + dur * p.decay + 0.05);
+        });
+    } catch {
+        // sound is a nice-to-have
+    }
+}
+
+// Wet, rubbery squish for the slime: low elastic "blup" + downward-swept noise slurp.
+export function sfxSquelch(strength = 1) {
+    const ac = audio();
+    if (!ac) return;
+    try {
+        const t0 = ac.currentTime + 0.001;
+        const level = Math.min(1.2, Math.max(0.5, strength));
+        const base = 135 + Math.random() * 55;
+
+        const body = ac.createOscillator();
+        body.type = 'sine';
+        body.frequency.setValueAtTime(base * 2.7, t0);
+        body.frequency.exponentialRampToValueAtTime(base, t0 + 0.16);
+        const bodyGain = ac.createGain();
+        bodyGain.gain.setValueAtTime(0.0001, t0);
+        bodyGain.gain.exponentialRampToValueAtTime(0.11 * level, t0 + 0.02);
+        bodyGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24);
+        body.connect(bodyGain).connect(ac.destination);
+        body.start(t0);
+        body.stop(t0 + 0.28);
+
+        const slurp = ac.createBufferSource();
+        slurp.buffer = noise(ac);
+        const filter = ac.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.setValueAtTime(2.2, t0);
+        filter.frequency.setValueAtTime(1500 + Math.random() * 600, t0);
+        filter.frequency.exponentialRampToValueAtTime(320, t0 + 0.2);
+        const slurpGain = ac.createGain();
+        slurpGain.gain.setValueAtTime(0.0001, t0);
+        slurpGain.gain.exponentialRampToValueAtTime(0.075 * level, t0 + 0.025);
+        slurpGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+        slurp.connect(filter).connect(slurpGain).connect(ac.destination);
+        slurp.start(t0, Math.random() * 0.08, 0.24);
+    } catch {
+        // sound is a nice-to-have
+    }
+}

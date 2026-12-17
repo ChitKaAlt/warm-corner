@@ -7,4 +7,6 @@ export const state = {
     snakeLoopId: null,
     snakeRunning: false,
     catcherLoopId: null,
+    slimeLoopId: null,
+    chimesLoopId: null,
 };

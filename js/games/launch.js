@@ -7,6 +7,8 @@ import { startTictactoe } from './tictactoe.js';
 import { startLove2048 } from './love2048.js';
 import { startCatcher } from './catcher.js';
 import { startBubble } from './bubble.js';
+import { startSlime } from './slime.js';
+import { startChimes } from './chimes.js';
 
 export const GAMES = [
     { id: 'game', label: 'flappy heart', emoji: '🎮', start: startFlappy },
@@ -15,6 +17,8 @@ export const GAMES = [
     { id: 'love2048', label: 'love 2048', emoji: '💞', start: startLove2048 },
     { id: 'catcher', label: 'catch my hearts', emoji: '💝', start: startCatcher },
     { id: 'bubble', label: 'bubble wrap', emoji: '💭', start: startBubble },
+    { id: 'slime', label: 'squishy slime', emoji: '🍮', start: startSlime },
+    { id: 'chimes', label: 'little chimes', emoji: '🎐', start: startChimes },
 ];
 
 export function openGame(id) {

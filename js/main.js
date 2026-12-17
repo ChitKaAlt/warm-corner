@@ -28,6 +28,8 @@ import { setupTictactoe, resizeTictactoe } from './games/tictactoe.js';
 import { setupLove2048, resizeLove2048 } from './games/love2048.js';
 import { setupCatcher, resizeCatcher } from './games/catcher.js';
 import { setupBubble, resizeBubble } from './games/bubble.js';
+import { setupSlime, resizeSlime } from './games/slime.js';
+import { setupChimes, resizeChimes } from './games/chimes.js';
 import { openGame } from './games/launch.js';
 
 // 1. Initialize
@@ -57,6 +59,8 @@ setupTictactoe();
 setupLove2048();
 setupCatcher();
 setupBubble();
+setupSlime();
+setupChimes();
 
 // 2. Global listeners
 
@@ -68,6 +72,8 @@ window.addEventListener('resize', function() {
         if (state.currentScreen === 'game') resizeFlappy();
         if (state.currentScreen === 'snake') resizeSnake();
         if (state.currentScreen === 'catcher') resizeCatcher();
+        if (state.currentScreen === 'slime') resizeSlime();
+        if (state.currentScreen === 'chimes') resizeChimes();
     }, 200);
 });
 
@@ -137,6 +143,8 @@ $('itinerary-back-btn').addEventListener('click', () => showScreen('home'));
     ['btn-love2048', 'love2048'],
     ['btn-catcher', 'catcher'],
     ['btn-bubble', 'bubble'],
+    ['btn-slime', 'slime'],
+    ['btn-chimes', 'chimes'],
 ].forEach(([buttonId, gameId]) => {
     $(buttonId)?.addEventListener('click', () => openGame(gameId));
 });
@@ -158,6 +166,8 @@ setTimeout(() => {
     resizeTictactoe();
     resizeLove2048();
     resizeBubble();
+    resizeSlime();
+    resizeChimes();
 }, 50);
 
 // No service worker anymore: clear any old registration/cache so updates are
