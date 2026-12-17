@@ -36,7 +36,7 @@ function setupRoom3DToggle() {
         button.setAttribute('aria-pressed', String(on));
         button.setAttribute('aria-label', on ? 'switch the site back to 2d' : 'switch the site to 3d');
         button.title = on ? 'switches the room and rose days back to 2d' : 'turns the room and rose days into 3d';
-        label.textContent = loading ? 'waking up 3d…' : on ? 'back to 2d ♡' : 'view in 3d ♡';
+        label.textContent = on ? '3d' : '2d';
         button.disabled = loading;
     }
 

@@ -157,7 +157,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Acceptance: page opens from room/drawer; breathing works; signals copy + open IG; rain toggles; soft mode persists; both themes readable
 
 ### 2D / 3D view (site-wide)
-- 2D SVG is the default and costs nothing extra; `#room-view-toggle` under the home room flips the whole site between 2D and 3D (`view in 3d ♡` / `back to 2d ♡`)
+- 2D SVG is the default and costs nothing extra; `#room-view-toggle`, the round `2d` / `3d` button beside the dark-mode toggle, flips the whole site between 2D and 3D (shows the current view)
 - Shared preference stored in `warmcorner:room3d` via `js/lib/viewMode.js` (`is3DView`, `set3DView`, `viewmodechange` event); both the home room and the Rose Days nook follow it, including after reloads
 - Switching to 3D loads `room3d.js`, and the nook loads `nook3d.js` the next time Rose Days opens; switching back to 2D hides both canvases so both show SVG (3D modules are not fetched in 2D mode)
 - Falls back to 2D with a toast if WebGL is unavailable
