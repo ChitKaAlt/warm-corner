@@ -5,13 +5,17 @@ import { state } from '../state.js';
 import { $ } from '../utils.js';
 import { showScreen } from '../navigation.js';
 import { getStore, setStore } from '../lib/storage.js';
-import { vibrate } from '../lib/ui.js';
-import { sfxSquelch } from '../lib/sfx.js';
+import { vibrate, toast } from '../lib/ui.js';
+import { sfxSquelch, sfxChime } from '../lib/sfx.js';
 
 const N = 40;
 const FLAVORS = ['blue', 'pink', 'purple'];
-const MOLD_MAX = 0.13;
-const MOLD_DECAY = 0.03;
+const FLAVOR_NAMES = { blue: 'blue raspberry', pink: 'strawberry', purple: 'grape' };
+const MOLD_CUTE = 0.13;     // how far the mold can warp a normal blob
+const MOLD_MONSTER = 0.4;   // ...and a fully grown blob monster
+const MOLD_DECAY = 0.03;    // mold relax rate (slowed by 90% at full monster)
+const GOO_MONSTER = 0.7;    // goo level at which it officially becomes a blob monster
+const GOO_DECAY = 0.0045;   // goo slowly calms down when left alone
 
 const PALETTES = {
     blue: {
@@ -304,6 +308,8 @@ const sim = {
     time: 0,
     last: 0,
     hintDimmed: false,
+    goo: 0,
+    wasMonster: false,
     squish: 0,
     expr: 'happy',
     exprUntil: 0,
@@ -315,6 +321,13 @@ const sim = {
     lookTX: 0,
     lookTY: 0,
     lookUntil: 0,
+    bokeh: [],
+    bubbles: [],
+    ripples: [],
+    hearts: [],
+    nextIdleJiggle: 6,
+    nextHeart: 3,
+    grabSpark: 0,
 };
 
 let canvas = null;
@@ -323,6 +336,11 @@ let ctx = null;
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isDark = () => document.documentElement.dataset.theme === 'dark';
+
+// how monstrous is it right now? 0 = cute blob (goo ≤ 0.2), 1 = full blob monster (goo ≥ 0.7)
+const monsterLevel = () => clamp((sim.goo - 0.2) / (GOO_MONSTER - 0.2), 0, 1);
+const isMonster = () => sim.goo >= GOO_MONSTER;
+const moldLimit = () => MOLD_CUTE + (MOLD_MONSTER - MOLD_CUTE) * monsterLevel();
 
 function palette() {
     return PALETTES[sim.flavor][isDark() ? 'dark' : 'light'];
@@ -356,6 +374,58 @@ function nextShapeIndex() {
 function setExpr(name, duration) {
     sim.expr = name;
     sim.exprUntil = sim.time + duration;
+}
+
+function seedBackground() {
+    sim.bokeh = [];
+    for (let i = 0; i < 14; i += 1) {
+        sim.bokeh.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: 0.6 + Math.random() * 1.45,
+            speed: 0.012 + Math.random() * 0.02,
+            phase: Math.random() * Math.PI * 2,
+            tw: 0.6 + Math.random() * 0.9,
+            alpha: 0.16 + Math.random() * 0.28,
+            deep: Math.random() < 0.35,
+        });
+    }
+}
+
+function seedBubbles() {
+    sim.bubbles = [];
+    for (let i = 0; i < 5; i += 1) {
+        sim.bubbles.push({
+            homeX: (i % 2 === 0 ? -1 : 1) * (0.12 + Math.random() * 0.18),
+            ox: 0,
+            oy: -0.45 + Math.random() * 0.9,
+            r: 0.028 + Math.random() * 0.03,
+            speed: 0.03 + Math.random() * 0.035,
+            phase: Math.random() * Math.PI * 2,
+        });
+    }
+}
+
+function spawnAmbientHeart(px = null, py = null) {
+    const pal = palette();
+    const colors = ['#FFC4DE', '#FFE3A1', pal.hi, '#FFB7D5'];
+    const edge = px !== null && py !== null;
+    const x = edge ? px + (Math.random() - 0.5) * 26 : sim.cx + (Math.random() - 0.5) * sim.R * 1.1;
+    const y = edge ? py + (Math.random() - 0.5) * 26 : sim.cy - sim.R * (0.45 + Math.random() * 0.55);
+    const life = edge ? 0.7 + Math.random() * 0.4 : 2.4 + Math.random() * 1.6;
+    sim.hearts.push({
+        x,
+        y,
+        rise: edge ? 16 + Math.random() * 18 : 15 + Math.random() * 15,
+        sway: 6 + Math.random() * 10,
+        phase: Math.random() * Math.PI * 2,
+        life,
+        max: life,
+        size: edge ? 2 + Math.random() * 2 : 2.8 + Math.random() * 2.6,
+        kind: Math.random() < 0.5 ? 'heart' : Math.random() < 0.7 ? 'star' : 'dot',
+        rot: (Math.random() - 0.5) * 0.7,
+        color: colors[Math.floor(Math.random() * colors.length)],
+    });
 }
 
 function seedSparkles() {
@@ -447,11 +517,15 @@ function applyShape(index, animate, persist = true) {
     sim.startPoint = null;
     sim.pointerId = null;
     sim.bursts = [];
+    sim.ripples = [];
     sim.expr = 'happy';
     sim.exprUntil = 0;
     sim.blinkUntil = 0;
     sim.blinkAt = sim.time + 2 + Math.random() * 2;
-    sim.nextIdleExpr = sim.time + 3.5 + Math.random() * 2.5;
+    sim.nextIdleExpr = sim.time + 3.2 + Math.random() * 2.4;
+    sim.nextIdleJiggle = sim.time + 5 + Math.random() * 3;
+    sim.nextHeart = sim.time + 1.6 + Math.random() * 1.6;
+    sim.grabSpark = 0;
 
     sim.points.forEach((q) => {
         if (animate) {
@@ -467,9 +541,9 @@ function applyShape(index, animate, persist = true) {
         }
     });
     seedSparkles();
+    seedBubbles();
     if (animate) setExpr('star', 1.15);
-    const hint = $('slime-hint');
-    if (hint) hint.textContent = `${shape.name} slime ♡ · poke, squish or drag to stretch`;
+    updateHint();
     if (persist) setStore('slimeShape', safeIndex);
 }
 
@@ -490,6 +564,14 @@ function markHint() {
     if (sim.hintDimmed) return;
     sim.hintDimmed = true;
     $('slime-hint')?.classList.add('dim');
+}
+
+function updateHint() {
+    const hint = $('slime-hint');
+    if (!hint) return;
+    hint.textContent = isMonster()
+        ? 'blob monster ♡ · squish it more or fresh blob to tame it'
+        : `${SHAPES[sim.shapeIndex].name} slime ♡ · poke, squish or drag to stretch`;
 }
 
 function spawnBurst(x, y, count = 7, power = 1) {
@@ -516,10 +598,16 @@ function spawnBurst(x, y, count = 7, power = 1) {
     }
 }
 
+function addGoo(amount) {
+    sim.goo = clamp(sim.goo + amount, 0, 1);
+    setStore('slimeGoo', Number(sim.goo.toFixed(3)));
+}
+
 function registerSquish() {
     sim.squishes += 1;
     sim.total += 1;
     setStore('slimeSquishes', sim.total);
+    addGoo(0.03);
     updateCounters();
     markHint();
 }
@@ -543,13 +631,14 @@ function smoothMold(passes = 2) {
     pts.forEach((q) => { meanX += q.mx; meanY += q.my; });
     meanX /= n;
     meanY /= n;
+    const limit = moldLimit();
     pts.forEach((q) => {
         q.mx -= meanX;
         q.my -= meanY;
         const mag = Math.hypot(q.mx, q.my);
-        if (mag > MOLD_MAX) {
-            q.mx = (q.mx / mag) * MOLD_MAX;
-            q.my = (q.my / mag) * MOLD_MAX;
+        if (mag > limit) {
+            q.mx = (q.mx / mag) * limit;
+            q.my = (q.my / mag) * limit;
         }
     });
 }
@@ -557,7 +646,7 @@ function smoothMold(passes = 2) {
 function moldPose(strength) {
     const pts = sim.points;
     const R = sim.R;
-    const k = strength * (reducedMotion() ? 0.6 : 1);
+    const k = strength * (1 + 0.4 * monsterLevel()) * (reducedMotion() ? 0.6 : 1);
     pts.forEach((q) => {
         const curX = (q.x - sim.cx) / R;
         const curY = (q.y - sim.cy) / R;
@@ -574,6 +663,7 @@ function pokeSlime(px, py) {
     const reduce = reducedMotion();
     const sigma = R * 0.5;
     const power = reduce ? 130 : 250;
+    const dent = 0.045 * (1 + 0.7 * monsterLevel());
     for (const q of sim.points) {
         const ddx = q.x - px;
         const ddy = q.y - py;
@@ -586,10 +676,12 @@ function pokeSlime(px, py) {
         q.vx += (towardX / len) * power * w;
         q.vy += (towardY / len) * power * w;
         // leave a tiny dent in the mold
-        q.mx += (towardX / len) * 0.045 * w;
-        q.my += (towardY / len) * 0.045 * w;
+        q.mx += (towardX / len) * dent * w;
+        q.my += (towardY / len) * dent * w;
     }
     smoothMold(1);
+    sim.ripples.push({ x: px, y: py, r: R * 0.06, grow: R * 1.15, life: 0.55, max: 0.55, width: Math.max(2, R * 0.034) });
+    sim.ripples.push({ x: px, y: py, r: R * 0.04, grow: R * 0.8, life: 0.7, max: 0.7, width: Math.max(1.6, R * 0.024) });
     spawnBurst(px, py, 5, 0.7);
     return true;
 }
@@ -608,6 +700,7 @@ function startStretch(px, py) {
     });
     sim.pressing = false;
     sim.grab = { x: px, y: py, points: grabbable };
+    sim.grabSpark = 0.05;
 }
 
 function updateSlime(dt) {
@@ -624,7 +717,8 @@ function updateSlime(dt) {
     const sub = 2;
     const h = dt / sub;
     const grab = sim.grab;
-    const moldDecay = Math.exp(-MOLD_DECAY * dt);
+    const monsterRate = monsterLevel();
+    const moldDecay = Math.exp(-(MOLD_DECAY * (1 - 0.9 * monsterRate)) * dt);
 
     for (let s = 0; s < sub; s += 1) {
         for (let i = 0; i < n; i += 1) {
@@ -665,10 +759,24 @@ function updateSlime(dt) {
         }
     }
 
-    // slowly forget the old mold so the blob always finds its way home
+    // slowly forget the old mold so the blob always finds its way home (monsters cling on longer)
     for (let i = 0; i < n; i += 1) {
         pts[i].mx *= moldDecay;
         pts[i].my *= moldDecay;
+    }
+
+    // goo slowly calms down; crossing the threshold flips the blob-monster reveal
+    if (sim.goo > 0) sim.goo = Math.max(0, sim.goo - GOO_DECAY * dt);
+    const monsterNow = isMonster();
+    if (monsterNow !== sim.wasMonster) {
+        sim.wasMonster = monsterNow;
+        updateHint();
+        if (monsterNow) {
+            sfxSquelch(1.05);
+            vibrate([8, 24, 12]);
+            spawnBurst(sim.cx, sim.cy - sim.R * 0.2, 10, 1.05);
+            setStore('slimeGoo', Number(sim.goo.toFixed(3)));
+        }
     }
 
     // sparkle bursts
@@ -680,6 +788,53 @@ function updateSlime(dt) {
         b.vx *= Math.exp(-1.5 * dt);
         b.x += b.vx * dt;
         b.y += b.vy * dt;
+    }
+
+    // soft touch ripples (pokes)
+    for (let i = sim.ripples.length - 1; i >= 0; i -= 1) {
+        sim.ripples[i].life -= dt;
+        if (sim.ripples[i].life <= 0) sim.ripples.splice(i, 1);
+    }
+
+    // floating hearts & stars drifting up from the blob
+    for (let i = sim.hearts.length - 1; i >= 0; i -= 1) {
+        const ht = sim.hearts[i];
+        ht.life -= dt;
+        if (ht.life <= 0) { sim.hearts.splice(i, 1); continue; }
+        ht.y -= ht.rise * dt * (reduce ? 0.55 : 1);
+        ht.x += Math.sin(sim.time * 1.3 + ht.phase) * ht.sway * dt;
+    }
+    if (sim.time > sim.nextHeart) {
+        if (sim.hearts.length < 12) spawnAmbientHeart();
+        sim.nextHeart = sim.time + (reduce ? 7 : 2.9) + Math.random() * (reduce ? 3 : 2.6);
+    }
+
+    // sparkle trail at the fingertips while stretching
+    if (grab && !reduce) {
+        sim.grabSpark -= dt;
+        if (sim.grabSpark <= 0) {
+            sim.grabSpark = 0.13 + Math.random() * 0.09;
+            spawnAmbientHeart(grab.x, grab.y);
+        }
+    } else {
+        sim.grabSpark = 0.05;
+    }
+
+    // now and then the blob does a tiny contented jelly jiggle all by itself
+    if (sim.time > sim.nextIdleJiggle) {
+        sim.nextIdleJiggle = sim.time + 5 + Math.random() * 3.5;
+        if (!sim.down && !reduce) {
+            const wave = 2 + Math.floor(Math.random() * 2);
+            const phase = Math.random() * Math.PI * 2;
+            const amp = R * 1.25;
+            for (let i = 0; i < n; i += 1) {
+                const q = pts[i];
+                const s = Math.sin((i / n) * Math.PI * 2 * wave + phase);
+                q.vx += q.nx * s * amp;
+                q.vy += q.ny * s * amp;
+            }
+            if (Math.random() < 0.7) spawnAmbientHeart();
+        }
     }
 
     // how squished is it right now? (drives the face + wobble expression)
@@ -711,7 +866,7 @@ function updateSlime(dt) {
     } else if (sim.time < sim.blinkUntil) {
         sim.expr = 'blink';
     } else if (sim.time > sim.nextIdleExpr) {
-        const pool = ['cheer', 'wink', 'tongue', 'cheer', 'star'];
+        const pool = ['cheer', 'wink', 'tongue', 'cozy', 'cheer', 'star', 'cozy'];
         sim.expr = pool[Math.floor(Math.random() * pool.length)];
         sim.exprUntil = sim.time + 0.9 + Math.random() * 0.5;
         sim.nextIdleExpr = sim.time + 4.5 + Math.random() * 4.5;
@@ -819,8 +974,8 @@ function drawFace(c, x, y, R, pal, expr, lookX, lookY) {
     if (expr === 'squish') {
         drawChevron(leftX, eyeY, 1, R * 0.07);
         drawChevron(rightX, eyeY, -1, R * 0.07);
-    } else if (expr === 'stretch' || expr === 'cheer') {
-        const s = expr === 'stretch' ? R * 0.082 : R * 0.075;
+    } else if (expr === 'stretch' || expr === 'cheer' || expr === 'cozy') {
+        const s = expr === 'stretch' ? R * 0.082 : expr === 'cozy' ? R * 0.07 : R * 0.075;
         drawArcEye(leftX, eyeY, s);
         drawArcEye(rightX, eyeY, s);
     } else if (expr === 'star') {
@@ -850,6 +1005,22 @@ function drawFace(c, x, y, R, pal, expr, lookX, lookY) {
     c.ellipse(x - R * 0.35, y + R * 0.09, R * 0.105, R * 0.058, 0, 0, Math.PI * 2);
     c.ellipse(x + R * 0.35, y + R * 0.09, R * 0.105, R * 0.058, 0, 0, Math.PI * 2);
     c.fill();
+    // tiny glossy blush streaks
+    c.save();
+    c.strokeStyle = 'rgba(255,255,255,0.6)';
+    c.lineWidth = Math.max(1.1, R * 0.014);
+    c.lineCap = 'round';
+    [-1, 1].forEach((side) => {
+        const bx = x + side * R * 0.35;
+        const by = y + R * 0.09;
+        [-0.04, 0.04].forEach((off) => {
+            c.beginPath();
+            c.moveTo(bx + R * (off - 0.016), by + R * 0.02);
+            c.lineTo(bx + R * (off + 0.016), by - R * 0.02);
+            c.stroke();
+        });
+    });
+    c.restore();
 
     // mouth
     const mouthY = y + R * 0.055;
@@ -870,6 +1041,7 @@ function drawFace(c, x, y, R, pal, expr, lookX, lookY) {
     };
 
     c.lineWidth = Math.max(2, R * 0.03);
+    c.strokeStyle = pal.face;
     if (expr === 'squish' || expr === 'surprised') {
         c.beginPath();
         c.arc(x, y + R * 0.12, R * 0.068, 0, Math.PI * 2);
@@ -898,6 +1070,94 @@ function drawFace(c, x, y, R, pal, expr, lookX, lookY) {
     c.restore();
 }
 
+function drawBackdrop(pal) {
+    const w = sim.width;
+    const h = sim.height;
+    const R = sim.R;
+    const t = sim.time;
+    const reduce = reducedMotion();
+
+    // dreamy slow-drifting colour clouds
+    ctx.save();
+    const cloudA = ctx.createRadialGradient(
+        sim.cx + Math.sin(t * 0.17) * w * 0.22,
+        sim.cy - R * 1.35 + Math.cos(t * 0.14) * R * 0.3,
+        0,
+        sim.cx + Math.sin(t * 0.17) * w * 0.22,
+        sim.cy - R * 1.35 + Math.cos(t * 0.14) * R * 0.3,
+        Math.max(w, h) * 0.55,
+    );
+    cloudA.addColorStop(0, pal.mid);
+    cloudA.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.globalAlpha = isDark() ? 0.2 : 0.22;
+    ctx.fillStyle = cloudA;
+    ctx.fillRect(0, 0, w, h);
+    const cloudB = ctx.createRadialGradient(
+        sim.cx - w * 0.32 + Math.cos(t * 0.19) * w * 0.1,
+        sim.cy + h * 0.34 + Math.sin(t * 0.16) * h * 0.05,
+        0,
+        sim.cx - w * 0.32 + Math.cos(t * 0.19) * w * 0.1,
+        sim.cy + h * 0.34 + Math.sin(t * 0.16) * h * 0.05,
+        Math.max(w, h) * 0.46,
+    );
+    cloudB.addColorStop(0, isDark() ? '#FF9EC4' : '#FFD7EA');
+    cloudB.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.globalAlpha = isDark() ? 0.13 : 0.3;
+    ctx.fillStyle = cloudB;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+
+    // twinkling bokeh dust drifting gently upward
+    ctx.save();
+    for (const b of sim.bokeh) {
+        const drift = reduce ? 0 : t * b.speed;
+        const yWrap = ((b.y - drift) % 1 + 1) % 1;
+        const px = b.x * w + Math.sin(t * 0.22 + b.phase) * 10;
+        const py = yWrap * h;
+        const tw = 0.55 + 0.45 * Math.sin(t * b.tw + b.phase);
+        ctx.globalAlpha = clamp(b.alpha * (0.35 + 0.65 * tw), 0, 1);
+        ctx.fillStyle = b.deep
+            ? (isDark() ? '#FFD3EA' : '#F3A9CE')
+            : (isDark() ? pal.mid : '#9CCBF0');
+        ctx.beginPath();
+        ctx.arc(px, py, b.r * (0.85 + 0.25 * tw), 0, Math.PI * 2);
+        ctx.fill();
+    }
+    ctx.restore();
+
+    // a few slow, soapy bubbles floating around the blob
+    ctx.save();
+    for (const b of sim.bubbles) {
+        const bob = reduce ? 0 : 1;
+        const bx = sim.cx + (b.homeX * 3.3 + 0.1 * Math.sin(t * 0.55 + b.phase) * bob) * R;
+        const by = sim.cy + (b.oy * 2.05 + 0.16 * Math.sin(t * 0.42 + b.phase * 1.7) * bob) * R;
+        const rr = b.r * R * 2.5;
+        ctx.globalAlpha = 0.55;
+        ctx.fillStyle = pal.hi;
+        ctx.beginPath();
+        ctx.arc(bx, by, rr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.42;
+        ctx.strokeStyle = pal.edge;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.arc(bx, by, rr, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = 0.8;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = Math.max(1.3, rr * 0.17);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(bx, by, rr * 0.62, Math.PI * 1.08, Math.PI * 1.42);
+        ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(bx + rr * 0.36, by + rr * 0.34, rr * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    ctx.restore();
+}
+
 function drawSlime() {
     if (!ctx) return;
     const w = sim.width;
@@ -914,6 +1174,7 @@ function drawSlime() {
     bg.addColorStop(1, pal.bgBottom);
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
+    drawBackdrop(pal);
     const glow = ctx.createRadialGradient(sim.cx, sim.cy, R * 0.2, sim.cx, sim.cy, R * 2.3);
     glow.addColorStop(0, pal.mid);
     glow.addColorStop(1, 'rgba(255,255,255,0)');
@@ -1015,7 +1276,21 @@ function drawSlime() {
     }
     ctx.globalAlpha = 1;
 
-    // big glossy highlight
+    // soft ripples spreading from each poke
+    for (const rp of sim.ripples) {
+        const k = clamp(rp.life / rp.max, 0, 1);
+        const rr = rp.r + rp.grow * (1 - (1 - k) * (1 - k));
+        ctx.save();
+        ctx.globalAlpha = k * 0.55;
+        ctx.strokeStyle = pal.gloss;
+        ctx.lineWidth = rp.width * (0.35 + 0.65 * k);
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rr, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    // big glossy highlight + a tiny breathing twinkle
     ctx.save();
     ctx.fillStyle = pal.gloss;
     ctx.beginPath();
@@ -1024,6 +1299,11 @@ function drawSlime() {
     ctx.fillStyle = pal.glossSoft;
     ctx.beginPath();
     ctx.arc(mx - R * 0.08, my - R * 0.56, R * 0.052, 0, Math.PI * 2);
+    ctx.fill();
+    const twinkle = 0.65 + 0.35 * Math.sin(sim.time * 2.1);
+    ctx.globalAlpha = 0.9 * twinkle;
+    ctx.fillStyle = pal.gloss;
+    starPath(ctx, mx - R * 0.55, my - R * 0.32, R * 0.078 * (0.78 + 0.22 * twinkle));
     ctx.fill();
     ctx.restore();
 
@@ -1050,6 +1330,23 @@ function drawSlime() {
 
     // face
     drawFace(ctx, mx + sim.faceNx * R, my + sim.faceNy * R, R, pal, sim.expr, sim.lookX, sim.lookY);
+
+    // soft floating hearts & stars
+    for (const ht of sim.hearts) {
+        const k = clamp(ht.life / ht.max, 0, 1);
+        const born = 1 - k;
+        const a = Math.min(1, born * 5) * Math.min(1, k * 2.2);
+        ctx.save();
+        ctx.globalAlpha = a * 0.92;
+        ctx.translate(ht.x, ht.y);
+        ctx.rotate(ht.rot + Math.sin(sim.time * 1.2 + ht.phase) * 0.28);
+        ctx.fillStyle = ht.color;
+        const sz = ht.size * (0.55 + 0.45 * Math.min(1, born * 4));
+        if (ht.kind === 'heart') heartPath(ctx, 0, 0, sz * 2);
+        else if (ht.kind === 'star') { starPath(ctx, 0, 0, sz * 1.25); ctx.fill(); }
+        else { ctx.beginPath(); ctx.arc(0, 0, sz * 0.7, 0, Math.PI * 2); ctx.fill(); }
+        ctx.restore();
+    }
 
     // sparkle bursts
     for (const b of sim.bursts) {
@@ -1128,6 +1425,13 @@ export function startSlime() {
     sim.lookTX = 0;
     sim.lookTY = 0;
     sim.lookUntil = 0;
+    sim.goo = clamp(Number(getStore('slimeGoo', 0)) || 0, 0, 1);
+    sim.wasMonster = isMonster();
+    sim.hearts = [];
+    sim.ripples = [];
+    sim.bursts = [];
+    sim.grabSpark = 0;
+    seedBackground();
     const saved = getStore('slimeFlavor', 'blue');
     sim.flavor = FLAVORS.includes(saved) ? saved : 'blue';
     const savedShape = Number(getStore('slimeShape', 0));
@@ -1149,6 +1453,7 @@ export function stopSlime() {
     sim.grab = null;
     sim.press = null;
     sim.startPoint = null;
+    if (sim.goo > 0) setStore('slimeGoo', Number(sim.goo.toFixed(3)));
     if (state.slimeLoopId) {
         cancelAnimationFrame(state.slimeLoopId);
         state.slimeLoopId = null;
@@ -1172,17 +1477,25 @@ function setFlavor(flavor, silent = false) {
     if (!silent) {
         vibrate(6);
         sfxSquelch(0.75);
+        sfxChime(988, { gain: 0.035, dur: 0.9, when: 0.08 });
     }
 }
 
 function freshBlob() {
     const next = nextShapeIndex();
+    // a fresh blob is a clean, cute blob again: the goo (and any monster features) reset
+    sim.goo = 0;
+    sim.wasMonster = false;
+    setStore('slimeGoo', 0);
     applyShape(next, true, true);
     sim.hintDimmed = false;
     $('slime-hint')?.classList.remove('dim');
     spawnBurst(sim.cx, sim.cy - sim.R * 0.25, 12, 1.1);
+    for (let i = 0; i < 3; i += 1) spawnAmbientHeart();
+    toast(`fresh ${SHAPES[next].name} ♡`);
     vibrate([6, 22, 10]);
     sfxSquelch(0.85);
+    sfxChime(1318, { gain: 0.04, dur: 1.1, when: 0.06 });
 }
 
 export function setupSlime() {
@@ -1248,12 +1561,14 @@ export function setupSlime() {
         sim.pointerId = null;
         if (wasStretch) {
             moldPose(0.34);
+            addGoo(0.075);
             sfxSquelch(0.7);
             vibrate([4, 16, 6]);
             spawnBurst(sim.cx, sim.cy - sim.R * 0.4, 8, 0.9);
         } else {
             setExpr('surprised', 0.32);
             moldPose(0.16);
+            addGoo(0.03);
         }
     };
     canvas.addEventListener('pointerup', release);

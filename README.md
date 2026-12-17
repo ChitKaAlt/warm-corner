@@ -49,7 +49,7 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
         ├── love2048.js   # love 2048
         ├── catcher.js    # catch my hearts (45s canvas round)
         ├── bubble.js     # bubble wrap sheets (63 layouts incl. detailed 10-wide shapes, colored bubbles, pop sound + haptics)
-        ├── slime.js      # squishy slime soft-body blob (30 rest shapes, mold memory, 9 expressions, 3 flavours)
+        ├── slime.js      # squishy slime soft-body blob (30 shapes, mold memory, blob-monster goo meter, expressions, 3 flavours, cozy bubbles/bokeh/hearts/ripples backdrop)
         ├── chimes.js     # little chimes pastel glass wind chimes (5-note pentatonic)
         └── launch.js     # game list + openGame(id)
 ```
@@ -70,7 +70,7 @@ Each exports `setupX()`, `startX()`, `stopX()`, `resizeX()`. Setup binds events 
 
 `js/games/launch.js` lists every game (`GAMES`) and exports `openGame(id)`, which switches screen and starts the game. Home cards and the room TV sheet both go through it.
 
-Best scores / tallies: `localStorage` keys `flappyBest`, `snakeBest`, `warmcorner:tttTally`, `warmcorner:love2048Best`, `warmcorner:catcherBest`, `warmcorner:bubbleTotal`, `warmcorner:slimeSquishes`, `warmcorner:slimeFlavor`, `warmcorner:slimeShape`, `warmcorner:chimeNotes` (new games use `getStore`/`setStore` from `js/lib/storage.js`). `js/lib/sfx.js` has tiny WebAudio helpers (`sfxTone`, `sfxNotes`, `sfxPop`, `sfxPrize`, `sfxChime`, `sfxSquelch`); sound is on by default and the speaker toggle (`warmcorner:soundOn`) mutes everything. `vibrate(pattern)` in `js/lib/ui.js` is the single haptics helper (wraps `navigator.vibrate`, accepts a duration or pattern, no-ops on iOS).
+Best scores / tallies: `localStorage` keys `flappyBest`, `snakeBest`, `warmcorner:tttTally`, `warmcorner:love2048Best`, `warmcorner:catcherBest`, `warmcorner:bubbleTotal`, `warmcorner:slimeSquishes`, `warmcorner:slimeFlavor`, `warmcorner:slimeShape`, `warmcorner:slimeGoo`, `warmcorner:chimeNotes` (new games use `getStore`/`setStore` from `js/lib/storage.js`). `js/lib/sfx.js` has tiny WebAudio helpers (`sfxTone`, `sfxNotes`, `sfxPop`, `sfxPrize`, `sfxChime`, `sfxSquelch`); sound is on by default and the speaker toggle (`warmcorner:soundOn`) mutes everything. `vibrate(pattern)` in `js/lib/ui.js` is the single haptics helper (wraps `navigator.vibrate`, accepts a duration or pattern, no-ops on iOS).
 
 ## Palette
 
