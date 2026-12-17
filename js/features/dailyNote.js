@@ -1,6 +1,6 @@
 import { $ } from '../utils.js';
 import { dailyNotes, weatherLines } from '../data/content.js';
-import { istParts, openSheet, el } from '../lib/ui.js';
+import { istParts, openSheet, el, vibrate } from '../lib/ui.js';
 
 function todayIndex(length) {
     const { date } = istParts();
@@ -23,6 +23,7 @@ export function setupDailyNote() {
     if (preview) preview.textContent = note;
 
     $('btn-daily-note')?.addEventListener('click', () => {
+        vibrate(8);
         const paper = el('div', 'paper-note');
         paper.appendChild(el('p', 'hand-note', note));
         paper.appendChild(el('p', 'window-weather', weatherForToday()));

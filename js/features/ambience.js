@@ -51,7 +51,7 @@ function chime() {
 function initSoundToggle() {
     const button = $('sound-toggle');
     if (!button) return;
-    let on = getStore('soundOn', false);
+    let on = getStore('soundOn', true);
 
     const sync = () => {
         button.textContent = on ? '🔊' : '🔇';
@@ -64,6 +64,7 @@ function initSoundToggle() {
         on = !on;
         setStore('soundOn', on);
         sync();
+        vibrate(on ? [6, 28, 8] : 5);
         if (on) chime();
     });
 }

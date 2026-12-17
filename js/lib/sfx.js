@@ -1,0 +1,114 @@
+// Tiny shared sound effects for the mini games. Silent when the sound toggle is off.
+import { getStore } from './storage.js';
+
+let ctx = null;
+let noiseBuffer = null;
+
+function audio() {
+    if (!getStore('soundOn', true)) return null;
+    try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!ctx) ctx = new Ctx();
+        if (ctx.state === 'suspended') ctx.resume();
+        return ctx;
+    } catch {
+        return null;
+    }
+}
+
+function noise(ac) {
+    if (noiseBuffer && noiseBuffer.sampleRate === ac.sampleRate) return noiseBuffer;
+    const length = Math.floor(ac.sampleRate * 0.25);
+    const buffer = ac.createBuffer(1, length, ac.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i += 1) data[i] = Math.random() * 2 - 1;
+    noiseBuffer = buffer;
+    return buffer;
+}
+
+export function sfxTone(freq, { dur = 0.14, type = 'sine', gain = 0.06, when = 0, slideTo = null } = {}) {
+    const ac = audio();
+    if (!ac) return;
+    try {
+        const t0 = ac.currentTime + Math.max(0, when);
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(gain, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(g).connect(ac.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.04);
+    } catch {
+        // sound is a nice-to-have
+    }
+}
+
+export function sfxNotes(freqs, opts = {}) {
+    const gap = opts.gap ?? 0.08;
+    freqs.forEach((freq, index) => sfxTone(freq, { ...opts, when: (opts.when || 0) + index * gap }));
+}
+
+// A satisfying bubble-wrap pop: tiny snap + hollow pitch-dropping "pock" + soft thump.
+// Pitch is jittered per pop so rapid popping sounds natural instead of like one beep.
+export function sfxPop(strength = 1) {
+    const ac = audio();
+    if (!ac) return;
+    try {
+        const t0 = ac.currentTime + 0.001;
+        const pitch = 0.86 + Math.random() * 0.34;
+        const level = Math.min(1.2, Math.max(0.6, strength));
+
+        // 1. snap — a very short band-passed noise click
+        const snap = ac.createBufferSource();
+        snap.buffer = noise(ac);
+        const snapFilter = ac.createBiquadFilter();
+        snapFilter.type = 'bandpass';
+        snapFilter.frequency.setValueAtTime(2500 * pitch, t0);
+        snapFilter.Q.setValueAtTime(1.1, t0);
+        const snapGain = ac.createGain();
+        snapGain.gain.setValueAtTime(0.0001, t0);
+        snapGain.gain.exponentialRampToValueAtTime(0.12 * level, t0 + 0.004);
+        snapGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.034);
+        snap.connect(snapFilter).connect(snapGain).connect(ac.destination);
+        snap.start(t0, Math.random() * 0.12, 0.06);
+
+        // 2. hollow body — fast downward chirp, the actual "pop"
+        const body = ac.createOscillator();
+        body.type = 'sine';
+        body.frequency.setValueAtTime(940 * pitch, t0);
+        body.frequency.exponentialRampToValueAtTime(235 * pitch, t0 + 0.075);
+        const bodyGain = ac.createGain();
+        bodyGain.gain.setValueAtTime(0.0001, t0);
+        bodyGain.gain.exponentialRampToValueAtTime(0.16 * level, t0 + 0.006);
+        bodyGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.085);
+        body.connect(bodyGain).connect(ac.destination);
+        body.start(t0);
+        body.stop(t0 + 0.1);
+
+        // 3. soft low thump for weight
+        const thump = ac.createOscillator();
+        thump.type = 'triangle';
+        thump.frequency.setValueAtTime(205 * pitch, t0);
+        thump.frequency.exponentialRampToValueAtTime(92 * pitch, t0 + 0.05);
+        const thumpGain = ac.createGain();
+        thumpGain.gain.setValueAtTime(0.0001, t0);
+        thumpGain.gain.exponentialRampToValueAtTime(0.08 * level, t0 + 0.008);
+        thumpGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.06);
+        thump.connect(thumpGain).connect(ac.destination);
+        thump.start(t0);
+        thump.stop(t0 + 0.08);
+    } catch {
+        // sound is a nice-to-have
+    }
+}
+
+// Little sparkle when a secret note pops out of a bubble.
+export function sfxPrize() {
+    sfxTone(1318, { dur: 0.14, gain: 0.04, when: 0.07 });
+    sfxTone(1760, { dur: 0.2, gain: 0.035, when: 0.14 });
+}

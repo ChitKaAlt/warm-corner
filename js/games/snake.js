@@ -1,5 +1,6 @@
 import { state } from '../state.js';
 import { $ } from '../utils.js';
+import { vibrate } from '../lib/ui.js';
 import { showScreen } from '../navigation.js';
 
 let snakeCanvas, sctx;
@@ -144,7 +145,7 @@ function moveSnake() {
             }, 1200);
         }
         
-        if (navigator.vibrate) navigator.vibrate(8);
+        vibrate(8);
         spawnSnakeFood();
         
         if (!snake.food) {
@@ -173,7 +174,7 @@ function snakeGameOver(emoji, title, sub) {
     $('snake-retry-btn').dataset.action = 'retry';
     $('snake-overlay').classList.add('active');
     
-    if (navigator.vibrate) navigator.vibrate(20);
+    vibrate([16, 36, 18]);
     const hint = document.querySelector('#screen-snake .game-tap-hint');
     if (hint) hint.textContent = 'tap to start ♡';
 }
@@ -341,7 +342,7 @@ export function setupSnake() {
                 snake.started = true;
                 const hint = document.querySelector('#screen-snake .game-tap-hint');
                 if (hint) { hint.textContent = '♡ go! ♡'; hint.style.opacity = '0.6'; }
-                if (navigator.vibrate) navigator.vibrate(6);
+                vibrate(6);
             }
         }
     }

@@ -35,7 +35,7 @@ function render() {
     }
     const play = el('button', 'song-play', '▶');
     play.setAttribute('aria-label', 'play song');
-    play.addEventListener('click', () => playSong(song));
+    play.addEventListener('click', () => { vibrate(8); playSong(song); });
     thumb.appendChild(play);
 
     const info = el('div', 'song-info');
@@ -53,7 +53,7 @@ export async function loadSongs() {
 }
 
 export function setupMusic() {
-    $('btn-music')?.addEventListener('click', () => { render(); showScreen('music'); });
+    $('btn-music')?.addEventListener('click', () => { vibrate(8); render(); showScreen('music'); });
     $('music-back-btn')?.addEventListener('click', () => showScreen('home'));
 
     $('song-shuffle')?.addEventListener('click', () => {

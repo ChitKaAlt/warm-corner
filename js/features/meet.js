@@ -92,6 +92,7 @@ function renderMeet() {
 }
 
 function openMeet() {
+    vibrate(8);
     showScreen('meet');
     renderMeet();
 }

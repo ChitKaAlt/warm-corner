@@ -2,22 +2,24 @@ import { $ } from '../utils.js';
 import { el, openSheet, toast, vibrate } from '../lib/ui.js';
 import { is3DView, set3DView } from '../lib/viewMode.js';
 import { nextReminder } from './reminder.js';
+import { GAMES, openGame } from '../games/launch.js';
 
 function openGames() {
     const wrap = el('div', 'room-choice');
     wrap.appendChild(el('p', 'hand-note', 'pick your distraction ♡'));
 
-    const row = el('div', 'room-choice-row');
-    [['flappy heart', 'btn-game', '🎮'], ['love snake', 'btn-snake', '🐍']].forEach(([label, id, emoji]) => {
-        const button = el('button', 'btn btn-soft btn-small', `${emoji} ${label}`);
+    const grid = el('div', 'room-choice-grid');
+    GAMES.forEach((game) => {
+        const button = el('button', 'btn btn-soft btn-small room-game-btn', `<span class="room-game-emoji">${game.emoji}</span><span>${game.label}</span>`);
+        button.type = 'button';
         button.addEventListener('click', () => {
             document.querySelector('.sheet-close')?.click();
-            $(id)?.click();
+            openGame(game.id);
         });
-        row.appendChild(button);
+        grid.appendChild(button);
     });
 
-    wrap.appendChild(row);
+    wrap.appendChild(grid);
     openSheet({ title: 'a little distraction', node: wrap });
 }
 

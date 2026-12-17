@@ -90,8 +90,12 @@ export function toast(message) {
     }, 2400);
 }
 
-export function vibrate(ms = 8) {
-    if (navigator.vibrate) navigator.vibrate(ms);
+export function vibrate(pattern = 8) {
+    try {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+    } catch {
+        // haptics are a nice-to-have
+    }
 }
 
 export function youtubeId(value = '') {

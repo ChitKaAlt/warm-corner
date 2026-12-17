@@ -1,5 +1,6 @@
 import { state } from '../state.js';
 import { $ } from '../utils.js';
+import { vibrate } from '../lib/ui.js';
 
 export function setupItinerary() {
     const dealCheck = $('deal-check');
@@ -15,6 +16,6 @@ export function setupItinerary() {
         dealBox.classList.add('checked');
         dealDone.style.display = 'block';
         
-        if (navigator.vibrate) navigator.vibrate(10);
+        vibrate(10);
     });
 }

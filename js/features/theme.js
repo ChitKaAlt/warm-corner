@@ -1,4 +1,5 @@
 import { $ } from '../utils.js';
+import { vibrate } from '../lib/ui.js';
 
 const KEY = 'theme';
 const root = document.documentElement;
@@ -33,6 +34,7 @@ export function setupTheme() {
     apply(saved);
 
     $('theme-toggle')?.addEventListener('click', () => {
+        vibrate(6);
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         try {
             localStorage.setItem('warmcorner:theme', next);

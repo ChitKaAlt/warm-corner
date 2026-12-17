@@ -1,4 +1,5 @@
 import { $, initPolyfills } from './utils.js';
+import { vibrate } from './lib/ui.js';
 import { state } from './state.js';
 import { showScreen } from './navigation.js';
 import { setupHome } from './features/home.js';
@@ -21,8 +22,13 @@ import { setupOwner } from './features/owner.js';
 import { setupAtmosphere } from './features/ambience.js';
 import { setupItinerary } from './features/itinerary.js';
 import { startHugHearts, stopHugHearts } from './features/hug.js';
-import { setupFlappy, startFlappy, resizeFlappy } from './games/flappy.js';
-import { setupSnake, startSnake, resizeSnake } from './games/snake.js';
+import { setupFlappy, resizeFlappy } from './games/flappy.js';
+import { setupSnake, resizeSnake } from './games/snake.js';
+import { setupTictactoe, resizeTictactoe } from './games/tictactoe.js';
+import { setupLove2048, resizeLove2048 } from './games/love2048.js';
+import { setupCatcher, resizeCatcher } from './games/catcher.js';
+import { setupBubble, resizeBubble } from './games/bubble.js';
+import { openGame } from './games/launch.js';
 
 // 1. Initialize
 initPolyfills();
@@ -47,6 +53,10 @@ setupAtmosphere();
 setupItinerary();
 setupFlappy();
 setupSnake();
+setupTictactoe();
+setupLove2048();
+setupCatcher();
+setupBubble();
 
 // 2. Global listeners
 
@@ -57,6 +67,7 @@ window.addEventListener('resize', function() {
     resizeTimeout = setTimeout(() => {
         if (state.currentScreen === 'game') resizeFlappy();
         if (state.currentScreen === 'snake') resizeSnake();
+        if (state.currentScreen === 'catcher') resizeCatcher();
     }, 200);
 });
 
@@ -83,6 +94,11 @@ document.addEventListener('click', function(e) {
     setTimeout(() => heart.remove(), 1000);
 });
 
+// gentle tick on every back button
+document.addEventListener('click', function(e) {
+    if (e.target.closest && e.target.closest('.back-btn')) vibrate(5);
+});
+
 // Keyboard support for the deal checkbox
 $('deal-check').addEventListener('keydown', function(e) {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -96,7 +112,7 @@ $('deal-check').addEventListener('keydown', function(e) {
 // Home
 $('btn-open-itinerary').addEventListener('click', () => {
     showScreen('itinerary');
-    if (navigator.vibrate) navigator.vibrate(8);
+    vibrate(8);
 });
 
 // Virtual hug
@@ -105,7 +121,7 @@ $('btn-hug').addEventListener('click', () => {
     $('hug-message').innerHTML = 'okay you can leave the hug now<br />: )';
     $('hug-ok-btn').textContent = 'okay okay ♡';
     startHugHearts();
-    if (navigator.vibrate) navigator.vibrate(12);
+    vibrate(12);
 });
 $('hug-back-btn').addEventListener('click', () => { stopHugHearts(); showScreen('home'); });
 $('hug-ok-btn').addEventListener('click', () => { stopHugHearts(); showScreen('home'); });
@@ -114,18 +130,20 @@ $('hug-ok-btn').addEventListener('click', () => { stopHugHearts(); showScreen('h
 $('itinerary-back-btn').addEventListener('click', () => showScreen('home'));
 
 // Games
-$('btn-game').addEventListener('click', () => {
-    showScreen('game');
-    setTimeout(startFlappy, 100);
-});
-$('btn-snake').addEventListener('click', () => {
-    showScreen('snake');
-    setTimeout(startSnake, 100);
+[
+    ['btn-game', 'game'],
+    ['btn-snake', 'snake'],
+    ['btn-tictactoe', 'tictactoe'],
+    ['btn-love2048', 'love2048'],
+    ['btn-catcher', 'catcher'],
+    ['btn-bubble', 'bubble'],
+].forEach(([buttonId, gameId]) => {
+    $(buttonId)?.addEventListener('click', () => openGame(gameId));
 });
 
 // Quiet room
-$('btn-quiet').addEventListener('click', () => showScreen('quiet'));
-$('quiet-ok-btn').addEventListener('click', () => showScreen('home'));
+$('btn-quiet').addEventListener('click', () => { vibrate(8); showScreen('quiet'); });
+$('quiet-ok-btn').addEventListener('click', () => { vibrate(6); showScreen('home'); });
 $('quiet-back-btn').addEventListener('click', () => showScreen('home'));
 
 // 4. Start the app
@@ -136,6 +154,10 @@ console.log('♡ warm corner — made with love for Khushi');
 setTimeout(() => {
     resizeFlappy();
     resizeSnake();
+    resizeCatcher();
+    resizeTictactoe();
+    resizeLove2048();
+    resizeBubble();
 }, 50);
 
 // No service worker anymore: clear any old registration/cache so updates are

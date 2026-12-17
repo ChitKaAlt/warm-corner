@@ -222,6 +222,22 @@
                         <span class="emoji-big">🐍</span>
                         <span class="label-text">love snake</span>
                     </button>
+                    <button class="btn home-card" id="btn-tictactoe">
+                        <span class="emoji-big">💋</span>
+                        <span class="label-text">hugs &amp; kisses</span>
+                    </button>
+                    <button class="btn home-card" id="btn-love2048">
+                        <span class="emoji-big">💞</span>
+                        <span class="label-text">love 2048</span>
+                    </button>
+                    <button class="btn home-card" id="btn-catcher">
+                        <span class="emoji-big">💝</span>
+                        <span class="label-text">catch my hearts</span>
+                    </button>
+                    <button class="btn home-card" id="btn-bubble">
+                        <span class="emoji-big">💭</span>
+                        <span class="label-text">bubble wrap</span>
+                    </button>
                     <button class="btn home-card wide" id="btn-quiet">
                         <span class="emoji-big">🌙</span>
                         <span class="label-text">leave me alone for a while</span>
@@ -365,6 +381,113 @@
                     <button class="ctrl-btn ctrl-down" data-dir="down">⬇</button>
                     <button class="ctrl-btn ctrl-right" data-dir="right">➡</button>
                 </div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN 6: HUGS & KISSES (TIC-TAC-TOE) ─── -->
+        <div id="screen-tictactoe" class="screen game-screen">
+            <button class="back-btn" id="ttt-back-btn">← home</button>
+            <div class="game-header">
+                <span class="game-title handwritten">hugs &amp; kisses</span>
+                <div class="game-scores ttt-scores">
+                    <span id="ttt-you">💋 0</span>
+                    <span id="ttt-me">🤗 0</span>
+                    <span id="ttt-tie">🤝 0</span>
+                </div>
+            </div>
+            <div class="ttt-stage">
+                <div class="ttt-status handwritten" id="ttt-status" aria-live="polite">your turn — plant a kiss ♡</div>
+                <div class="ttt-board" id="ttt-board" role="group" aria-label="hugs and kisses board"></div>
+                <div class="ttt-actions">
+                    <button class="btn btn-primary btn-small" id="ttt-new" type="button">new round ♡</button>
+                </div>
+                <p class="ttt-note">you're kisses 💋 · i'm hugs 🤗</p>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN 7: LOVE 2048 ─── -->
+        <div id="screen-love2048" class="screen game-screen">
+            <button class="back-btn" id="l2048-back-btn">← home</button>
+            <div class="game-header">
+                <span class="game-title handwritten">love 2048 ♡</span>
+                <div class="game-scores">
+                    <span id="l2048-score">0</span>
+                    <span class="high-score" id="l2048-best">🏆 0</span>
+                </div>
+            </div>
+            <div class="l2048-stage">
+                <div class="l2048-board-wrap">
+                    <div class="l2048-board" id="l2048-board" aria-label="2048 board">
+                        <div class="l2048-grid">
+                            <div class="l2048-bg" id="l2048-bg" aria-hidden="true"></div>
+                            <div class="l2048-tiles" id="l2048-tiles"></div>
+                        </div>
+                    </div>
+                    <div class="game-overlay l2048-overlay" id="l2048-overlay">
+                        <div class="big-emoji" id="l2048-overlay-emoji">🥺</div>
+                        <div class="overlay-title handwritten" id="l2048-overlay-title">no more moves</div>
+                        <div class="overlay-sub" id="l2048-overlay-sub">you scored 0 ♡</div>
+                        <div class="l2048-overlay-actions">
+                            <button class="btn btn-primary btn-small" id="l2048-keep-btn" type="button" hidden>keep going ♡</button>
+                            <button class="btn btn-soft btn-small" id="l2048-retry-btn" type="button">try again ♡</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="l2048-actions">
+                    <button class="btn btn-soft btn-small" id="l2048-undo" type="button" disabled>↶ undo</button>
+                    <button class="btn btn-primary btn-small" id="l2048-new" type="button">new game ♡</button>
+                </div>
+                <p class="l2048-hint">swipe or use arrow keys ♡</p>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN 8: CATCH MY HEARTS ─── -->
+        <div id="screen-catcher" class="screen game-screen">
+            <button class="back-btn" id="catcher-back-btn">← home</button>
+            <div class="game-header">
+                <span class="game-title handwritten">catch my hearts ♡</span>
+                <div class="game-scores">
+                    <span id="catcher-time-display">45s</span>
+                    <span id="catcher-score-display">0</span>
+                    <span class="high-score" id="catcher-high-display">🏆 0</span>
+                </div>
+            </div>
+            <div class="game-canvas-wrap catcher-wrap">
+                <canvas id="catcher-canvas"></canvas>
+                <div class="catcher-combo" id="catcher-combo" aria-hidden="true"></div>
+                <div class="game-tap-hint catcher-hint">drag or use ← → to move the jar ♡</div>
+                <div class="game-overlay" id="catcher-overlay">
+                    <div class="big-emoji" id="catcher-overlay-emoji">💗</div>
+                    <div class="overlay-title handwritten" id="catcher-overlay-title">they're all yours</div>
+                    <div class="overlay-sub" id="catcher-overlay-sub">0 points. the jar is still full ♡</div>
+                    <button class="btn btn-primary" id="catcher-retry-btn" type="button">one more round ♡</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── SCREEN 9: BUBBLE WRAP ─── -->
+        <div id="screen-bubble" class="screen game-screen">
+            <button class="back-btn" id="bubble-back-btn">← home</button>
+            <div class="game-header">
+                <span class="game-title handwritten">bubble wrap ♡</span>
+                <div class="game-scores">
+                    <span id="bubble-popped">0 / 30</span>
+                    <span class="high-score" id="bubble-total">✨ 0</span>
+                </div>
+            </div>
+            <div class="bubble-stage">
+                <div class="bubble-sheet-wrap">
+                    <div class="bubble-sheet" id="bubble-sheet" role="group" aria-label="bubble wrap sheet"></div>
+                    <div class="bubble-done" id="bubble-done">
+                        <div class="bubble-done-title handwritten">all popped ♡</div>
+                        <p class="bubble-done-sub" id="bubble-done-sub">30 bubbles. very satisfying.</p>
+                        <button class="btn btn-primary btn-small" id="bubble-again-btn" type="button">fresh sheet ♡</button>
+                    </div>
+                </div>
+                <div class="bubble-actions">
+                    <button class="btn btn-soft btn-small" id="bubble-new" type="button">fresh sheet ♡</button>
+                </div>
+                <p class="bubble-hint" id="bubble-hint">tap or drag across the bubbles ♡</p>
             </div>
         </div>
 

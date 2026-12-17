@@ -44,24 +44,31 @@ Vanilla JS SPA. No build step, no dependencies. Native ES modules loaded from `i
     │   └── hug.js
     └── games/
         ├── flappy.js
-        └── snake.js
+        ├── snake.js
+        ├── tictactoe.js  # hugs & kisses (tic-tac-toe)
+        ├── love2048.js   # love 2048
+        ├── catcher.js    # catch my hearts (45s canvas round)
+        ├── bubble.js     # bubble wrap sheets (63 layouts incl. detailed 10-wide shapes, colored bubbles, pop sound + haptics)
+        └── launch.js     # game list + openGame(id)
 ```
 
 ## Screens
 
-IDs: `home`, `itinerary`, `hug`, `game`, `snake`, `quiet`.
+IDs: `home`, `itinerary`, `hug`, `game`, `snake`, `tictactoe`, `love2048`, `catcher`, `bubble`, `quiet`.
 
 All screens exist in `index.html` and are hidden with `opacity: 0; pointer-events: none`. `showScreen(id)` in `js/navigation.js` toggles `.active` / `.exit` and sets `#app` background via `bgMap`.
 
 Layout rule: screens use `justify-content: flex-start` with `.screen-content { margin: auto 0; }` to avoid top-clipping on mobile when content overflows.
 
-`js/state.js` holds `currentScreen`. `showScreen()` stops running features before leaving: `stopHugHearts()`, `stopFlappy()`, `stopSnake()`. Add new teardown calls here.
+`js/state.js` holds `currentScreen`. `showScreen()` stops running features before leaving: `stopHugHearts()`, `stopFlappy()`, `stopSnake()`, `stopTictactoe()`, `stopLove2048()`, `stopCatcher()`, `stopBubble()`. Add new teardown calls here.
 
 ## Game modules
 
-Each exports `setupX()`, `startX()`, `stopX()`, `resizeX()`. Setup binds events once from `main.js`. Loops save their `requestAnimationFrame` id in `state` (`gameLoopId`, `snakeLoopId`), and `stopX()` cancels it. `resizeX()` accounts for `devicePixelRatio`.
+Each exports `setupX()`, `startX()`, `stopX()`, `resizeX()`. Setup binds events once from `main.js`. Loops save their `requestAnimationFrame` id in `state` (`gameLoopId`, `snakeLoopId`, `catcherLoopId`), and `stopX()` cancels it. `resizeX()` accounts for `devicePixelRatio` (catcher caps it at 2; the DOM-based games export a no-op).
 
-Best scores: `localStorage` keys `flappyBest`, `snakeBest`.
+`js/games/launch.js` lists every game (`GAMES`) and exports `openGame(id)`, which switches screen and starts the game. Home cards and the room TV sheet both go through it.
+
+Best scores / tallies: `localStorage` keys `flappyBest`, `snakeBest`, `warmcorner:tttTally`, `warmcorner:love2048Best`, `warmcorner:catcherBest`, `warmcorner:bubbleTotal` (new games use `getStore`/`setStore` from `js/lib/storage.js`). `js/lib/sfx.js` has tiny WebAudio helpers (`sfxTone`, `sfxNotes`, `sfxPop`, `sfxPrize`); sound is on by default and the speaker toggle (`warmcorner:soundOn`) mutes everything. `vibrate(pattern)` in `js/lib/ui.js` is the single haptics helper (wraps `navigator.vibrate`, accepts a duration or pattern, no-ops on iOS).
 
 ## Palette
 
@@ -101,11 +108,11 @@ Hidden panel (long-press on the music card or `?owner=1`). Stores a fine-grained
 
 ## Adding a game
 
-1. Add `id="screen-x" class="screen game-screen"` with `.game-header`, `.game-canvas-wrap`, canvas, `.game-tap-hint`, `.game-overlay`, and `.back-btn`.
-2. Add `xLoopId: null` to `js/state.js`.
+1. Add `id="screen-x" class="screen game-screen"` with `.game-header`, the stage markup (canvas or DOM board), optional `.game-overlay`, and `.back-btn`.
+2. Add `xLoopId: null` to `js/state.js` if it runs a loop.
 3. Create `js/games/x.js` with the four exports; save frames to `state.xLoopId`.
-4. Add `stopX()` to `js/navigation.js` teardown.
-5. Call `setupX()` in `main.js`, add `resizeX()` to the resize listener, bind a button to `showScreen('x')` followed by `startX()`.
+4. Add `stopX()` to `js/navigation.js` teardown and the screen + `bgMap` entry.
+5. Call `setupX()` in `main.js`, add `resizeX()` to the resize listener, and add the game to `GAMES` in `js/games/launch.js` (the TV sheet and home cards pick it up from there).
 
 ## PWA and metadata
 

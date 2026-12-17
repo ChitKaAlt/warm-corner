@@ -3,12 +3,20 @@ import { $ } from './utils.js';
 import { stopHugHearts } from './features/hug.js';
 import { stopFlappy } from './games/flappy.js';
 import { stopSnake } from './games/snake.js';
+import { stopTictactoe } from './games/tictactoe.js';
+import { stopLove2048 } from './games/love2048.js';
+import { stopCatcher } from './games/catcher.js';
+import { stopBubble } from './games/bubble.js';
 
 export function showScreen(id) {
     // Stop whatever was running before we leave it
     if (state.currentScreen === 'hug' && id !== 'hug') stopHugHearts();
     if (state.currentScreen === 'game' && id !== 'game') stopFlappy();
     if (state.currentScreen === 'snake' && id !== 'snake') stopSnake();
+    if (state.currentScreen === 'tictactoe' && id !== 'tictactoe') stopTictactoe();
+    if (state.currentScreen === 'love2048' && id !== 'love2048') stopLove2048();
+    if (state.currentScreen === 'catcher' && id !== 'catcher') stopCatcher();
+    if (state.currentScreen === 'bubble' && id !== 'bubble') stopBubble();
 
     const screens = {
         home: $('screen-home'),
@@ -26,6 +34,10 @@ export function showScreen(id) {
         hug: $('screen-hug'),
         game: $('screen-game'),
         snake: $('screen-snake'),
+        tictactoe: $('screen-tictactoe'),
+        love2048: $('screen-love2048'),
+        catcher: $('screen-catcher'),
+        bubble: $('screen-bubble'),
         quiet: $('screen-quiet'),
     };
 
@@ -60,6 +72,10 @@ export function showScreen(id) {
         hug: 'var(--screen-hug)',
         game: 'var(--cream)',
         snake: 'var(--cream)',
+        tictactoe: 'var(--cream)',
+        love2048: 'var(--cream)',
+        catcher: 'var(--cream)',
+        bubble: 'var(--cream)',
         quiet: 'var(--cream)',
     };
     $('app').style.background = bgMap[id] || 'var(--cream)';

@@ -27,6 +27,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 | 18 | Dark-mode fireflies | ✅ | `feat(theme): ...` |
 | 19 | Period comfort page | ✅ | `feat(softday): ...` |
 | 20 | Period tracker (local cycle log) | ✅ | `feat(cycle): ...` |
+| 21 | Mini games: hugs & kisses, love 2048, catch my hearts, bubble wrap | ✅ | `feat(games): ...` |
 
 ## Feature specs
 
@@ -103,7 +104,7 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Day/night palette by IST hour
 - Slow floating hearts/petals, respecting `prefers-reduced-motion`
 - Hold-to-hug: press and hold → progress ring + tighter hug
-- Optional UI sound toggle, off by default
+- UI sound toggle, **on by default** (tap the speaker button to mute; chime when re-enabled)
 - Acceptance: reduced-motion disables movement; hug still works normally
 
 ### Cozy room
@@ -195,6 +196,24 @@ Status legend: ✅ done · 🔜 next · 💡 later
 - Tap targets ≥44px for primary controls and 3D hotspots; inputs are 16px to avoid iOS focus zoom
 - Safe-area padding + `100dvh`; sheets size to the dynamic viewport and scroll internally
 - 3D: mobile camera stays pinch-zoomable, touch drags do not swing the diorama, DPR capped at 1.5 on phones, WebGL context-loss is handled by Three.js
+- Tap hints: every room and nook hotspot gets a CSS-only twinkling star + glow mote at its centre (brighter/larger on coarse pointers), with a star pop on press; paused when the screen is inactive or soft mode is on, static under reduced motion
+
+### Mini games
+- Six games live behind the room TV sheet and the home cards (`js/games/launch.js` holds the list, `openGame(id)` opens one): flappy heart, love snake, hugs & kisses, love 2048, catch my hearts, bubble wrap
+- **hugs & kisses** (`tictactoe.js`): you are 💋, the site is 🤗; starter alternates each round; minimax AI takes wins/blocks but gets "distracted" ~20–32% of the time so she can win; winning cells glow; tally saved in `warmcorner:tttTally`
+- **love 2048** (`love2048.js`): 4×4 slide/merge with milestone labels (16 kiss → 32 hug → 64 sweetheart → 128 my person → 256 home → 512 forever → 1024 soulmate → 2048 us ♡); arrow keys/WASD + swipe/drag; one-step undo; win overlay with "keep going"; game-over overlay; best in `warmcorner:love2048Best`
+- **catch my hearts** (`catcher.js`): 45-second canvas round; drag/tap or ←/→ to steer the jar; hearts +1, stars +2, golden hearts +5, rain clouds −2 and break the combo; combo x2 at 4 catches, x3 at 8 (reset on a missed good item); best in `warmcorner:catcherBest`
+- **bubble wrap** (`bubble.js`): 63 sheets in seven sizes, dealt from a shuffled bag so every sheet appears before any repeats; sheet name + count show in the hint/counter, done card text is dynamic
+  - patterns & packs: classic, frame, checker, diagonal, confetti (5-wide) · jumbo, big heart, cookie, donut (4-wide) · big pack (48), spiral, polka, waves, double heart, bubble ring, k for khushi (6-wide) · mega (56, 7-wide) · mega pack (64, 8-wide) · big bubbles (12, 3-wide)
+  - mini shapes — quick pops with chunky bubbles: mini star, mini heart, mini gem, mini ring, mini smiley, mini moon, mini love letter, mini flower, mini butterfly, mini home, mini kiss, mini cupcake, mini music note, mini mushroom, mini bunny, mini lips, mini cloud, mini daisy, mini rainbow, mini arrow (9–22 bubbles, 5–6 wide)
+  - detailed shapes (10 wide, 34–90 bubbles): heart, star, smiley, moon, gem, ring, home, love letter, flower (tulip with stem + leaves), butterfly, bunny (90), kiss, cupcake, mushroom, music note, lips, cloud, rainbow, arrow, sun, bear, kitty, crown, daisy
+  - tap or drag across to pop; each sheet hides notes on ~1 in 6 bubbles (3–10 per sheet, no repeats in a sheet), split ~45% flirty/suggestive ("hot", "sexy", "naughty", "tease me", "tasty", "cuddle", "bedtime", "tempting", "good girl", "take me", "want you", "you're mine", "neck kiss", "slow kiss", …) in rose and ~55% sweet ("cute", "kiss", "mwah", "sweet", "cozy", …) in lavender via `data-tone`. Notes sit inside the bubble on ≤8-wide sheets; on the detailed 10-wide sheets they float up out of the bubble as a small pill (`.bubble-float`) so the words stay readable even though the bubbles are tiny
+  - colour: every bubble gets one of her favourite shades via `data-tint` — blue (sky, ice, periwinkle), pink (blush, rose, bubblegum) or purple (lilac, lavender, violet); each sheet balances all three families and scatters them, then picks a random shade within the family. Colours live in `--c1/--c2/--c3` RGB triples per tint; popped bubbles keep a flat tint of their original colour, prize bubbles turn milky so the note stays readable, and dark mode uses deeper jewel-toned versions
+  - column count drives gap, bubble size and note length (`--bubble-cols`, `--bubble-gap`: 3-wide gap 10, 4/5-wide 8, 6-wide 6, 7-wide 5, 8-wide 4, 10-wide 3; 6/7/8-wide sheets only pick shorter words so everything fits; long notes shrink via `data-long`); all-time count in `warmcorner:bubbleTotal`
+  - pop sound: `sfxPop()` layers a band-passed noise snap + pitch-dropping sine "pock" + soft low thump, with jittered pitch per pop; prize bubbles also get `sfxPrize()` (two-note sparkle)
+- Small shared WebAudio effects in `js/lib/sfx.js` (`sfxTone`, `sfxNotes`, `sfxPop`, `sfxPrize`); on by default, all silent when the sound toggle is muted
+- Haptics: `vibrate()` in `js/lib/ui.js` wraps `navigator.vibrate` (number or pattern, safe on iOS where it is absent); used on back buttons, theme/sound/2D-3D toggles, opening features/sheets, game events (move, merge, catch, combo, cloud hit, win/lose/tie, game over) and bubble pops (tiny tick, prize pattern, full-sheet buzz)
+- Acceptance: all six open from the TV sheet and home cards, controls work on touch + desktop, leaving a game stops its timer/loop, no console errors, light + dark readable
 
 ## Content to replace
 

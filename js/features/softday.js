@@ -307,6 +307,7 @@ export function setupSoftDay() {
         ensureNook3D();
     });
     const open = () => {
+        vibrate(8);
         showScreen('softday');
         const response = $('soft-response');
         if (response) response.hidden = true;

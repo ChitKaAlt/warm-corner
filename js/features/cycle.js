@@ -358,6 +358,7 @@ function openLogSheet(value) {
             renderAll();
             document.querySelector('.sheet-close')?.click();
             toast('log removed ♡');
+            vibrate(10);
         });
         actions.appendChild(remove);
     }
@@ -457,6 +458,7 @@ export function setupCycle() {
     if (dateInput) dateInput.max = todayString();
 
     const open = () => {
+        vibrate(8);
         showScreen('cycle');
         renderSettings();
         renderAll();

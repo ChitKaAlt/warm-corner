@@ -6,4 +6,5 @@ export const state = {
     gameLoopId: null,
     snakeLoopId: null,
     snakeRunning: false,
+    catcherLoopId: null,
 };

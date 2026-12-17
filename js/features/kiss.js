@@ -49,7 +49,7 @@ export function setupKiss() {
     gifButton?.addEventListener('click', showGif);
     gifAgain?.addEventListener('click', showGif);
 
-    $('btn-kiss')?.addEventListener('click', () => { render(); showScreen('kiss'); });
+    $('btn-kiss')?.addEventListener('click', () => { vibrate(8); render(); showScreen('kiss'); });
     $('kiss-btn')?.addEventListener('click', send);
     $('kiss-back-btn')?.addEventListener('click', () => showScreen('home'));
     render();

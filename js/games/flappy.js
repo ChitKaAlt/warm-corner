@@ -1,5 +1,6 @@
 import { state } from '../state.js';
 import { $ } from '../utils.js';
+import { vibrate } from '../lib/ui.js';
 import { showScreen } from '../navigation.js';
 
 let flappyCanvas, fctx;
@@ -77,7 +78,7 @@ function flappyGameOver() {
         sub.textContent = 'okay okay...'; btn.textContent = 'try again ♡'; btn.dataset.action = 'retry';
     }
     $('game-overlay').classList.add('active');
-    if (navigator.vibrate) navigator.vibrate(20);
+    vibrate([16, 36, 18]);
 }
 
 function palette() {
@@ -161,7 +162,7 @@ function flappyLoop() {
         if (!p.scored && p.x + flappy.pipeWidth < flappy.player.x) {
             p.scored = true; flappy.score++;
             $('game-score-display').textContent = flappy.score;
-            if (navigator.vibrate) navigator.vibrate(5);
+            vibrate(5);
         }
         if (p.x + flappy.pipeWidth < -20) flappy.pipes.splice(i, 1);
     }
@@ -197,11 +198,11 @@ export function setupFlappy() {
             flappy.player.vy = flappy.lift;
             const hint = document.querySelector('#screen-game .game-tap-hint');
             if (hint) hint.style.opacity = '0';
-            if (navigator.vibrate) navigator.vibrate(6);
+            vibrate(6);
             return;
         }
         flappy.player.vy = flappy.lift;
-        if (navigator.vibrate) navigator.vibrate(4);
+        vibrate(3);
     }
 
     flappyCanvas.addEventListener('touchstart', handleFlappyTap, { passive: false });

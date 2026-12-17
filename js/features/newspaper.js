@@ -2,7 +2,7 @@ import { $ } from '../utils.js';
 import { showScreen } from '../navigation.js';
 import { config } from '../data/config.js';
 import { headlines, weatherLines, horoscopes, meetEdition } from '../data/newspaper.js';
-import { el, istParts, youtubeId } from '../lib/ui.js';
+import { el, istParts, youtubeId, vibrate } from '../lib/ui.js';
 import { fetchSongs, dailySong, playSong } from '../lib/songs.js';
 
 const START_DATE = '2026-12-07';
@@ -78,7 +78,7 @@ function renderSong(song) {
 
     const play = el('button', 'paper-song-play', '▶');
     play.setAttribute('aria-label', 'play song of the day');
-    play.addEventListener('click', () => playSong(song));
+    play.addEventListener('click', () => { vibrate(8); playSong(song); });
 
     wrap.append(thumb, info, play);
 }
@@ -105,6 +105,7 @@ async function renderPaper() {
 }
 
 function openPaper() {
+    vibrate(8);
     showScreen('newspaper');
     renderPaper();
 }
